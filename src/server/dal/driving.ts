@@ -5,6 +5,7 @@ import { addDays, addisInstant, addisDay } from "@/lib/addis-time";
 import type { Enums } from "@/lib/database.types";
 import type { DocumentKind, Skill } from "@/server/validation";
 import { skillsGained, withSkills } from "@/lib/lesson-skills";
+import { balanceAfterPayment, type PaymentReceipt } from "@/lib/driving-receipt";
 
 export type Result<T = void> = { ok: true; data: T } | { ok: false; error: string };
 
@@ -116,6 +117,29 @@ export async function getStudent(id: string): Promise<StudentCard | null> {
   };
 }
 
+/** One course payment with what the student owed right after it, for the fee receipt. Null when it is not this student's. */
+export async function getPaymentReceipt(paymentId: string, enrollmentId: string): Promise<PaymentReceipt | null> {
+  const supabase = await createClient();
+  const [payment, board, all] = await Promise.all([
+    supabase.from("dr_payments").select("id, enrollment_id, amount, method, reference, created_at").eq("id", paymentId).eq("enrollment_id", enrollmentId).maybeSingle(),
+    supabase.from("dr_student_board").select("student_name, student_phone, course_name, fee, balance").eq("id", enrollmentId).maybeSingle(),
+    supabase.from("dr_payments").select("id, amount, created_at").eq("enrollment_id", enrollmentId).limit(1000),
+  ]);
+  for (const r of [payment, board, all]) if (r.error) throw r.error;
+  if (!payment.data || !board.data) return null;
+  const p = payment.data;
+  const b = board.data;
+  return {
+    id: p.id, enrollmentId: p.enrollment_id, amount: Number(p.amount), method: p.method, reference: p.reference, createdAt: p.created_at,
+    studentName: b.student_name, studentPhone: b.student_phone, courseName: b.course_name, fee: Number(b.fee),
+    balanceAfter: balanceAfterPayment(
+      Number(b.balance),
+      { id: p.id, createdAt: p.created_at },
+      (all.data ?? []).map((x) => ({ id: x.id, amount: Number(x.amount), createdAt: x.created_at })),
+    ),
+  };
+}
+
 export async function listLessonsForDay(day: string, instructor?: string, vehicle?: string): Promise<LessonRow[]> {
   const supabase = await createClient();
   let q = supabase
@@ -205,12 +229,13 @@ export async function enroll(input: {
   return error ? fail(error) : { ok: true, data };
 }
 
-export async function pay(input: { enrollment: string; amount: number; method: Enums<"pay_method">; reference?: string; clientRef: string }): Promise<Result> {
+/** Records a course payment; returns the payment id (the same id again for a retried `clientRef`). */
+export async function pay(input: { enrollment: string; amount: number; method: Enums<"pay_method">; reference?: string; clientRef: string }): Promise<Result<string>> {
   const supabase = await createClient();
-  const { error } = await supabase.rpc("dr_pay", {
+  const { data, error } = await supabase.rpc("dr_pay", {
     p_enrollment: input.enrollment, p_amount: input.amount, p_method: input.method, p_reference: input.reference, p_client_ref: input.clientRef,
   });
-  return error ? fail(error) : { ok: true, data: undefined };
+  return error ? fail(error) : { ok: true, data };
 }
 
 export async function bookLesson(input: { enrollment: string; instructor: string; vehicle?: string; date: string; time: string; clientRef: string }): Promise<Result> {

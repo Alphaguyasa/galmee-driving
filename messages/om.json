@@ -269,5 +269,19 @@
       "parking": "Dhaabuu",
       "traffic": "Tiraafika keessa oofuu"
     }
+  },
+  "receipt": {
+    "title": "Nagahee kaffaltii {ref}",
+    "back": "Gara {name} deebi'i",
+    "saved": "Kaffaltiin galmaa'eera. Nagahee barataaf maxxansi.",
+    "print": "Nagahee maxxansi",
+    "reprint": "Nagahee",
+    "lineLabel": "Kaffaltii koorsii",
+    "settled": "Koorsiin guutummaatti kaffalameera. Galatoomaa",
+    "reference": "Wabii: {ref}",
+    "widthLabel": "Waraqaa",
+    "width58": "58 mm",
+    "width80": "80 mm",
+    "openReceipt": "Nagahee {amount}, {date}"
   }
 }

@@ -40,7 +40,7 @@
 
 ## M-next: Tier 1 close-out
 
-- [ ] Installment receipt layout + print/reprint
+- [x] Installment receipt layout + print/reprint
 - [ ] Storage bucket + upload on student card (`dr_documents`)
 - [x] Fix the `dr_documents` delete policy while touching it
 

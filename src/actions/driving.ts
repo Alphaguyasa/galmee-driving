@@ -60,7 +60,7 @@ export async function payAction(_prev: ActionState, formData: FormData): Promise
   const result = await driving.pay(parsed.data);
   if (!result.ok) return { error: result.error };
   refreshStudent(parsed.data.enrollment);
-  return { done: true };
+  redirect(`/students/${parsed.data.enrollment}/payments/${result.data}?new=1`);
 }
 
 export async function bookLessonAction(_prev: ActionState, formData: FormData): Promise<ActionState> {

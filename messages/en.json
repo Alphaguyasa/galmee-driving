@@ -269,5 +269,19 @@
       "parking": "Parking",
       "traffic": "Traffic"
     }
+  },
+  "receipt": {
+    "title": "Fee receipt {ref}",
+    "back": "Back to {name}",
+    "saved": "Payment recorded. Print the receipt for the student.",
+    "print": "Print receipt",
+    "reprint": "Receipt",
+    "lineLabel": "Course payment",
+    "settled": "Course fully paid. Thank you",
+    "reference": "Reference: {ref}",
+    "widthLabel": "Paper",
+    "width58": "58 mm",
+    "width80": "80 mm",
+    "openReceipt": "Receipt for {amount} on {date}"
   }
 }

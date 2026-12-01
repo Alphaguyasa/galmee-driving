@@ -1,6 +1,7 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { CheckCircle2, Circle } from "lucide-react";
+import { CheckCircle2, Circle, ReceiptText } from "lucide-react";
 import { addExamAction, bookLessonAction, documentAction, examResultAction, payAction } from "@/actions/driving";
 import { ActionForm } from "@/components/driving/action-form";
 import { ClientRef } from "@/components/driving/client-ref";
@@ -33,11 +34,12 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 export default async function StudentPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!uuidParam.safeParse(id).success) notFound();
-  const [t, tDocs, tMethods, tExams, locale, card, instructors, vehicles] = await Promise.all([
+  const [t, tDocs, tMethods, tExams, tReceipt, locale, card, instructors, vehicles] = await Promise.all([
     getTranslations("student"),
     getTranslations("documents"),
     getTranslations("methods"),
     getTranslations("exams"),
+    getTranslations("receipt"),
     getLocale() as Promise<Locale>,
     getStudent(id),
     listInstructors(),
@@ -112,11 +114,23 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
         {payments.length > 0 ? (
           <ul>
             {payments.map((p) => (
-              <li key={p.id} className="flex items-baseline justify-between gap-3 border-b py-2 text-sm">
-                <span className="text-muted-foreground">
-                  {date(addisDay(p.createdAt))} · {tMethods(p.method)}
-                </span>
-                <span className="num font-medium">{money(p.amount)}</span>
+              <li key={p.id} className="border-b text-sm">
+                <Link
+                  href={`/students/${s.id}/payments/${p.id}`}
+                  aria-label={tReceipt("openReceipt", { amount: money(p.amount), date: date(addisDay(p.createdAt)) })}
+                  className="flex min-h-12 items-center justify-between gap-3 py-2 hover:bg-accent/40"
+                >
+                  <span className="text-muted-foreground">
+                    {date(addisDay(p.createdAt))} · {tMethods(p.method)}
+                  </span>
+                  <span className="flex items-center gap-2">
+                    <span className="num font-medium">{money(p.amount)}</span>
+                    <span className="inline-flex items-center gap-1 text-trade underline underline-offset-4">
+                      <ReceiptText className="size-4" aria-hidden />
+                      {tReceipt("reprint")}
+                    </span>
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>

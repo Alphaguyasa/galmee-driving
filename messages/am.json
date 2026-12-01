@@ -269,5 +269,19 @@
       "parking": "ፓርኪንግ",
       "traffic": "በትራፊክ መንዳት"
     }
+  },
+  "receipt": {
+    "title": "የክፍያ ደረሰኝ {ref}",
+    "back": "ወደ {name} ተመለስ",
+    "saved": "ክፍያው ተመዝግቧል። ደረሰኙን ለተማሪው ያትሙ።",
+    "print": "ደረሰኝ አትም",
+    "reprint": "ደረሰኝ",
+    "lineLabel": "የኮርስ ክፍያ",
+    "settled": "ኮርሱ ሙሉ በሙሉ ተከፍሏል። እናመሰግናለን",
+    "reference": "ማጣቀሻ: {ref}",
+    "widthLabel": "ወረቀት",
+    "width58": "58 ሚሜ",
+    "width80": "80 ሚሜ",
+    "openReceipt": "የ{amount} ደረሰኝ፣ {date}"
   }
 }
