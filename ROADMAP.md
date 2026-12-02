@@ -17,7 +17,7 @@
 - [x] Customers: list, search by name/phone, detail with balance
 - [x] Items and stock: not used by this product (a driving school sells courses, not stock)
 - [x] Payments and credit: record payment, credit statement
-- [ ] Reports: today / this week / this Ethiopian month; export CSV
+- [x] Reports: today / this week / this Ethiopian month; export CSV
 - [ ] Offline queue for the main money action with sync status indicator
 
 ## M2: Galmee Driving School features
@@ -47,7 +47,7 @@
 ## M-after: Tier 2 and 3
 
 - [ ] SMS templates: lesson reminder, installment due, exam date, into the notifications queue
-- [ ] Collections + outstanding report by Ethiopian month, CSV
+- [x] Collections + outstanding report by Ethiopian month, CSV
 - [ ] Offline queue for `dr_pay`
 - [ ] Owner Telegram: today's collections + students with lessons done but balance unpaid
 - [ ] Instructor accounts + lesson-count report

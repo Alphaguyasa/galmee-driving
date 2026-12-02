@@ -8,6 +8,7 @@
     "home": "Students",
     "schedule": "Schedule",
     "exams": "Exams",
+    "reports": "Reports",
     "settings": "Setup"
   },
   "common": {
@@ -283,5 +284,9 @@
     "width58": "58 mm",
     "width80": "80 mm",
     "openReceipt": "Receipt for {amount} on {date}"
+  },
+  "reports": {
+    "title": "Reports",
+    "intro": "Fees collected and installments falling due, by Ethiopian month, week or day. Export to CSV or print a summary."
   }
 }

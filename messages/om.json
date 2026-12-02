@@ -8,6 +8,7 @@
     "home": "Barattoota",
     "schedule": "Sagantaa",
     "exams": "Qormaata",
+    "reports": "Gabaasa",
     "settings": "Qindaa'ina"
   },
   "common": {
@@ -283,5 +284,9 @@
     "width58": "58 mm",
     "width80": "80 mm",
     "openReceipt": "Nagahee {amount}, {date}"
+  },
+  "reports": {
+    "title": "Gabaasa",
+    "intro": "Kaffaltii walitti qabame fi qoodama kaffaltii ga'an, ji'a Itoophiyaa, torban ykn guyyaan. CSV-tti buusi ykn cuunfaa maxxansi."
   }
 }
