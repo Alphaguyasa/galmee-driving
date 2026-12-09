@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createReportFetcher, tileValue } from "@/lib/galmee/report";
 import { reportCsv } from "@/lib/galmee/report-csv";
-import { chunks, collectionRow, dayRange, DRIVING_REPORTS, installmentRow, runnerClient, SOURCES } from "./reports";
+import { chunks, collectionRow, dayRange, DRIVING_REPORTS, installmentRow, instructorLessonRows, instructorPassRows, runnerClient, SOURCES } from "./reports";
 
 const names = new Map([["e1", { id: "e1", student_name: "Lensa Bekele", student_phone: "0911000001", course_name: "Automobile" }]]);
 
@@ -67,5 +67,61 @@ describe("driving reports", () => {
     expect(header).toContain("Date (E.C.)");
     expect(line).toContain("Lensa Bekele");
     expect(line).toContain("1500");
+  });
+});
+
+describe("instructor reports", () => {
+  const lesson = (enrollment: string, instructor: string, name: string, day: string, status = "attended", minutes = 45) => ({
+    enrollment_id: enrollment,
+    instructor_id: instructor,
+    instructor_name: name,
+    starts_at: `${day}T06:00:00Z`,
+    ends_at: new Date(Date.parse(`${day}T06:00:00Z`) + minutes * 60000).toISOString(),
+    status,
+  });
+
+  it("counts lessons, hours and students per instructor, busiest first", () => {
+    const rows = instructorLessonRows([
+      lesson("e1", "i1", "Getachew", "2026-12-01"),
+      lesson("e1", "i1", "Getachew", "2026-12-02", "attended", 90),
+      lesson("e2", "i1", "Getachew", "2026-12-03", "missed"),
+      lesson("e2", "i2", "Almaz", "2026-12-03"),
+      lesson("e3", "i2", "Almaz", "2026-12-04", "cancelled"),
+      lesson("e1", "i3", "Kebede", "2026-12-05", "attended", 60),
+      lesson("e2", "i3", "Kebede", "2026-12-05", "attended", 60),
+      lesson("e3", "i3", "Kebede", "2026-12-06", "attended", 60),
+    ]);
+    expect(rows.map((r) => [r.instructor, r.attended, r.hours, r.students, r.missed, r.cancelled])).toEqual([
+      ["Kebede", 3, 3, 3, 0, 0],
+      ["Getachew", 2, 2.3, 1, 1, 0],
+      ["Almaz", 1, 0.8, 1, 0, 1],
+    ]);
+  });
+
+  it("gives each exam to the instructor who taught most of that student's lessons", () => {
+    const lessons = [
+      lesson("e1", "i1", "Getachew", "2026-11-01"),
+      lesson("e1", "i1", "Getachew", "2026-11-02"),
+      lesson("e1", "i2", "Almaz", "2026-11-03"),
+      lesson("e2", "i2", "Almaz", "2026-11-01"),
+      lesson("e3", "i1", "Getachew", "2026-11-01"), // tie on e3: the later lesson wins
+      lesson("e3", "i2", "Almaz", "2026-11-05"),
+    ];
+    const rows = instructorPassRows(
+      [
+        { id: "x1", enrollment_id: "e1", exam_on: "2026-12-01", kind: "practical", result: "passed" },
+        { id: "x2", enrollment_id: "e1", exam_on: "2026-12-01", kind: "theory", result: "failed" },
+        { id: "x3", enrollment_id: "e2", exam_on: "2026-12-02", kind: "practical", result: "passed" },
+        { id: "x4", enrollment_id: "e3", exam_on: "2026-12-03", kind: "practical", result: "passed" },
+        { id: "x5", enrollment_id: "e4", exam_on: "2026-12-03", kind: "theory", result: "failed" }, // no lessons
+        { id: "x6", enrollment_id: "e2", exam_on: "2026-12-04", kind: "theory", result: "pending" }, // no result yet
+      ],
+      lessons,
+    );
+    expect(rows.map((r) => [r.instructor, r.exams, r.passed, r.failed, r.pass_rate])).toEqual([
+      ["Almaz", 2, 2, 0, 100],
+      ["Getachew", 2, 1, 1, 50],
+      ["", 1, 0, 1, 0],
+    ]);
   });
 });

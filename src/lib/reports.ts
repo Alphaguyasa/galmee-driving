@@ -107,10 +107,98 @@ export function installmentRow(
   };
 }
 
+type LessonLike = { enrollment_id: string; instructor_id: string; instructor_name: string | null; starts_at: string; ends_at: string; status: string };
+
+/**
+ * Lessons per instructor in the period: attended, missed by the student, cancelled, hours
+ * actually taught and how many students they taught. One row per instructor, busiest first.
+ */
+export function instructorLessonRows(lessons: LessonLike[]): ReportRow[] {
+  const by = new Map<string, { name: string; attended: number; missed: number; cancelled: number; minutes: number; students: Set<string>; first: string }>();
+  for (const l of lessons) {
+    const r =
+      by.get(l.instructor_id) ??
+      { name: l.instructor_name ?? "", attended: 0, missed: 0, cancelled: 0, minutes: 0, students: new Set<string>(), first: l.starts_at };
+    if (l.status === "attended") {
+      r.attended++;
+      r.minutes += Math.max(0, (Date.parse(l.ends_at) - Date.parse(l.starts_at)) / 60000);
+      r.students.add(l.enrollment_id);
+    } else if (l.status === "missed") r.missed++;
+    else if (l.status === "cancelled") r.cancelled++;
+    if (l.starts_at < r.first) r.first = l.starts_at;
+    by.set(l.instructor_id, r);
+  }
+  return [...by]
+    .map(([id, r]) => ({
+      id,
+      created_at: r.first,
+      instructor: r.name,
+      attended: r.attended,
+      hours: Math.round((r.minutes / 60) * 10) / 10,
+      students: r.students.size,
+      missed: r.missed,
+      cancelled: r.cancelled,
+    }))
+    .sort((a, b) => b.attended - a.attended || String(a.instructor).localeCompare(String(b.instructor)));
+}
+
+/**
+ * Exam results in the period per instructor. A student's exam counts for the instructor who
+ * taught most of that student's attended lessons (ties: the one who taught the latest lesson).
+ * Exams of students with no attended lesson are counted under an empty instructor name.
+ */
+export function instructorPassRows(
+  exams: { id: string; enrollment_id: string; exam_on: string; kind: string; result: string }[],
+  lessons: LessonLike[],
+): ReportRow[] {
+  const taught = new Map<string, Map<string, { name: string; count: number; last: string }>>();
+  for (const l of lessons) {
+    if (l.status !== "attended") continue;
+    const per = taught.get(l.enrollment_id) ?? new Map();
+    const t = per.get(l.instructor_id) ?? { name: l.instructor_name ?? "", count: 0, last: l.starts_at };
+    t.count++;
+    if (l.starts_at > t.last) t.last = l.starts_at;
+    per.set(l.instructor_id, t);
+    taught.set(l.enrollment_id, per);
+  }
+  const mainInstructor = (enrollment: string): { id: string; name: string } => {
+    const per = taught.get(enrollment);
+    if (!per) return { id: "", name: "" };
+    const [id, t] = [...per].sort((a, b) => b[1].count - a[1].count || b[1].last.localeCompare(a[1].last))[0];
+    return { id, name: t.name };
+  };
+  const by = new Map<string, { name: string; exams: number; passed: number; failed: number; theory: number; practical: number; first: string }>();
+  for (const x of exams) {
+    if (x.result !== "passed" && x.result !== "failed") continue;
+    const who = mainInstructor(x.enrollment_id);
+    const r = by.get(who.id) ?? { name: who.name, exams: 0, passed: 0, failed: 0, theory: 0, practical: 0, first: x.exam_on };
+    r.exams++;
+    if (x.result === "passed") r.passed++;
+    else r.failed++;
+    if (x.kind === "theory") r.theory++;
+    else r.practical++;
+    if (x.exam_on < r.first) r.first = x.exam_on;
+    by.set(who.id, r);
+  }
+  return [...by]
+    .map(([id, r]) => ({
+      id: id || "none",
+      exam_on: r.first,
+      instructor: r.name,
+      exams: r.exams,
+      passed: r.passed,
+      failed: r.failed,
+      pass_rate: r.exams ? Math.round((r.passed / r.exams) * 100) : 0,
+      theory: r.theory,
+      practical: r.practical,
+    }))
+    .sort((a, b) => b.exams - a.exams || String(a.instructor).localeCompare(String(b.instructor)));
+}
+
 const L = (en: string, am: string, om: string) => ({ en, am, om });
 const STUDENT = { key: "student", label: L("Student", "ተማሪ", "Barataa") } as const;
 
-export const SOURCES = { collections: "dr:collections", due: "dr:due" } as const;
+export const SOURCES = { collections: "dr:collections", due: "dr:due", instructorLessons: "dr:instructor-lessons", passRate: "dr:pass-rate" } as const;
 
 export const DRIVING_REPORTS: ReportDef[] = [
   {
@@ -150,6 +238,45 @@ export const DRIVING_REPORTS: ReportDef[] = [
       { key: "amount", label: L("Amount", "መጠን", "Hanga"), money: true },
       { key: "paid", label: L("Paid", "የተከፈለ", "Kaffalame"), money: true },
       { key: "owed", label: L("Owed", "ቀሪ", "Hafe"), money: true },
+    ],
+  },
+  {
+    key: "instructor-lessons",
+    title: L("Lessons by instructor", "ትምህርቶች በአሰልጣኝ", "Barnoota leenjisaan"),
+    source: { view: SOURCES.instructorLessons },
+    dateCol: "starts_at",
+    tiles: [
+      { key: "attended", label: L("Lessons taught", "የተሰጡ ትምህርቶች", "Barnoota kenname"), agg: "sum", col: "attended" },
+      { key: "hours", label: L("Hours", "ሰዓታት", "Sa'aatii"), agg: "sum", col: "hours" },
+      { key: "missed", label: L("Missed by students", "ተማሪዎች ያመለጡ", "Kan barattoonni dhaban"), agg: "sum", col: "missed" },
+    ],
+    columns: [
+      { key: "instructor", label: L("Instructor", "አሰልጣኝ", "Leenjisaa") },
+      { key: "attended", label: L("Taught", "የተሰጡ", "Kenname") },
+      { key: "hours", label: L("Hours", "ሰዓታት", "Sa'aatii") },
+      { key: "students", label: L("Students", "ተማሪዎች", "Barattoota") },
+      { key: "missed", label: L("Missed", "ያመለጡ", "Dhabame") },
+      { key: "cancelled", label: L("Cancelled", "የተሰረዙ", "Haqame") },
+    ],
+  },
+  {
+    key: "pass-rate",
+    title: L("Pass rate by instructor", "የማለፍ መጠን በአሰልጣኝ", "Sadarkaa darbuu leenjisaan"),
+    source: { view: SOURCES.passRate },
+    dateCol: "exam_on",
+    tiles: [
+      { key: "exams", label: L("Exams with a result", "ውጤት ያላቸው ፈተናዎች", "Qormaata bu'aa qabu"), agg: "sum", col: "exams" },
+      { key: "passed", label: L("Passed", "ያለፉ", "Darban"), agg: "sum", col: "passed" },
+      { key: "failed", label: L("Failed", "የወደቁ", "Kufan"), agg: "sum", col: "failed" },
+    ],
+    columns: [
+      { key: "instructor", label: L("Instructor", "አሰልጣኝ", "Leenjisaa") },
+      { key: "exams", label: L("Exams", "ፈተናዎች", "Qormaata") },
+      { key: "passed", label: L("Passed", "ያለፉ", "Darban") },
+      { key: "failed", label: L("Failed", "የወደቁ", "Kufan") },
+      { key: "pass_rate", label: L("Pass %", "ያለፉ %", "Darban %") },
+      { key: "theory", label: L("Theory", "ቲዎሪ", "Tiyoorii") },
+      { key: "practical", label: L("Practical", "ተግባራዊ", "Hojii irratti") },
     ],
   },
 ];
