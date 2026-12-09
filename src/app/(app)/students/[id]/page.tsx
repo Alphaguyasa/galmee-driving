@@ -2,11 +2,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { CheckCircle2, Circle, ReceiptText } from "lucide-react";
-import { addExamAction, bookLessonAction, documentAction, examResultAction, payAction } from "@/actions/driving";
+import { addExamAction, bookLessonAction, documentAction, examResultAction } from "@/actions/driving";
 import { ActionForm } from "@/components/driving/action-form";
 import { ClientRef } from "@/components/driving/client-ref";
 import { DateField, SelectField } from "@/components/driving/fields";
 import { LessonRow } from "@/components/driving/lesson-row";
+import { PayForm } from "@/components/driving/pay-form";
 import { SkillProgress } from "@/components/driving/skill-picker";
 import { RoadLine } from "@/components/driving/road-line";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
@@ -97,9 +98,7 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
           </ul>
         ) : null}
         {s.balance > 0 ? (
-          <ActionForm action={payAction} submitLabel={t("recordPayment")} doneLabel={t("paymentRecorded")} className="grid gap-3 rounded-md border bg-card p-3">
-            <ClientRef />
-            <input type="hidden" name="enrollment" value={s.id} />
+          <PayForm enrollment={s.id} submitLabel={t("recordPayment")} className="grid gap-3 rounded-md border bg-card p-3">
             <div className="grid gap-2">
               <Label htmlFor="amount">{t("amount")}</Label>
               <BirrInput id="amount" name="amount" required unitLabel={birr} />
@@ -109,7 +108,7 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
               <Label htmlFor="reference">{t("reference")}</Label>
               <Input id="reference" name="reference" maxLength={80} autoComplete="off" />
             </div>
-          </ActionForm>
+          </PayForm>
         ) : null}
         {payments.length > 0 ? (
           <ul>

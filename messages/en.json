@@ -288,5 +288,10 @@
   "reports": {
     "title": "Reports",
     "intro": "Fees collected and installments falling due, by Ethiopian month, week or day. Export to CSV or print a summary."
+  },
+  "sync": {
+    "queued": "Saved on this phone. It will be sent when the network is back.",
+    "queuedPayment": "Payment · {amount}",
+    "queueRefused": "The server refused this entry."
   }
 }

@@ -288,5 +288,10 @@
   "reports": {
     "title": "Gabaasa",
     "intro": "Kaffaltii walitti qabame fi qoodama kaffaltii ga'an, ji'a Itoophiyaa, torban ykn guyyaan. CSV-tti buusi ykn cuunfaa maxxansi."
+  },
+  "sync": {
+    "queued": "Bilbila kana irratti olkaa'ameera. Yeroo neetworkiin deebi'u ni ergama.",
+    "queuedPayment": "Kaffaltii · {amount}",
+    "queueRefused": "Sarvarichi galmee kana hin fudhanne."
   }
 }

@@ -29,7 +29,6 @@ export function formToObject(formData: FormData, keys: readonly string[]) {
 }
 
 const uuid = z.string().uuid();
-const money = z.coerce.number().positive().max(100_000_000);
 const optionalText = (max: number) =>
   z
     .string()
@@ -64,14 +63,6 @@ export const enrollSchema = z.object({
   installments: z.coerce.number().int().min(0).max(24),
   firstDue: optionalDay,
   documents: z.array(z.enum(DOCUMENT_KINDS)).max(4),
-  clientRef: uuid,
-});
-
-export const paySchema = z.object({
-  enrollment: uuid,
-  amount: money,
-  method: z.enum(PAY_METHODS),
-  reference: optionalText(80),
   clientRef: uuid,
 });
 

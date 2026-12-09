@@ -15,7 +15,6 @@ import {
   instructorSchema,
   lessonSkillsSchema,
   markLessonSchema,
-  paySchema,
   toggleSchema,
   vehicleSchema,
 } from "@/server/validation";
@@ -51,16 +50,6 @@ export async function enrollAction(_prev: ActionState, formData: FormData): Prom
   if (!result.ok) return { error: result.error };
   revalidatePath("/");
   redirect(`/students/${result.data}`);
-}
-
-export async function payAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  await requireLogin();
-  const parsed = paySchema.safeParse(formToObject(formData, ["enrollment", "amount", "method", "reference", "clientRef"]));
-  if (!parsed.success) return { error: "form" };
-  const result = await driving.pay(parsed.data);
-  if (!result.ok) return { error: result.error };
-  refreshStudent(parsed.data.enrollment);
-  redirect(`/students/${parsed.data.enrollment}/payments/${result.data}?new=1`);
 }
 
 export async function bookLessonAction(_prev: ActionState, formData: FormData): Promise<ActionState> {

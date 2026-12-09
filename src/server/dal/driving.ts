@@ -229,15 +229,6 @@ export async function enroll(input: {
   return error ? fail(error) : { ok: true, data };
 }
 
-/** Records a course payment; returns the payment id (the same id again for a retried `clientRef`). */
-export async function pay(input: { enrollment: string; amount: number; method: Enums<"pay_method">; reference?: string; clientRef: string }): Promise<Result<string>> {
-  const supabase = await createClient();
-  const { data, error } = await supabase.rpc("dr_pay", {
-    p_enrollment: input.enrollment, p_amount: input.amount, p_method: input.method, p_reference: input.reference, p_client_ref: input.clientRef,
-  });
-  return error ? fail(error) : { ok: true, data };
-}
-
 export async function bookLesson(input: { enrollment: string; instructor: string; vehicle?: string; date: string; time: string; clientRef: string }): Promise<Result> {
   const supabase = await createClient();
   const { error } = await supabase.rpc("dr_book_lesson", {
