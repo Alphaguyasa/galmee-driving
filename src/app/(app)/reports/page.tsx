@@ -29,7 +29,7 @@ export default async function ReportsPage() {
   const [t, locale, { profile, tenant }] = await Promise.all([getTranslations("reports"), getLocale(), getSession()]);
   if (profile.role === "staff") redirect("/");
   return (
-    <div className="grid max-w-5xl gap-4">
+    <div className="grid max-w-5xl grid-cols-[minmax(0,1fr)] gap-4">
       <div className="grid gap-1">
         <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
         <p className="text-muted-foreground print:hidden">{t("intro")}</p>
