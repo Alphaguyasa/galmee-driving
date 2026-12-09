@@ -12,6 +12,8 @@ import {
   dayRange,
   DRIVING_REPORTS,
   installmentRow,
+  instructorLessonRows,
+  instructorPassRows,
   runnerClient,
   SOURCES,
   type SourceRunner,
@@ -80,6 +82,42 @@ export function ReportsView({ lang, today, tenantName }: { lang: string; today: 
         // A withdrawn student will not pay the rest; their installments are not "due".
         const live = data.filter((r) => names.get(r.enrollment_id)?.status !== "withdrawn");
         return { data: live.map((r) => installmentRow(r, names)), error: null };
+      },
+      [SOURCES.instructorLessons]: async (range, limit) => {
+        if (!range) return fail("range_required");
+        const { data, error } = await supabase
+          .from("dr_lesson_board")
+          .select("enrollment_id, instructor_id, instructor_name, starts_at, ends_at, status")
+          .gte("starts_at", range.from)
+          .lt("starts_at", range.to)
+          .order("starts_at")
+          .limit(limit);
+        if (error) return fail(error.message);
+        return { data: instructorLessonRows(data), error: null };
+      },
+      [SOURCES.passRate]: async (range, limit) => {
+        if (!range) return fail("range_required");
+        const { fromDay, toDay } = dayRange(range);
+        const { data: exams, error } = await supabase
+          .from("dr_exams")
+          .select("id, enrollment_id, exam_on, kind, result")
+          .gte("exam_on", fromDay)
+          .lt("exam_on", toDay)
+          .order("exam_on")
+          .limit(limit);
+        if (error) return fail(error.message);
+        const lessons = [];
+        for (const part of chunks([...new Set(exams.map((x) => x.enrollment_id))])) {
+          const res = await supabase
+            .from("dr_lesson_board")
+            .select("enrollment_id, instructor_id, instructor_name, starts_at, ends_at, status")
+            .in("enrollment_id", part)
+            .eq("status", "attended")
+            .limit(5000);
+          if (res.error) return fail(res.error.message);
+          lessons.push(...res.data);
+        }
+        return { data: instructorPassRows(exams, lessons), error: null };
       },
     };
     return createReportFetcher(runnerClient(runners));
