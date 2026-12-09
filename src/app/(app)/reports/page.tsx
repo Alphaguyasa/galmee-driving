@@ -1,8 +1,28 @@
 import { redirect } from "next/navigation";
+import { Download } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ReportsView } from "@/components/reports-view";
+import { buttonVariants } from "@/components/ui/button";
 import { addisDay } from "@/lib/addis-time";
+import { cn } from "@/lib/utils";
 import { getSession } from "@/server/dal/session";
+
+/** The owner's one-file copy of every record (served by /reports/export-all). */
+async function ExportAll() {
+  const t = await getTranslations("export");
+  return (
+    <section aria-labelledby="export-all" className="grid gap-2 border-t pt-5 md:max-w-md print:hidden">
+      <h2 id="export-all" className="text-lg font-bold">
+        {t("title")}
+      </h2>
+      <p className="text-muted-foreground">{t("hint")}</p>
+      <a href="/reports/export-all" download className={cn(buttonVariants({ variant: "outline", size: "lg" }), "justify-self-start")}>
+        <Download aria-hidden className="size-4" />
+        {t("button")}
+      </a>
+    </section>
+  );
+}
 
 /** Money reports are for owners and managers, like Setup. */
 export default async function ReportsPage() {
@@ -15,6 +35,7 @@ export default async function ReportsPage() {
         <p className="text-muted-foreground print:hidden">{t("intro")}</p>
       </div>
       <ReportsView lang={locale} today={addisDay()} tenantName={tenant.name} />
+      {profile.role === "owner" ? <ExportAll /> : null}
     </div>
   );
 }
