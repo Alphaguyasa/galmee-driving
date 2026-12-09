@@ -32,4 +32,4 @@ Database migrations are in `supabase/migrations`; the cross-tenant test is `supa
 
 ## Deploy
 
-Vercel, connected to this repository; set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+Vercel, connected to this repository; set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Optional: `SENTRY_DSN` (server-only) sends server errors to Sentry.
