@@ -167,6 +167,8 @@ export async function addVehicleAction(_prev: ActionState, formData: FormData): 
 
 async function toggle(table: "dr_courses" | "dr_instructors" | "dr_vehicles", formData: FormData): Promise<ActionState> {
   await requireLogin();
+  // The table policies already refuse staff; without this check a staff tap would update nothing and still say "done".
+  if (!(await requireManager())) return { error: "not_allowed" };
   const parsed = toggleSchema.safeParse(formToObject(formData, ["id", "active"]));
   if (!parsed.success) return { error: "form" };
   const result = await driving.setActive(table, parsed.data.id, parsed.data.active === "true");
