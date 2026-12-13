@@ -74,7 +74,7 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 ## M5: Client ready
 
 - [ ] Receipt printing (58/80 mm thermal) and Telegram receipt
-- [ ] Data import from Excel/CSV
+- [x] Data import from Excel/CSV (student list: name, phone, course, start, national ID, paid so far, installments left)
 - [x] Export all tenant data to Excel
 - [x] Error monitoring hook (Sentry, DSN via env)
 - [x] README: setup, env vars, deploy steps

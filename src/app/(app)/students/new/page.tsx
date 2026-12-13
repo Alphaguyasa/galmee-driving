@@ -11,17 +11,21 @@ import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
 import { addDays, addisDay } from "@/lib/addis-time";
 import { formatBirr } from "@/lib/money";
+import { FileSpreadsheet } from "lucide-react";
 import { listCourses } from "@/server/dal/driving";
+import { getSession } from "@/server/dal/session";
 import { DOCUMENT_KINDS, PAY_METHODS } from "@/server/validation";
 
 export default async function NewStudentPage() {
-  const [t, tDocs, tMethods, locale, courses] = await Promise.all([
+  const [t, tDocs, tMethods, locale, courses, session] = await Promise.all([
     getTranslations("newStudent"),
     getTranslations("documents"),
     getTranslations("methods"),
     getLocale() as Promise<Locale>,
     listCourses(),
+    getSession(),
   ]);
+  const canImport = session.profile.role !== "staff";
   const active = courses.filter((c) => c.active);
   const birr = (await getTranslations("common"))("birr");
   const today = addisDay();
@@ -41,6 +45,12 @@ export default async function NewStudentPage() {
   return (
     <div className="grid max-w-xl gap-4">
       <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
+      {canImport ? (
+        <Link href="/students/import" className="flex h-12 items-center gap-2 justify-self-start text-sm font-semibold text-trade underline underline-offset-4">
+          <FileSpreadsheet className="size-4" aria-hidden />
+          {t("importLink")}
+        </Link>
+      ) : null}
       <ActionForm action={enrollAction} submitLabel={t("submit")} className="grid gap-4">
         <ClientRef />
         <div className="grid gap-2">

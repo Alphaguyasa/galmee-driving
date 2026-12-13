@@ -236,6 +236,18 @@ export async function enroll(input: {
   return error ? fail(error) : { ok: true, data };
 }
 
+/** Which of these registration references are already in the school (null when the lookup failed). */
+export async function existingClientRefs(refs: string[]): Promise<string[] | null> {
+  const supabase = await createClient();
+  const found: string[] = [];
+  for (let i = 0; i < refs.length; i += 150) {
+    const { data, error } = await supabase.from("dr_enrollments").select("client_ref").in("client_ref", refs.slice(i, i + 150));
+    if (error) return null;
+    for (const d of data) if (d.client_ref) found.push(d.client_ref);
+  }
+  return found;
+}
+
 export async function bookLesson(input: { enrollment: string; instructor: string; vehicle?: string; date: string; time: string; clientRef: string }): Promise<Result> {
   const supabase = await createClient();
   const { error } = await supabase.rpc("dr_book_lesson", {

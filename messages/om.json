@@ -132,7 +132,8 @@
     "installments": "Baay'ina kaffaltii hafe",
     "installmentsHint": "Guyyaa jalqabaa irraa ji'a ji'aan kaffaltii tokko.",
     "firstDue": "Guyyaa kaffaltii jalqabaa",
-    "submit": "Barataa galmeessi"
+    "submit": "Barataa galmeessi",
+    "importLink": "Tarreen Excel keessa qabduu? Galchi"
   },
   "documents": {
     "id_card": "Eenyummeessa",
@@ -382,6 +383,52 @@
       "sheet": "Waraqaa",
       "rows": "Tarreewwan",
       "truncated": "Tarreewwan {cap} jalqabaa qofa; garagalcha guutuu gaafadhaa"
+    }
+  },
+  "studentImport": {
+    "title": "Barattoota Excel irraa galchi",
+    "back": "Gara galmeetti deebi'i",
+    "intro": "Barattoota qabdan yeroo tokkotti appii keessa galchaa. Tarreen tokkoon tokkoon akkuma unkaatti galmaa'a: kaffaltii koorsii, kan duraan kaffalame fi kaffaltiiwwan hafan.",
+    "step1": "Faayilii duwwaa armaan gadii buusi, ykn tarree kee mataa gaaffii kolonii walfakkaatu qabu fayyadami.",
+    "step2": "Tarree tokkotti barataa tokko: maqaa guutuu, bilbila, koorsii, guyyaa jalqabaa (guyyaa/ji'a/waggaa), eenyummaa, kan hanga ammaatti kaffalame, baay'ina kaffaltii hafe, guyyaa kaffaltii jalqabaa. Maqaa fi koorsii qofatu dirqama.",
+    "step3": "Excel keessatti File > Save as > CSV UTF-8 filadhu, sana booda faayilicha asitti filadhu.",
+    "coursesHint": "Koorsiin akkuma appii keessatti jirutti barreeffamuu qaba: {courses}.",
+    "paidHint": "Kan barataan duraan kaffale har'a akka kaffaltii tokkootti (mala: Kan biraa) galmaa'a. Guyyaan jalqabaa duwwaa yoo ta'e har'a; guyyaan kaffaltii jalqabaa yoo hin jiraanne, hafni guyyaa 30 jalqabaan booda ga'a (har'a dura hin ta'u).",
+    "template": "Faayilii duwwaa buusi (CSV)",
+    "chooseFile": "Faayilii CSV filadhu",
+    "previewTitle": "Osoo hin kuusin dura mirkaneessi: {file}",
+    "readyCount": "{count, plural, one {Barataa # qophaa'e} other {Barattoota # qophaa'an}}",
+    "problemCount": "{count, plural, one {Tarreen # sirreeffamuu qaba} other {Tarreewwan # sirreeffamuu qabu}}",
+    "problemHint": "Tarreewwan kun hin galan. Excel keessatti sirreessiitii faayilicha irra deebi'ii filadhu, ykn tokko tokkoon galmeessi.",
+    "line": "Tarree {line}",
+    "showReady": "Barattoota qophaa'an agarsiisi",
+    "owes": "Ammayyuu {amount} qaba",
+    "paidUp": "Guutummaan kaffalameera",
+    "importButton": "{count, plural, one {Barataa # galmeessi} other {Barattoota # galmeessi}}",
+    "importing": "Barattoota galmeessaa jira…",
+    "done": "{count, plural, =0 {Barataan haaraan hin jiru.} one {Barataan # galmaa'eera.} other {Barattoonni # galmaa'aniiru.}}",
+    "doneExisting": "{count, plural, one {# duraan appii keessa ture, akkuma jirutti hafe.} other {# duraan appii keessa turan, akkuma jiranitti hafan.}}",
+    "doneFailed": "{count, plural, one {# hin kuufamne. Walqunnamtii kee mirkaneessiitii faayilii sana irra deebi'ii galchi; kan galmaa'an lammata hin galan.} other {# hin kuufamne. Walqunnamtii kee mirkaneessiitii faayilii sana irra deebi'ii galchi; kan galmaa'an lammata hin galan.}}",
+    "errorUnreadable": "Faayiliin kun dubbifamuu hin danda'u. Excel keessatti akka CSV UTF-8 (.xlsx miti) kuusiitii irra deebi'ii yaali. Hanga 2 MB.",
+    "errorEmpty": "Faayilichi mataduree kolonii jalatti tarree barataa hin qabu.",
+    "errorTooMany": "Faayilichi tarree {count} qaba. Yeroo tokkotti hanga {max} qofa galchi.",
+    "errorColumns": "Koloniiwwan kun tarree jalqabaa keessa hin jiran: {columns}.",
+    "errorRole": "Kana kan gochuu danda'u abbaa qabeenyaa ykn hoogganaa qofa.",
+    "errorImportInvalid": "Erga faayilichi mirkanaa'ee booda koorsiin jijjiirameera. Faayilicha irra deebi'ii filadhu.",
+    "column": {
+      "fullName": "Maqaa guutuu",
+      "course": "Koorsii"
+    },
+    "problem": {
+      "name": "Maqaan hin jiru",
+      "phone": "Bilbilli sirrii miti (fkn. 0911 234 567)",
+      "course": "Koorsiin akkasii hin jiru",
+      "start": "Guyyaan jalqabaa sirrii miti ykn gara fuulduraa",
+      "paid": "Kan kaffalame lakkoofsa miti",
+      "overpaid": "Kan kaffalame kaffaltii koorsii caala",
+      "installments": "Kaffaltiiwwan 1 hanga 24 ta'uu qabu",
+      "firstDue": "Guyyaan kaffaltii jalqabaa sirrii miti",
+      "phoneTwice": "Bilbila tokko koorsii kana irratti si'a lama"
     }
   }
 }

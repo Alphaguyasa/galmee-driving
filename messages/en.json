@@ -132,7 +132,8 @@
     "installments": "Installments for the rest",
     "installmentsHint": "One payment each month from the first due date.",
     "firstDue": "First installment due",
-    "submit": "Register student"
+    "submit": "Register student",
+    "importLink": "Have a list in Excel? Import it"
   },
   "documents": {
     "id_card": "ID card",
@@ -382,6 +383,52 @@
       "sheet": "Sheet",
       "rows": "Rows",
       "truncated": "Only the first {cap} rows; ask for a full copy"
+    }
+  },
+  "studentImport": {
+    "title": "Import students from Excel",
+    "back": "Back to registration",
+    "intro": "Bring the students you already have into the app in one go. Each row is registered like the form: course fee, what was already paid and the installments left.",
+    "step1": "Download the blank file below, or use your own list with the same column titles.",
+    "step2": "One student per row: full name, phone, course, start date (day/month/year), national ID, paid so far, number of installments left, first due date. Only name and course are required.",
+    "step3": "In Excel choose File > Save as > CSV UTF-8, then pick that file here.",
+    "coursesHint": "The course must be written as in the app: {courses}.",
+    "paidHint": "What a student already paid is recorded today as one payment, method Other. An empty start date means today; with no first due date, the rest is due 30 days after the start (never before today).",
+    "template": "Download the blank file (CSV)",
+    "chooseFile": "Choose the CSV file",
+    "previewTitle": "Check before saving: {file}",
+    "readyCount": "{count, plural, one {# student ready} other {# students ready}}",
+    "problemCount": "{count, plural, one {# row needs fixing} other {# rows need fixing}}",
+    "problemHint": "These rows will not be added. Fix them in Excel and choose the file again, or register them one by one.",
+    "line": "Row {line}",
+    "showReady": "Show the students that are ready",
+    "owes": "Still owes {amount}",
+    "paidUp": "Fully paid",
+    "importButton": "{count, plural, one {Register # student} other {Register # students}}",
+    "importing": "Registering students…",
+    "done": "{count, plural, =0 {No new students.} one {# student registered.} other {# students registered.}}",
+    "doneExisting": "{count, plural, one {# was already in the app and was left as it is.} other {# were already in the app and were left as they are.}}",
+    "doneFailed": "{count, plural, one {# not saved. Check your connection and import the same file again; students already registered are not added twice.} other {# not saved. Check your connection and import the same file again; students already registered are not added twice.}}",
+    "errorUnreadable": "This file cannot be read. In Excel save it as CSV UTF-8 (not .xlsx) and try again. Files up to 2 MB.",
+    "errorEmpty": "The file has no student rows under the column titles.",
+    "errorTooMany": "The file has {count} rows. Import at most {max} at a time.",
+    "errorColumns": "These columns are missing from the first row: {columns}.",
+    "errorRole": "Only the owner or a manager can do this.",
+    "errorImportInvalid": "A course changed since the file was checked. Choose the file again.",
+    "column": {
+      "fullName": "Full name",
+      "course": "Course"
+    },
+    "problem": {
+      "name": "Name missing",
+      "phone": "Phone not valid (e.g. 0911 234 567)",
+      "course": "No such course",
+      "start": "Start date not valid or in the future",
+      "paid": "Paid is not a number",
+      "overpaid": "Paid is more than the course fee",
+      "installments": "Installments must be 1 to 24",
+      "firstDue": "First due date not valid",
+      "phoneTwice": "Same phone twice on this course"
     }
   }
 }
