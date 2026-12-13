@@ -1,10 +1,11 @@
 import { getTranslations } from "next-intl/server";
 import { LogOut } from "lucide-react";
-import { logout } from "@/actions/auth";
 import { AppNav } from "@/components/app-nav";
 import { OfflineBanner } from "@/components/galmee/offline-banner";
 import { OfflineSync } from "@/components/offline-sync";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { LogoutForm } from "@/components/logout-form";
+import { PageWarmup } from "@/components/page-warmup";
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 
@@ -56,12 +57,12 @@ export async function AppShell({ tenantName, logoUrl, userName, roleLabel, role,
             <div className="text-muted-foreground">{roleLabel}</div>
           </div>
           <LanguageSwitcher />
-          <form action={logout}>
+          <LogoutForm>
             <Button variant="outline" size="sm" className="w-full">
               <LogOut aria-hidden />
               {t("logout")}
             </Button>
-          </form>
+          </LogoutForm>
         </div>
       </aside>
 
@@ -71,7 +72,7 @@ export async function AppShell({ tenantName, logoUrl, userName, roleLabel, role,
           <div className="flex items-center gap-1">
             <OfflineSync role={role} className="bg-card text-foreground data-[sync=synced]:hidden" />
             <LanguageSwitcher inverse />
-            <form action={logout}>
+            <LogoutForm>
               <Button
                 variant="ghost"
                 size="icon"
@@ -80,10 +81,11 @@ export async function AppShell({ tenantName, logoUrl, userName, roleLabel, role,
               >
                 <LogOut aria-hidden />
               </Button>
-            </form>
+            </LogoutForm>
           </div>
         </header>
         <OfflineBanner label={tCommon("offline")} className="print:hidden" />
+        <PageWarmup />
         <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 pt-4 pb-24 md:p-8 print:m-0 print:p-0">{children}</main>
       </div>
 
