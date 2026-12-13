@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createReportFetcher, tileValue } from "@/lib/galmee/report";
 import { reportCsv } from "@/lib/galmee/report-csv";
-import { chunks, collectionRow, dayRange, DRIVING_REPORTS, installmentRow, instructorLessonRows, instructorPassRows, runnerClient, SOURCES } from "./reports";
+import { chunks, collectionRow, completeLessons, dayRange, DRIVING_REPORTS, installmentRow, instructorLessonRows, instructorPassRows, runnerClient, SOURCES } from "./reports";
 
 const names = new Map([["e1", { id: "e1", student_name: "Lensa Bekele", student_phone: "0911000001", course_name: "Automobile" }]]);
 
@@ -123,5 +123,12 @@ describe("instructor reports", () => {
       ["Getachew", 2, 1, 1, 50],
       ["", 1, 0, 1, 0],
     ]);
+  });
+});
+
+describe("completeLessons", () => {
+  it("keeps complete view rows and drops rows with a missing key column", () => {
+    const full = { enrollment_id: "e", instructor_id: "i", instructor_name: null, starts_at: "2026-12-01T05:00:00Z", ends_at: "2026-12-01T06:00:00Z", status: "attended" };
+    expect(completeLessons([full, { ...full, instructor_id: null }, { ...full, starts_at: null }])).toEqual([full]);
   });
 });

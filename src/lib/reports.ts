@@ -109,6 +109,17 @@ export function installmentRow(
 
 type LessonLike = { enrollment_id: string; instructor_id: string; instructor_name: string | null; starts_at: string; ends_at: string; status: string };
 
+type ViewLesson = { [K in keyof LessonLike]: LessonLike[K] | null };
+
+/** Lesson rows from the `dr_lesson_board` view (whose columns are typed nullable), keeping only complete ones. */
+export function completeLessons(rows: ViewLesson[]): LessonLike[] {
+  return rows.flatMap((l) =>
+    l.enrollment_id && l.instructor_id && l.starts_at && l.ends_at && l.status
+      ? [{ enrollment_id: l.enrollment_id, instructor_id: l.instructor_id, instructor_name: l.instructor_name, starts_at: l.starts_at, ends_at: l.ends_at, status: l.status }]
+      : [],
+  );
+}
+
 /**
  * Lessons per instructor in the period: attended, missed by the student, cancelled, hours
  * actually taught and how many students they taught. One row per instructor, busiest first.

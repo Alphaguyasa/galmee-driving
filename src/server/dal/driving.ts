@@ -8,6 +8,9 @@ import { skillsGained, withSkills } from "@/lib/lesson-skills";
 import { balanceAfterPayment, type PaymentReceipt } from "@/lib/driving-receipt";
 import { SCAN_BUCKET } from "@/lib/document-scan";
 
+/** The generated types mark every SQL function argument as non-null; these functions take null for "not given". */
+const SQL_NULL = null as unknown as string;
+
 export type Result<T = void> = { ok: true; data: T } | { ok: false; error: string };
 
 function fail(error: { message: string; code?: string } | null): { ok: false; error: string } {
@@ -135,7 +138,7 @@ export async function getPaymentReceipt(paymentId: string, enrollmentId: string)
   const b = board.data;
   return {
     id: p.id, enrollmentId: p.enrollment_id, amount: Number(p.amount), method: p.method, reference: p.reference, createdAt: p.created_at,
-    studentName: b.student_name, studentPhone: b.student_phone, courseName: b.course_name, fee: Number(b.fee),
+    studentName: b.student_name ?? "", studentPhone: b.student_phone, courseName: b.course_name ?? "", fee: Number(b.fee),
     balanceAfter: balanceAfterPayment(
       Number(b.balance),
       { id: p.id, createdAt: p.created_at },
@@ -226,7 +229,7 @@ export async function enroll(input: {
 }): Promise<Result<string>> {
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("dr_enroll", {
-    p_name: input.name, p_phone: input.phone ?? null, p_course: input.course, p_start: input.start,
+    p_name: input.name, p_phone: input.phone ?? SQL_NULL, p_course: input.course, p_start: input.start,
     p_national_id: input.nationalId, p_documents: input.documents, p_down: input.down, p_method: input.method,
     p_installments: input.installments, p_first_due: input.firstDue, p_client_ref: input.clientRef,
   });
@@ -236,7 +239,7 @@ export async function enroll(input: {
 export async function bookLesson(input: { enrollment: string; instructor: string; vehicle?: string; date: string; time: string; clientRef: string }): Promise<Result> {
   const supabase = await createClient();
   const { error } = await supabase.rpc("dr_book_lesson", {
-    p_enrollment: input.enrollment, p_instructor: input.instructor, p_vehicle: input.vehicle ?? null,
+    p_enrollment: input.enrollment, p_instructor: input.instructor, p_vehicle: input.vehicle ?? SQL_NULL,
     p_starts_at: addisInstant(input.date, input.time), p_client_ref: input.clientRef,
   });
   return error ? fail(error) : { ok: true, data: undefined };

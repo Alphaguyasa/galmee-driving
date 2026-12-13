@@ -9,6 +9,7 @@ import { createReportFetcher } from "@/lib/galmee/report";
 import {
   chunks,
   collectionRow,
+  completeLessons,
   dayRange,
   DRIVING_REPORTS,
   installmentRow,
@@ -35,7 +36,7 @@ async function studentNames(supabase: Client, ids: string[]): Promise<Map<string
       .select("id, student_name, student_phone, course_name, status")
       .in("id", part);
     if (error) return null;
-    for (const s of data) names.set(s.id, s as Student);
+    for (const s of data) if (s.id) names.set(s.id, s as Student);
   }
   return names;
 }
@@ -93,7 +94,7 @@ export function ReportsView({ lang, today, tenantName }: { lang: string; today: 
           .order("starts_at")
           .limit(limit);
         if (error) return fail(error.message);
-        return { data: instructorLessonRows(data), error: null };
+        return { data: instructorLessonRows(completeLessons(data)), error: null };
       },
       [SOURCES.passRate]: async (range, limit) => {
         if (!range) return fail("range_required");
@@ -115,7 +116,7 @@ export function ReportsView({ lang, today, tenantName }: { lang: string; today: 
             .eq("status", "attended")
             .limit(5000);
           if (res.error) return fail(res.error.message);
-          lessons.push(...res.data);
+          lessons.push(...completeLessons(res.data));
         }
         return { data: instructorPassRows(exams, lessons), error: null };
       },

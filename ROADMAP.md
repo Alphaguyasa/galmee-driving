@@ -10,7 +10,7 @@
 - [x] Ethiopian calendar date display helper + tests
 - [x] App shell: bottom navigation on mobile, sidebar on desktop, tenant name and logo
 - [ ] Staff management (owner only): invite staff, set role
-- [ ] Generated Supabase TypeScript types committed
+- [x] Generated Supabase TypeScript types committed
 
 ## M1: Core screens
 
@@ -19,6 +19,7 @@
 - [x] Payments and credit: record payment, credit statement
 - [x] Reports: today / this week / this Ethiopian month; export CSV
 - [x] Offline queue for the main money action with sync status indicator
+- [x] Board, today's schedule, exams and today's students' cards open after a cold start with no network; logout removes them from the phone
 
 ## M2: Galmee Driving School features
 
