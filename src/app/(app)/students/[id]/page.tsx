@@ -6,6 +6,7 @@ import { addExamAction, bookLessonAction, documentAction, examResultAction } fro
 import { ActionForm } from "@/components/driving/action-form";
 import { ClientRef } from "@/components/driving/client-ref";
 import { DateField, SelectField } from "@/components/driving/fields";
+import { ScanUpload, ScanView } from "@/components/driving/document-scan";
 import { LessonRow } from "@/components/driving/lesson-row";
 import { PayForm } from "@/components/driving/pay-form";
 import { SkillProgress } from "@/components/driving/skill-picker";
@@ -47,8 +48,9 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
     listVehicles(),
   ]);
   if (!card) notFound();
-  const canRemoveDocuments = (await getSession()).profile.role !== "staff";
-  const { student: s, lessons, installments, payments, exams, documents } = card;
+  const session = await getSession();
+  const canRemoveDocuments = session.profile.role !== "staff";
+  const { student: s, lessons, installments, payments, exams, documents, scans } = card;
   const today = addisDay();
   const money = (n: number) => formatBirr(n, locale);
   const birr = (await getTranslations("common"))("birr");
@@ -216,23 +218,32 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
       </Section>
 
       <Section title={t("documents")}>
+        <p className="text-sm text-muted-foreground">{t("scanHint")}</p>
         <ul>
           {DOCUMENT_KINDS.map((kind) => {
             const has = documents.includes(kind);
+            const scan = scans[kind];
+            const paper = tDocs(kind);
             return (
-              <li key={kind} className="flex items-center justify-between gap-3 border-b py-2">
-                <span className="inline-flex items-center gap-2">
-                  {has ? <CheckCircle2 aria-hidden className="size-5" /> : <Circle aria-hidden className="size-5 text-muted-foreground" />}
-                  {tDocs(kind)}
-                  <span className="sr-only">{has ? t("docReceived") : t("docMissing")}</span>
-                </span>
-                {has && !canRemoveDocuments ? null : (
-                  <ActionForm action={documentAction} submitLabel={has ? t("docRemove") : t("docMark")} size="sm" variant="outline" className="contents">
-                    <input type="hidden" name="enrollment" value={s.id} />
-                    <input type="hidden" name="kind" value={kind} />
-                    <input type="hidden" name="received" value={has ? "false" : "true"} />
-                  </ActionForm>
-                )}
+              <li key={kind} className="grid gap-1 border-b py-2">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="inline-flex items-center gap-2">
+                    {has ? <CheckCircle2 aria-hidden className="size-5" /> : <Circle aria-hidden className="size-5 text-muted-foreground" />}
+                    {paper}
+                    <span className="sr-only">{has ? t("docReceived") : t("docMissing")}</span>
+                  </span>
+                  {has && !canRemoveDocuments ? null : (
+                    <ActionForm action={documentAction} submitLabel={has ? t("docRemove") : t("docMark")} size="sm" variant="outline" className="contents">
+                      <input type="hidden" name="enrollment" value={s.id} />
+                      <input type="hidden" name="kind" value={kind} />
+                      <input type="hidden" name="received" value={has ? "false" : "true"} />
+                    </ActionForm>
+                  )}
+                </div>
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  {scan ? <ScanView path={scan} paper={paper} student={s.student_name} /> : <span className="text-sm text-muted-foreground">{t("scanNone")}</span>}
+                  <ScanUpload tenant={session.tenant.id} enrollment={s.id} kind={kind} paper={paper} hasScan={Boolean(scan)} />
+                </div>
               </li>
             );
           })}

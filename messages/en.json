@@ -87,7 +87,9 @@
     "plate_taken": "That plate is already in the list.",
     "overpayment": "That is more than the balance.",
     "lesson_not_attended": "Skills can only be ticked for an attended lesson.",
-    "bad_skill": "Unknown skill."
+    "bad_skill": "Unknown skill.",
+    "bad_file": "That file could not be linked to this student.",
+    "file_missing": "The upload did not finish. Try again."
   },
   "board": {
     "search": "Search name or phone",
@@ -183,7 +185,23 @@
     "docMissing": "not received",
     "docMark": "Received",
     "docRemove": "Undo",
-    "skills": "Skills"
+    "skills": "Skills",
+    "scanHint": "Keep a photo or PDF of each paper. Only people in your school can open them.",
+    "scanNone": "No scan",
+    "scanAdd": "Add scan",
+    "scanReplace": "Replace scan",
+    "scanSaving": "Uploading…",
+    "scanTooBig": "That file is too big. A PDF can be up to 3 MB.",
+    "scanBadType": "Choose a photo or a PDF.",
+    "scanFailed": "The scan was not saved. Try again.",
+    "scanOffline": "Scans need the internet. Try again when you are online.",
+    "scanView": "View scan",
+    "scanOpening": "Opening…",
+    "scanViewFailed": "The scan could not be opened. Try again.",
+    "scanOpenPdf": "Open the PDF",
+    "scanViewTitle": "{paper}: {name}",
+    "scanViewAlt": "Scan of {paper} for {name}",
+    "scanClose": "Close"
   },
   "lessons": {
     "status": {

@@ -64,9 +64,9 @@ export type Database = {
         Relationships: []
       }
       dr_documents: {
-        Row: { id: string; tenant_id: string; enrollment_id: string; kind: string; received_at: string; received_by: string|null }
-        Insert: { id?: string; tenant_id?: string; enrollment_id?: string; kind?: string; received_at?: string; received_by?: string|null }
-        Update: { id?: string; tenant_id?: string; enrollment_id?: string; kind?: string; received_at?: string; received_by?: string|null }
+        Row: { id: string; tenant_id: string; enrollment_id: string; kind: string; received_at: string; received_by: string|null; file_path: string|null }
+        Insert: { id?: string; tenant_id?: string; enrollment_id?: string; kind?: string; received_at?: string; received_by?: string|null; file_path?: string|null }
+        Update: { id?: string; tenant_id?: string; enrollment_id?: string; kind?: string; received_at?: string; received_by?: string|null; file_path?: string|null }
         Relationships: []
       }
       dr_lesson_skills: {
@@ -894,6 +894,7 @@ export type Database = {
       }
       dr_mark_lesson: { Args: { p_lesson: string; p_status: string }; Returns: undefined }
       dr_set_lesson_skills: { Args: { p_lesson: string; p_skills: string[] }; Returns: string[] }
+      dr_attach_document: { Args: { p_enrollment: string; p_kind: string; p_path: string }; Returns: string | null }
       dr_add_exam: {
         Args: { p_enrollment: string; p_kind: string; p_exam_on: string; p_place?: string; p_client_ref?: string }
         Returns: string

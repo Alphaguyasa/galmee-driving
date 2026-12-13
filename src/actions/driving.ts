@@ -4,8 +4,10 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import * as driving from "@/server/dal/driving";
 import { getSession, getUserId } from "@/server/dal/session";
+import { isScanPathFor } from "@/lib/document-scan";
 import {
   addExamSchema,
+  attachScanSchema,
   bookLessonSchema,
   courseSchema,
   documentSchema,
@@ -113,6 +115,18 @@ export async function documentAction(_prev: ActionState, formData: FormData): Pr
   // Staff may mark a document received; only owners and managers may remove one.
   if (parsed.data.received !== "true" && !(await requireManager())) return { error: "not_allowed" };
   const result = await driving.setDocument(parsed.data.enrollment, parsed.data.kind, parsed.data.received === "true");
+  if (!result.ok) return { error: result.error };
+  revalidatePath(`/students/${parsed.data.enrollment}`);
+  return { done: true };
+}
+
+/** Links a scan the phone has just uploaded to one of the student's papers. */
+export async function attachScanAction(input: { enrollment: string; kind: string; path: string }): Promise<ActionState> {
+  await requireLogin();
+  const parsed = attachScanSchema.safeParse(input);
+  if (!parsed.success || !isScanPathFor(parsed.data.path, parsed.data.enrollment)) return { error: "bad_file" };
+  const { profile } = await getSession();
+  const result = await driving.attachScan(parsed.data.enrollment, parsed.data.kind, parsed.data.path, profile.role !== "staff");
   if (!result.ok) return { error: result.error };
   revalidatePath(`/students/${parsed.data.enrollment}`);
   return { done: true };

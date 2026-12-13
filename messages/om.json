@@ -87,7 +87,9 @@
     "plate_taken": "Gabateen sun tarree keessa jira.",
     "overpayment": "Kun haftee caala.",
     "lesson_not_attended": "Dandeettiin barnoota irratti argamee qofaaf filatama.",
-    "bad_skill": "Dandeettii hin beekamne."
+    "bad_skill": "Dandeettii hin beekamne.",
+    "bad_file": "Faayiliin kun barataa kanaan walqabachuu hin dandeenye.",
+    "file_missing": "Olkaa'uun hin xumuramne. Irra deebi'ii yaali."
   },
   "board": {
     "search": "Maqaa ykn bilbila barbaadi",
@@ -183,7 +185,23 @@
     "docMissing": "hin fudhatamne",
     "docMark": "Fudhadhe",
     "docRemove": "Deebisi",
-    "skills": "Dandeettii"
+    "skills": "Dandeettii",
+    "scanHint": "Waraqaa tokkoon tokkoon suuraa ykn PDF kuusi. Namoota mana barumsa keessanii qofatu banuu danda'a.",
+    "scanNone": "Iskaanii hin jiru",
+    "scanAdd": "Iskaanii ida'i",
+    "scanReplace": "Iskaanii jijjiiri",
+    "scanSaving": "Olkaa'aa jira…",
+    "scanTooBig": "Faayiliin kun baay'ee guddaa dha. PDF hanga 3 MB ta'uu danda'a.",
+    "scanBadType": "Suuraa ykn PDF filadhu.",
+    "scanFailed": "Iskaaniin hin kuufamne. Irra deebi'ii yaali.",
+    "scanOffline": "Iskaaniin interneetii barbaada. Yeroo interneetiin jiru irra deebi'ii yaali.",
+    "scanView": "Iskaanii ilaali",
+    "scanOpening": "Banaa jira…",
+    "scanViewFailed": "Iskaaniin banamuu hin dandeenye. Irra deebi'ii yaali.",
+    "scanOpenPdf": "PDF bani",
+    "scanViewTitle": "{paper}: {name}",
+    "scanViewAlt": "Iskaanii {paper} kan {name}",
+    "scanClose": "Cufi"
   },
   "lessons": {
     "status": {

@@ -6,6 +6,7 @@ import type { Enums } from "@/lib/database.types";
 import type { DocumentKind, Skill } from "@/server/validation";
 import { skillsGained, withSkills } from "@/lib/lesson-skills";
 import { balanceAfterPayment, type PaymentReceipt } from "@/lib/driving-receipt";
+import { SCAN_BUCKET } from "@/lib/document-scan";
 
 export type Result<T = void> = { ok: true; data: T } | { ok: false; error: string };
 
@@ -62,6 +63,8 @@ export type StudentCard = {
   student: StudentRow;
   nationalId: string | null;
   documents: DocumentKind[];
+  /** Stored scan path per paper, for papers that have one. */
+  scans: Partial<Record<DocumentKind, string>>;
   lessons: LessonRow[];
   /** Each skill the student has shown in an attended lesson, with the first lesson start. */
   skills: { skill: Skill; firstAt: string }[];
@@ -93,7 +96,7 @@ export async function getStudent(id: string): Promise<StudentCard | null> {
   const [board, enrollment, documents, lessons, installments, payments, exams, skills] = await Promise.all([
     supabase.from("dr_student_board").select(BOARD_COLUMNS).eq("id", id).maybeSingle(),
     supabase.from("dr_enrollments").select("national_id").eq("id", id).maybeSingle(),
-    supabase.from("dr_documents").select("kind").eq("enrollment_id", id),
+    supabase.from("dr_documents").select("kind, file_path").eq("enrollment_id", id),
     supabase.from("dr_lesson_board").select(LESSON_COLUMNS).eq("enrollment_id", id).order("starts_at", { ascending: false }).limit(200),
     supabase.from("dr_installments").select("id, seq, due_on, amount, paid").eq("enrollment_id", id).order("seq"),
     supabase.from("dr_payments").select("id, amount, method, reference, created_at").eq("enrollment_id", id).order("created_at", { ascending: false }).limit(100),
@@ -107,6 +110,7 @@ export async function getStudent(id: string): Promise<StudentCard | null> {
     student: board.data as StudentRow,
     nationalId: enrollment.data?.national_id ?? null,
     documents: (documents.data ?? []).map((d) => d.kind as DocumentKind),
+    scans: Object.fromEntries((documents.data ?? []).filter((d) => d.file_path).map((d) => [d.kind, d.file_path as string])),
     lessons: lessonRows,
     skills: skillsGained(lessonRows),
     installments: (installments.data ?? []).map((i) => ({ id: i.id, seq: i.seq, dueOn: i.due_on, amount: i.amount, paid: i.paid })),
@@ -260,10 +264,37 @@ export async function recordExamResult(exam: string, result: string): Promise<Re
 
 export async function setDocument(enrollment: string, kind: DocumentKind, received: boolean): Promise<Result> {
   const supabase = await createClient();
-  const { error } = received
-    ? await supabase.from("dr_documents").upsert({ enrollment_id: enrollment, kind }, { onConflict: "enrollment_id,kind", ignoreDuplicates: true })
-    : await supabase.from("dr_documents").delete().eq("enrollment_id", enrollment).eq("kind", kind);
-  return error ? fail(error) : { ok: true, data: undefined };
+  if (received) {
+    const { error } = await supabase
+      .from("dr_documents")
+      .upsert({ enrollment_id: enrollment, kind }, { onConflict: "enrollment_id,kind", ignoreDuplicates: true });
+    return error ? fail(error) : { ok: true, data: undefined };
+  }
+  // Undo also removes the stored scan, so a paper taken back leaves nothing behind in Storage.
+  const { data, error } = await supabase
+    .from("dr_documents")
+    .delete()
+    .eq("enrollment_id", enrollment)
+    .eq("kind", kind)
+    .select("file_path");
+  if (error) return fail(error);
+  const paths = (data ?? []).map((d) => d.file_path).filter((p): p is string => Boolean(p));
+  if (paths.length > 0) await supabase.storage.from(SCAN_BUCKET).remove(paths);
+  return { ok: true, data: undefined };
+}
+
+/**
+ * Links an uploaded scan to a paper and marks it received. `dr_attach_document` checks the
+ * path is this school's and this student's and that the file is really in the bucket.
+ * The scan it replaces is removed when the role may delete files (owners and managers);
+ * for desk staff the storage rule keeps it, and an owner can clear it later.
+ */
+export async function attachScan(enrollment: string, kind: DocumentKind, path: string, mayDelete: boolean): Promise<Result> {
+  const supabase = await createClient();
+  const { data: replaced, error } = await supabase.rpc("dr_attach_document", { p_enrollment: enrollment, p_kind: kind, p_path: path });
+  if (error) return fail(error);
+  if (replaced && mayDelete) await supabase.storage.from(SCAN_BUCKET).remove([replaced]);
+  return { ok: true, data: undefined };
 }
 
 export async function addCourse(input: { name: string; licenceClass?: string; lessonsTotal: number; lessonMinutes: number; fee: number }): Promise<Result> {

@@ -95,6 +95,12 @@ export const documentSchema = z.object({
   received: z.enum(["true", "false"]),
 });
 
+export const attachScanSchema = z.object({
+  enrollment: uuid,
+  kind: z.enum(DOCUMENT_KINDS),
+  path: z.string().max(200),
+});
+
 export const courseSchema = z.object({
   name: z.string().trim().min(2).max(120),
   licenceClass: optionalText(40),

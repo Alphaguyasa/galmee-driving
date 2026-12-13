@@ -23,7 +23,7 @@
 ## M2: Galmee Driving School features
 
 - [x] Student registration with document checklist
-- [ ] Upload scanned student documents (Supabase Storage): one bucket and a list per student, nothing more (built in M-next)
+- [x] Upload scanned student documents (Supabase Storage): one bucket and a list per student, nothing more (built in M-next)
 - [x] Course packages
 - [x] Lesson schedule per instructor and vehicle
 - [x] Attendance
@@ -41,7 +41,7 @@
 ## M-next: Tier 1 close-out
 
 - [x] Installment receipt layout + print/reprint
-- [ ] Storage bucket + upload on student card (`dr_documents`)
+- [x] Storage bucket + upload on student card (`dr_documents`)
 - [x] Fix the `dr_documents` delete policy while touching it
 
 ## M-after: Tier 2 and 3

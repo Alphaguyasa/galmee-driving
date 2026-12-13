@@ -87,7 +87,9 @@
     "plate_taken": "ያ ሰሌዳ ዝርዝሩ ውስጥ አለ።",
     "overpayment": "ይህ ከቀሪው ይበልጣል።",
     "lesson_not_attended": "ችሎታ መመረጥ የሚችለው ለተገኘበት ትምህርት ብቻ ነው።",
-    "bad_skill": "ያልታወቀ ችሎታ።"
+    "bad_skill": "ያልታወቀ ችሎታ።",
+    "bad_file": "ፋይሉ ከዚህ ተማሪ ጋር ሊያያዝ አልቻለም።",
+    "file_missing": "ጭነቱ አልተጠናቀቀም። እንደገና ይሞክሩ።"
   },
   "board": {
     "search": "ስም ወይም ስልክ ይፈልጉ",
@@ -183,7 +185,23 @@
     "docMissing": "አልደረሰም",
     "docMark": "ተቀብያለሁ",
     "docRemove": "መልስ",
-    "skills": "ችሎታዎች"
+    "skills": "ችሎታዎች",
+    "scanHint": "የእያንዳንዱን ሰነድ ፎቶ ወይም PDF ያስቀምጡ። በትምህርት ቤትዎ ያሉ ሰዎች ብቻ ሊከፍቱት ይችላሉ።",
+    "scanNone": "ስካን የለም",
+    "scanAdd": "ስካን ጨምር",
+    "scanReplace": "ስካን ቀይር",
+    "scanSaving": "በመጫን ላይ…",
+    "scanTooBig": "ፋይሉ በጣም ትልቅ ነው። PDF እስከ 3 MB መሆን ይችላል።",
+    "scanBadType": "ፎቶ ወይም PDF ይምረጡ።",
+    "scanFailed": "ስካኑ አልተቀመጠም። እንደገና ይሞክሩ።",
+    "scanOffline": "ስካን ኢንተርኔት ይፈልጋል። መስመር ሲኖር እንደገና ይሞክሩ።",
+    "scanView": "ስካን እይ",
+    "scanOpening": "በመክፈት ላይ…",
+    "scanViewFailed": "ስካኑ ሊከፈት አልቻለም። እንደገና ይሞክሩ።",
+    "scanOpenPdf": "PDF ክፈት",
+    "scanViewTitle": "{paper}: {name}",
+    "scanViewAlt": "የ{name} {paper} ስካን",
+    "scanClose": "ዝጋ"
   },
   "lessons": {
     "status": {
