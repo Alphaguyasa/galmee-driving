@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { addCourseAction, addInstructorAction, addVehicleAction, toggleCourseAction, toggleInstructorAction, toggleVehicleAction, type ActionState } from "@/actions/driving";
@@ -48,6 +49,9 @@ export default async function SettingsPage() {
   return (
     <div className="grid max-w-2xl gap-8">
       <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
+      <Link href="/staff" className="inline-flex min-h-11 w-fit items-center rounded-md border bg-card px-4 text-sm font-semibold hover:bg-muted">
+        {t("staffLink")}
+      </Link>
 
       <section className="grid gap-3">
         <h2 className="text-lg font-semibold">{t("courses")}</h2>

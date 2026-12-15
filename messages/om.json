@@ -46,7 +46,8 @@
     "submit": "Galmee fayyadamuu jalqabi",
     "error": "Mana barumsaa uumuun hin danda'amne. Maaloo irra deebi'ii yaali.",
     "errorPhone": "Lakkoofsa bilbila Itoophiyaa galchi, fakkeenyaaf 0911 234 567.",
-    "errorRequired": "Bakka sadeen hunda guuti."
+    "errorRequired": "Bakka sadeen hunda guuti.",
+    "haveCode": "Akka leenjisaa ykn hojjetaatti mana barumsa konkolaachisuu makamuuf? Koodii affeerraa galchi"
   },
   "roles": {
     "owner": "Abbaa qabeenyaa",
@@ -269,7 +270,8 @@
     "added": "Dabalameera",
     "deactivate": "Balleessi",
     "activate": "Deebisi",
-    "inactive": "Hojii irra hin jiru"
+    "inactive": "Hojii irra hin jiru",
+    "staffLink": "Namoota asitti hojjetan: leenjistoota, hojjettootaa fi hoggantoota affeeri"
   },
   "skills": {
     "title": "Dandeettii mul'atan",

@@ -46,7 +46,8 @@
     "submit": "Start using Galmee",
     "error": "Could not create the school. Please try again.",
     "errorPhone": "Enter an Ethiopian phone number, for example 0911 234 567.",
-    "errorRequired": "Fill in all three fields."
+    "errorRequired": "Fill in all three fields.",
+    "haveCode": "Joining a driving school as an instructor or staff? Enter your invite code"
   },
   "roles": {
     "owner": "Owner",
@@ -269,7 +270,8 @@
     "added": "Added",
     "deactivate": "Remove",
     "activate": "Bring back",
-    "inactive": "Not in use"
+    "inactive": "Not in use",
+    "staffLink": "People who work here: invite instructors, staff and managers"
   },
   "skills": {
     "title": "Skills shown",
