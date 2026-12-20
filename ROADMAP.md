@@ -52,7 +52,7 @@
 - [x] Offline queue for `dr_pay`
 - [ ] Owner Telegram: today's collections + students with lessons done but balance unpaid
 - [x] Lesson-count report per instructor (lessons taught, hours, students, missed, cancelled)
-- [ ] Instructor accounts (instructors log in and see their own day)
+- [ ] Instructor accounts (instructors log in and see their own day): login picker per instructor in Settings and "Only my lessons" on the schedule are built; they switch on with the database part
 - [x] Pass-rate report per instructor (each exam counts for the instructor who taught most of that student's lessons)
 
 Out of scope: vehicle maintenance tracking (that belongs to a garage system). Demo data is complete; it is not extended further.

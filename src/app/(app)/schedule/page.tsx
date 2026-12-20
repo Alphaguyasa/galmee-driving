@@ -9,6 +9,7 @@ import { addDays, addisDay } from "@/lib/addis-time";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { cn } from "@/lib/utils";
 import { listInstructors, listLessonsForDay, listVehicles } from "@/server/dal/driving";
+import { getInstructorLinks } from "@/server/dal/instructor-accounts";
 import { day as dayParam, uuidParam } from "@/server/validation";
 
 export default async function SchedulePage({ searchParams }: { searchParams: Promise<{ day?: string; instructor?: string; vehicle?: string }> }) {
@@ -17,12 +18,13 @@ export default async function SchedulePage({ searchParams }: { searchParams: Pro
   const day = dayParam.safeParse(sp.day).success ? sp.day! : today;
   const instructor = uuidParam.safeParse(sp.instructor).success ? sp.instructor : undefined;
   const vehicle = uuidParam.safeParse(sp.vehicle).success ? sp.vehicle : undefined;
-  const [t, locale, lessons, instructors, vehicles] = await Promise.all([
+  const [t, locale, lessons, instructors, vehicles, links] = await Promise.all([
     getTranslations("schedule"),
     getLocale() as Promise<Locale>,
     listLessonsForDay(day, instructor, vehicle),
     listInstructors(),
     listVehicles(),
+    getInstructorLinks(),
   ]);
   // eslint-disable-next-line react-hooks/purity -- a server component renders once per request; attendance buttons depend on the current time
   const now = Date.now();
@@ -37,6 +39,17 @@ export default async function SchedulePage({ searchParams }: { searchParams: Pro
   return (
     <div className="grid max-w-2xl gap-4">
       <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
+      {links.mine ? (
+        instructor === links.mine ? (
+          <Link href={`/schedule?day=${day}`} className="inline-flex min-h-11 w-fit items-center rounded-md border bg-card px-4 text-sm font-semibold hover:bg-muted">
+            {t("allLessons")}
+          </Link>
+        ) : (
+          <Link href={`/schedule?day=${day}&instructor=${links.mine}`} className="inline-flex min-h-11 w-fit items-center rounded-md border border-primary bg-primary px-4 text-sm font-semibold text-primary-foreground">
+            {t("myLessons")}
+          </Link>
+        )
+      ) : null}
       <div className="flex items-center justify-between gap-2">
         <Link href={link(addDays(day, -1))} aria-label={t("previous")} className={cn(buttonVariants({ variant: "outline", size: "icon" }))}>
           <ChevronLeft aria-hidden />

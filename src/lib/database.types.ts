@@ -1765,6 +1765,8 @@ export type Database = {
       }
       dr_instructors: {
         Row: {
+          /** Added by the pending instructor-accounts change; absent until it is applied. */
+          user_id?: string | null
           active: boolean
           created_at: string
           id: string
@@ -1782,6 +1784,7 @@ export type Database = {
           tenant_id?: string
         }
         Update: {
+          user_id?: string | null
           active?: boolean
           created_at?: string
           id?: string

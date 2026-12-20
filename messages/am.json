@@ -225,7 +225,9 @@
     "vehicle": "ተሽከርካሪ",
     "all": "ሁሉም",
     "apply": "አሳይ",
-    "empty": "በዚህ ቀን ትምህርት የለም። ከተማሪ ካርድ ይያዙ።"
+    "empty": "በዚህ ቀን ትምህርት የለም። ከተማሪ ካርድ ይያዙ።",
+    "myLessons": "የእኔ ትምህርቶች ብቻ",
+    "allLessons": "ሁሉም ትምህርቶች"
   },
   "exams": {
     "title": "የፈተና ቀኖች",
@@ -271,7 +273,17 @@
     "deactivate": "አስወግድ",
     "activate": "መልስ",
     "inactive": "አገልግሎት ላይ አይደለም",
-    "staffLink": "እዚህ የሚሠሩ ሰዎች፦ አሰልጣኞችን፣ ሠራተኞችንና ሥራ አስኪያጆችን ይጋብዙ"
+    "staffLink": "እዚህ የሚሠሩ ሰዎች፦ አሰልጣኞችን፣ ሠራተኞችንና ሥራ አስኪያጆችን ይጋብዙ",
+    "instructorLogin": "መግቢያ (የራሳቸውን ትምህርቶች እንዲያዩ)",
+    "instructorLoginFor": "የ{name} መግቢያ",
+    "instructorLoginNone": "መግቢያ የለም",
+    "instructorLoginSaved": "ተቀምጧል።",
+    "instructorLoginError": {
+      "not_allowed": "ይህን መቀየር የሚችለው ባለቤቱ ወይም ሥራ አስኪያጁ ብቻ ነው።",
+      "taken": "ይህ መግቢያ የሌላ አሰልጣኝ ነው።",
+      "not_member": "ይህ ሰው የዚህ ትምህርት ቤት ንቁ አባል አይደለም።",
+      "generic": "ማስቀመጥ አልተቻለም። እንደገና ይሞክሩ።"
+    }
   },
   "skills": {
     "title": "የታዩ ችሎታዎች",

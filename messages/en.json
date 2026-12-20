@@ -225,7 +225,9 @@
     "vehicle": "Vehicle",
     "all": "All",
     "apply": "Show",
-    "empty": "No lessons on this day. Book one from a student card."
+    "empty": "No lessons on this day. Book one from a student card.",
+    "myLessons": "Only my lessons",
+    "allLessons": "All lessons"
   },
   "exams": {
     "title": "Exam dates",
@@ -271,7 +273,17 @@
     "deactivate": "Remove",
     "activate": "Bring back",
     "inactive": "Not in use",
-    "staffLink": "People who work here: invite instructors, staff and managers"
+    "staffLink": "People who work here: invite instructors, staff and managers",
+    "instructorLogin": "Login (so they see their own lessons)",
+    "instructorLoginFor": "Login for {name}",
+    "instructorLoginNone": "No login",
+    "instructorLoginSaved": "Saved.",
+    "instructorLoginError": {
+      "not_allowed": "Only the owner or a manager can change this.",
+      "taken": "That login already belongs to another instructor.",
+      "not_member": "That person is not an active member of this school.",
+      "generic": "Could not save. Try again."
+    }
   },
   "skills": {
     "title": "Skills shown",

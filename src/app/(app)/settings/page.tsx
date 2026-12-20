@@ -9,6 +9,8 @@ import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
 import { formatBirr } from "@/lib/money";
 import { listCourses, listInstructors, listVehicles } from "@/server/dal/driving";
+import { InstructorLogin } from "@/components/driving/instructor-login";
+import { getInstructorLinks, listMemberChoices } from "@/server/dal/instructor-accounts";
 import { getSession } from "@/server/dal/session";
 
 function Field({ name, label, type, inputMode, required, defaultValue }: { name: string; label: string; type?: string; inputMode?: "decimal" | "numeric" | "tel"; required?: boolean; defaultValue?: string }) {
@@ -20,8 +22,8 @@ function Field({ name, label, type, inputMode, required, defaultValue }: { name:
   );
 }
 
-function Row({ id, active, title, detail, action, labels }: {
-  id: string; active: boolean; title: string; detail?: string;
+function Row({ id, active, title, detail, extra, action, labels }: {
+  id: string; active: boolean; title: string; detail?: string; extra?: React.ReactNode;
   action: (prev: ActionState, formData: FormData) => Promise<ActionState>;
   labels: { on: string; off: string; inactive: string };
 }) {
@@ -31,6 +33,7 @@ function Row({ id, active, title, detail, action, labels }: {
         <span className="font-medium">{title}</span>
         {detail ? <span className="block text-sm text-muted-foreground">{detail}</span> : null}
         {!active ? <span className="block text-sm text-muted-foreground">{labels.inactive}</span> : null}
+        {extra ? <span className="mt-1 block">{extra}</span> : null}
       </span>
       <ActionForm action={action} submitLabel={active ? labels.off : labels.on} size="sm" variant="outline" className="contents">
         <input type="hidden" name="id" value={id} />
@@ -43,7 +46,15 @@ function Row({ id, active, title, detail, action, labels }: {
 export default async function SettingsPage() {
   const { profile } = await getSession();
   if (profile.role === "staff") redirect("/");
-  const [t, locale, courses, instructors, vehicles] = await Promise.all([getTranslations("settings"), getLocale() as Promise<Locale>, listCourses(), listInstructors(), listVehicles()]);
+  const [t, locale, courses, instructors, vehicles, links, members] = await Promise.all([
+    getTranslations("settings"),
+    getLocale() as Promise<Locale>,
+    listCourses(),
+    listInstructors(),
+    listVehicles(),
+    getInstructorLinks(),
+    listMemberChoices(),
+  ]);
   const birr = (await getTranslations("common"))("birr");
   const labels = { on: t("activate"), off: t("deactivate"), inactive: t("inactive") };
   return (
@@ -78,7 +89,16 @@ export default async function SettingsPage() {
         {instructors.length === 0 ? <p className="text-muted-foreground">{t("noInstructors")}</p> : null}
         <ul>
           {instructors.map((i) => (
-            <Row key={i.id} id={i.id} active={i.active} title={i.name} detail={i.phone ?? undefined} action={toggleInstructorAction} labels={labels} />
+            <Row
+              key={i.id}
+              id={i.id}
+              active={i.active}
+              title={i.name}
+              detail={i.phone ?? undefined}
+              extra={links.enabled && i.active ? <InstructorLogin instructorId={i.id} instructorName={i.name} userId={links.links.get(i.id) ?? null} members={members} /> : undefined}
+              action={toggleInstructorAction}
+              labels={labels}
+            />
           ))}
         </ul>
         <ActionForm action={addInstructorAction} submitLabel={t("addInstructor")} doneLabel={t("added")} className="grid gap-3 rounded-md border bg-card p-3">

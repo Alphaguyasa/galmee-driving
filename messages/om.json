@@ -225,7 +225,9 @@
     "vehicle": "Konkolaataa",
     "all": "Hunda",
     "apply": "Agarsiisi",
-    "empty": "Guyyaa kana barnoonni hin jiru. Kaardii barataa irraa qabadhu."
+    "empty": "Guyyaa kana barnoonni hin jiru. Kaardii barataa irraa qabadhu.",
+    "myLessons": "Barnoota koo qofa",
+    "allLessons": "Barnoota hunda"
   },
   "exams": {
     "title": "Guyyaalee qormaataa",
@@ -271,7 +273,17 @@
     "deactivate": "Balleessi",
     "activate": "Deebisi",
     "inactive": "Hojii irra hin jiru",
-    "staffLink": "Namoota asitti hojjetan: leenjistoota, hojjettootaa fi hoggantoota affeeri"
+    "staffLink": "Namoota asitti hojjetan: leenjistoota, hojjettootaa fi hoggantoota affeeri",
+    "instructorLogin": "Seensa (barnoota ofii akka argan)",
+    "instructorLoginFor": "Seensa {name}",
+    "instructorLoginNone": "Seensi hin jiru",
+    "instructorLoginSaved": "Olkaa'ameera.",
+    "instructorLoginError": {
+      "not_allowed": "Kana jijjiiruu kan danda'u abbaa qabeenyaa ykn hoggansa qofa.",
+      "taken": "Seensi kun kan leenjisaa biraa ti.",
+      "not_member": "Namni kun miseensa hojii irra jiru mana barumsaa kanaa miti.",
+      "generic": "Olkaa'uun hin danda'amne. Irra deebi'aa yaalaa."
+    }
   },
   "skills": {
     "title": "Dandeettii mul'atan",
