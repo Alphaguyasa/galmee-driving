@@ -22,6 +22,8 @@ import { formatBirr } from "@/lib/money";
 import { cn } from "@/lib/utils";
 import { getStudent, listInstructors, listVehicles } from "@/server/dal/driving";
 import { getSession } from "@/server/dal/session";
+import { ShareTextButton } from "@/components/galmee/share-text-button";
+import { balanceShareText } from "@/lib/galmee/balance-share";
 import { DOCUMENT_KINDS, EXAM_KINDS, PAY_METHODS, uuidParam } from "@/server/validation";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -78,6 +80,16 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
           figure={money(s.balance)}
           sub={`${t("paid")}: ${money(s.paid_total)}`}
           tone={s.balance > 0 ? "owed" : "in"}
+        />
+        <ShareTextButton
+          lang={locale}
+          text={balanceShareText({
+            lang: locale,
+            business: session.tenant.name,
+            name: s.student_name ?? "",
+            balance: s.balance ?? 0,
+            entries: payments.map((p) => ({ at: p.createdAt, kind: "paid" as const, amount: p.amount })),
+          })}
         />
         {s.status === "completed" ? <p className="font-medium">{t("completed")}</p> : null}
       </header>
