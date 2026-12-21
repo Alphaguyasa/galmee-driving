@@ -82,7 +82,7 @@ export function StudentImport({ courses, today }: { courses: ImportCourse[]; tod
       </ol>
       <p className="text-sm">{t("coursesHint", { courses: courses.map((c) => c.name).join(", ") })}</p>
       <p className="text-sm text-muted-foreground">{t("paidHint")}</p>
-      <a href={templateHref} download="students-template.csv" className="flex h-12 items-center gap-2 justify-self-start text-sm font-semibold text-trade">
+      <a href={templateHref} download="students-template.csv" className="flex h-12 items-center gap-2 justify-self-start text-sm font-semibold text-primary">
         <Download className="size-4" aria-hidden />
         {t("template")}
       </a>

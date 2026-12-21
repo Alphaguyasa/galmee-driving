@@ -134,7 +134,7 @@ export function ScanView({ path, paper, student }: { path: string; paper: string
         type="button"
         size="sm"
         variant="ghost"
-        className="h-11 w-fit px-2 text-trade underline underline-offset-4"
+        className="h-11 w-fit px-2 text-primary underline underline-offset-4"
         disabled={state.kind === "loading"}
         aria-label={`${t("scanView")}: ${paper}`}
         onClick={open}

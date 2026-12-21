@@ -46,7 +46,7 @@ export default async function NewStudentPage() {
     <div className="grid max-w-xl gap-4">
       <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
       {canImport ? (
-        <Link href="/students/import" className="flex h-12 items-center gap-2 justify-self-start text-sm font-semibold text-trade underline underline-offset-4">
+        <Link href="/students/import" className="flex h-12 items-center gap-2 justify-self-start text-sm font-semibold text-primary underline underline-offset-4">
           <FileSpreadsheet className="size-4" aria-hidden />
           {t("importLink")}
         </Link>

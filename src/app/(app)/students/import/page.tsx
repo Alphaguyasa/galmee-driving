@@ -17,7 +17,7 @@ export default async function ImportStudentsPage() {
 
   return (
     <div className="grid max-w-xl gap-4">
-      <Link href="/students/new" className="flex h-12 items-center gap-2 justify-self-start text-sm text-trade">
+      <Link href="/students/new" className="flex h-12 items-center gap-2 justify-self-start text-sm text-primary">
         <ArrowLeft className="size-4" aria-hidden />
         {t("back")}
       </Link>

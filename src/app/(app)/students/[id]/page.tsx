@@ -138,7 +138,7 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
                   </span>
                   <span className="flex items-center gap-2">
                     <span className="num font-medium">{money(p.amount)}</span>
-                    <span className="inline-flex items-center gap-1 text-trade underline underline-offset-4">
+                    <span className="inline-flex items-center gap-1 text-primary underline underline-offset-4">
                       <ReceiptText className="size-4" aria-hidden />
                       {tReceipt("reprint")}
                     </span>

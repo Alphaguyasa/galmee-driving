@@ -46,7 +46,7 @@ export default async function PaymentReceiptPage({
     <div className="grid max-w-md gap-4 print:p-0">
       <Link
         href={`/students/${payment.enrollmentId}`}
-        className="inline-flex min-h-12 items-center text-trade underline underline-offset-4 print:hidden"
+        className="inline-flex min-h-12 items-center text-primary underline underline-offset-4 print:hidden"
       >
         {t("back", { name: payment.studentName })}
       </Link>
