@@ -16,6 +16,7 @@ import { cn } from "@/lib/utils";
 import { listStudents, type BoardFilter } from "@/server/dal/driving";
 import { getSession } from "@/server/dal/session";
 import { searchParam } from "@/server/validation";
+import { ThemeSetting } from "@/components/galmee/theme-setting";
 
 const DEMO_TENANT = "Galmee Driving School Demo";
 const FILTERS: BoardFilter[] = ["all", "owes", "exam"];
@@ -138,6 +139,8 @@ export default async function StudentBoard({ searchParams }: { searchParams: Pro
           {t("register")}
         </Link>
       </div>
+      {/* On a phone the header has no room: the screen theme sits at the end of home (the side bar has it on wide screens). */}
+      <ThemeSetting className="md:hidden" />
     </div>
   );
 }
