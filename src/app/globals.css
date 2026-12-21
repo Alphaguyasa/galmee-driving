@@ -15,7 +15,8 @@
   --ink: color-mix(in oklab, var(--trade) 25%, #16181a);
   --ink-soft: color-mix(in oklab, var(--trade) 18%, #4d5250);
   --rule: color-mix(in oklab, var(--trade) 10%, #dcdfdc);
-  --band: color-mix(in oklab, var(--trade) 9%, #f3f4f0);
+  /* 7 %, not 9 %: the near-black trade would take amber text on bands under 4.5:1. */
+  --band: color-mix(in oklab, var(--trade) 7%, #f3f4f0);
 
   /* Semantic, shared family-wide. All AA on paper and sheet. */
   --money-in: #1a6b43;
@@ -49,7 +50,7 @@
   --destructive: var(--owed);
   --warning: var(--warn);
   --border: var(--rule);
-  --input: color-mix(in oklab, var(--trade) 18%, #b5bcb7);
+  --input: color-mix(in oklab, var(--trade) 18%, #8f9691); /* field edge 3:1 on paper and sheet */
   --ring: var(--trade);
 }
 
@@ -66,10 +67,13 @@
   --owed: #ff8d80;
   --warn: #e0a34e;
   --sync: #7cb5ec;
+  /* The trade colour itself is too dark for dark paper: lift it for buttons, links and the focus ring. */
+  --primary: color-mix(in oklab, var(--trade) 45%, #ffffff);
   --primary-foreground: #0c0f0d;
+  --ring: var(--primary);
   --accent: color-mix(in oklab, var(--trade) 32%, #22261f);
   --accent-foreground: #e8eae6;
-  --input: color-mix(in oklab, var(--trade) 30%, #555c55);
+  --input: color-mix(in oklab, var(--trade) 25%, #8a928a);
 }
 
 @theme inline {
