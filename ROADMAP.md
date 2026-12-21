@@ -1,5 +1,9 @@
 # ROADMAP: Galmee Driving School
 
+## M-polish: everyday details
+
+- [x] Start, first installment, lesson and exam days are picked in the Ethiopian calendar (day, month, year) instead of a Gregorian date box; a day before the first allowed day is flagged
+
 ## M0: Foundation (shared pattern for all Galmee products)
 
 - [x] Next.js App Router + TS + Tailwind + shadcn/ui scaffold; `npm run build` passes
