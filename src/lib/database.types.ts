@@ -130,6 +130,130 @@ export type Database = {
           },
         ]
       }
+      billing_payments: {
+        Row: {
+          amount: number
+          created_at: string
+          decided_at: string | null
+          decided_by: string | null
+          id: string
+          method: string
+          months: number
+          note: string | null
+          reference: string
+          status: string
+          submitted_by: string
+          tenant_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          id?: string
+          method?: string
+          months: number
+          note?: string | null
+          reference: string
+          status?: string
+          submitted_by: string
+          tenant_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          id?: string
+          method?: string
+          months?: number
+          note?: string | null
+          reference?: string
+          status?: string
+          submitted_by?: string
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "billing_payments_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "cf_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "billing_payments_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "cl_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "billing_payments_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "dr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "billing_payments_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "gr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "billing_payments_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "ht_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "billing_payments_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "ph_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "billing_payments_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "rn_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "billing_payments_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "sc_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "billing_payments_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "billing_payments_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "billing_payments_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "wh_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+        ]
+      }
       bookings: {
         Row: {
           created_at: string
@@ -2711,6 +2835,242 @@ export type Database = {
           },
         ]
       }
+      dr_reminder_settings: {
+        Row: {
+          exams: boolean
+          installments: boolean
+          lessons: boolean
+          tenant_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          exams?: boolean
+          installments?: boolean
+          lessons?: boolean
+          tenant_id?: string
+          updated_at?: string
+        }
+        Update: {
+          exams?: boolean
+          installments?: boolean
+          lessons?: boolean
+          tenant_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dr_reminder_settings_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: true
+            referencedRelation: "cf_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_reminder_settings_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: true
+            referencedRelation: "cl_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_reminder_settings_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: true
+            referencedRelation: "dr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_reminder_settings_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: true
+            referencedRelation: "gr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_reminder_settings_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: true
+            referencedRelation: "ht_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_reminder_settings_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: true
+            referencedRelation: "ph_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_reminder_settings_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: true
+            referencedRelation: "rn_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_reminder_settings_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: true
+            referencedRelation: "sc_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_reminder_settings_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: true
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "dr_reminder_settings_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: true
+            referencedRelation: "tr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_reminder_settings_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: true
+            referencedRelation: "wh_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+        ]
+      }
+      dr_reminders: {
+        Row: {
+          created_at: string
+          enrollment_id: string
+          for_day: string
+          id: string
+          kind: string
+          notification_id: string | null
+          ref_id: string
+          tenant_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          enrollment_id: string
+          for_day: string
+          id?: string
+          kind: string
+          notification_id?: string | null
+          ref_id: string
+          tenant_id?: string
+        }
+        Update: {
+          created_at?: string
+          enrollment_id?: string
+          for_day?: string
+          id?: string
+          kind?: string
+          notification_id?: string | null
+          ref_id?: string
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dr_reminders_notification_id_fkey"
+            columns: ["notification_id"]
+            isOneToOne: false
+            referencedRelation: "notifications"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "dr_reminders_tenant_id_enrollment_id_fkey"
+            columns: ["tenant_id", "enrollment_id"]
+            isOneToOne: false
+            referencedRelation: "dr_enrollments"
+            referencedColumns: ["tenant_id", "id"]
+          },
+          {
+            foreignKeyName: "dr_reminders_tenant_id_enrollment_id_fkey"
+            columns: ["tenant_id", "enrollment_id"]
+            isOneToOne: false
+            referencedRelation: "dr_student_board"
+            referencedColumns: ["tenant_id", "id"]
+          },
+          {
+            foreignKeyName: "dr_reminders_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "cf_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_reminders_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "cl_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_reminders_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "dr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_reminders_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "gr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_reminders_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "ht_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_reminders_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "ph_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_reminders_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "rn_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_reminders_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "sc_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_reminders_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "dr_reminders_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_reminders_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "wh_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+        ]
+      }
       dr_vehicles: {
         Row: {
           active: boolean
@@ -3216,7 +3576,9 @@ export type Database = {
           created_at: string
           folded_into: string | null
           id: string
+          kind: string
           last_error: string | null
+          payload: Json | null
           persona: string | null
           retry_at: string | null
           sent_at: string | null
@@ -3234,7 +3596,9 @@ export type Database = {
           created_at?: string
           folded_into?: string | null
           id?: string
+          kind?: string
           last_error?: string | null
+          payload?: Json | null
           persona?: string | null
           retry_at?: string | null
           sent_at?: string | null
@@ -3251,7 +3615,9 @@ export type Database = {
           created_at?: string
           folded_into?: string | null
           id?: string
+          kind?: string
           last_error?: string | null
+          payload?: Json | null
           persona?: string | null
           retry_at?: string | null
           sent_at?: string | null
@@ -5323,6 +5689,24 @@ export type Database = {
         Args: { p_batch: string; p_new_qty: number; p_reason: string }
         Returns: undefined
       }
+      billing_decide_payment: {
+        Args: { p_approve: boolean; p_id: string; p_note?: string }
+        Returns: string
+      }
+      billing_status: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          days_left: number
+          grace_days: number
+          paid_until: string
+          plan: string
+          status: string
+        }[]
+      }
+      billing_submit_payment: {
+        Args: { p_amount: number; p_months: number; p_reference: string }
+        Returns: string
+      }
       bot_bind_chat: {
         Args: { p_chat: string; p_chat_name?: string; p_code: string }
         Returns: Json
@@ -5450,6 +5834,7 @@ export type Database = {
         Returns: string
       }
       dr_queue_exam_nudges: { Args: { p_exams: string[] }; Returns: number }
+      dr_queue_reminders: { Args: Record<PropertyKey, never>; Returns: number }
       dr_save_requirement: {
         Args: {
           p_computed_rule?: string
@@ -5832,4 +6217,3 @@ export const Constants = {
     },
   },
 } as const
-

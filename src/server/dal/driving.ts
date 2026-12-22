@@ -128,6 +128,14 @@ export async function getStudent(id: string): Promise<StudentCard | null> {
   };
 }
 
+/** The student's course as it is set up: its licence class and how long one lesson is. */
+export async function getCourseOf(enrollment: string): Promise<{ licenceClass: string | null; lessonMinutes: number | null }> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("dr_enrollments").select("dr_courses(licence_class, lesson_minutes)").eq("id", enrollment).maybeSingle();
+  if (error) throw error;
+  return { licenceClass: data?.dr_courses?.licence_class ?? null, lessonMinutes: data?.dr_courses?.lesson_minutes ?? null };
+}
+
 /** One course payment with what the student owed right after it, for the fee receipt. Null when it is not this student's. */
 export async function getPaymentReceipt(paymentId: string, enrollmentId: string): Promise<PaymentReceipt | null> {
   const supabase = await createClient();

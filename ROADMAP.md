@@ -60,7 +60,7 @@
 
 ## M-after: Tier 2 and 3
 
-- [ ] SMS templates: lesson reminder, installment due, exam date, into the notifications queue
+- [x] SMS templates: lesson reminder, installment due, exam date, into the notifications queue: switched on per kind in Setup, one message per student an evening, never twice for the same thing, listed on the student card
 - [x] Collections + outstanding report by Ethiopian month, CSV
 - [x] Offline queue for `dr_pay`
 - [ ] Owner Telegram: today's collections + students with lessons done but balance unpaid
@@ -76,9 +76,9 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 
 ## M3: Notifications
 
-- [ ] SMS lesson reminder
-- [ ] SMS installment due
-- [ ] Exam date reminder
+- [ ] SMS lesson reminder (queued; leaves once the SMS sender has its key)
+- [ ] SMS installment due (queued, same)
+- [ ] Exam date reminder (queued, same)
 - [ ] Edge Function reads `notifications` queue and sends (needs AfroMessage/Telegram keys: ask in the decision log)
 
 ## M4: Demo ready
@@ -109,3 +109,9 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 - [x] Public "Your data and Galmee" page (`/trust`, am/om/en): whose data it is, who sees it (student documents removable by owner or manager only), payments that cannot be edited, course payments without network, leaving with your data, how to report a problem; each sentence is shown only when the feature behind it has shipped here (claims checklist checked by tests). `/.well-known/security.txt`; link on the login and sign-up pages
 - [x] Screen theme: Light, Dark or follow the phone (at the end of home on a phone, in the side bar on wide screens); kept per browser and painted by the server, so there is no flash; dark colours pass WCAG AA (contrast test, and axe in both themes in the screenshots script)
 - [x] The phone's address bar follows the chosen screen theme (the header colour in light and in dark, both with media queries when following the phone)
+
+## M-office: papers and money at the desk
+
+- [x] Cash of the day for closing the drawer, by method and by person, with signature lines on paper; staff see only their own
+- [x] Training letter to sign and stamp: lessons attended, hours, exams passed, and that it is not a licence
+- [x] Subscription page for owner and manager, and a note under the header when a payment is due. Payment steps show once `GALMEE_PAY_TO` is set

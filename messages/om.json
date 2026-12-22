@@ -213,7 +213,15 @@
     "scanOpenPdf": "PDF bani",
     "scanViewTitle": "{paper}: {name}",
     "scanViewAlt": "Iskaanii {paper} kan {name}",
-    "scanClose": "Cufi"
+    "scanClose": "Cufi",
+    "trainingLetter": "Xalayaa leenjii maxxansi",
+    "reminders": "Yaadachiisa",
+    "reminderLine": "{what}, {day} · kan qophaa'e {at}",
+    "reminderKinds": {
+      "lessons": "Barnoota",
+      "installment": "Guyyaa kaffaltii",
+      "exam": "Qormaata"
+    }
   },
   "lessons": {
     "status": {
@@ -294,7 +302,8 @@
       "not_member": "Namni kun miseensa hojii irra jiru mana barumsaa kanaa miti.",
       "generic": "Olkaa'uun hin danda'amne. Irra deebi'aa yaalaa."
     },
-    "examListLink": "Qormaata dura waan waajjirri gaafatu"
+    "examListLink": "Qormaata dura waan waajjirri gaafatu",
+    "remindersLink": "Yaadachiisa SMS barattootaaf"
   },
   "skills": {
     "title": "Dandeettii mul'atan",
@@ -545,5 +554,43 @@
       "balance_zero": "Kaffaltiin koorsii xumurameera",
       "age_18": "Guyyaa qormaataa waggaa 18"
     }
+  },
+  "reminders": {
+    "title": "Yaadachiisa SMS",
+    "intro": "Barattoonni maal akka yaadachiifaman filadhu. Barataan tokko galgala tokkotti yoo baay'ate ergaa tokko argata, naannoo 17:13, waan haaraa hunda qabatee.",
+    "kinds": {
+      "lessons": "Barnoota boruu",
+      "installments": "Guyyaa kaffaltii",
+      "exams": "Qormaata dhufu"
+    },
+    "hints": {
+      "lessons": "Sa'aatii barnoota guyyaa itti aanuuf qabame.",
+      "installments": "Hangaa fi guyyaa, guyyaa sadii dursee.",
+      "exams": "Gosa, guyyaa fi iddoo, guyyaa sadii dursee."
+    },
+    "save": "Olkaa'i",
+    "saved": "Olkaa'ameera.",
+    "now": "Yaadachiisa har'aa amma qopheessi",
+    "queued": "{count, plural, =0 {Wanti haaraan yaadachiifamu hin jiru.} other {Ergaan # erguuf qophaa'eera.}}",
+    "note": "Afaan Amaaraatiin, guyyaa Itoophiyaatiin. Eenyuufuu waa'ee waan tokkoo si'a lama hin ergamu. Ergaan kan ergamu yeroo SMS'n mana barumsaa keessaniif banamu dha; SMS hundi maallaqa kaffalchiisa."
+  },
+  "training": {
+    "title": "Xalayaa leenjii",
+    "bodyDone": "{school}, {name} barnoota koorsii armaan gadii hunda xumuruu isaanii ni mirkaneessa.",
+    "bodySoFar": "{school}, {name} asitti leenjii irra akka jiranii fi hanga ammaatti barnoota armaan gadii hordofuu isaanii ni mirkaneessa.",
+    "course": "Koorsii",
+    "licenceClass": "Sadarkaa hayyama konkolaachisummaa",
+    "started": "Kan jalqaban",
+    "lastLesson": "Barnoota dhumaa",
+    "lessons": "Barnoota hordofan",
+    "lessonsValue": "{total} keessaa {done}",
+    "hours": "Shaakala",
+    "hoursValue": "sa'aatii {hours}",
+    "nationalId": "Lakkoofsa eenyummaa",
+    "passedOn": "darbaniiru, {date}",
+    "notLicence": "Xalayaan kun waa'ee leenjii qofa. Hayyama konkolaachisummaa miti.",
+    "signature": "Hoogganaa mana barumsaa, maqaa fi mallattoo",
+    "stamp": "Chaappaa mana barumsaa",
+    "print": "Xalayicha maxxansi"
   }
 }

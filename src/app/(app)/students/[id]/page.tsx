@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { CheckCircle2, Circle, ReceiptText } from "lucide-react";
+import { CheckCircle2, Circle, FileText, MessageSquareText, ReceiptText } from "lucide-react";
 import { addExamAction, bookLessonAction, documentAction, examResultAction } from "@/actions/driving";
 import { birthDateAction } from "@/actions/exam-readiness";
 import { ActionForm } from "@/components/driving/action-form";
@@ -28,6 +28,7 @@ import { missingCount } from "@/lib/exam-readiness";
 import { requirementName } from "@/lib/galmee/exam-pack";
 import { getBirthDate, listRequirements, readReadiness } from "@/server/dal/exam-readiness";
 import { getStudent, listInstructors, listVehicles } from "@/server/dal/driving";
+import { listStudentReminders } from "@/server/dal/reminders";
 import { getSession } from "@/server/dal/session";
 import { ShareTextButton } from "@/components/galmee/share-text-button";
 import { balanceShareText } from "@/lib/galmee/balance-share";
@@ -58,15 +59,17 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
   ]);
   if (!card) notFound();
   const nextExam = [...card.exams].reverse().find((x) => x.result === "pending") ?? null;
-  const [session, tReady, birthOn, readiness, allRequirements] = await Promise.all([
+  const [session, tReady, birthOn, reminders, readiness, allRequirements] = await Promise.all([
     getSession(),
     getTranslations("readiness"),
     getBirthDate(id),
+    listStudentReminders(id),
     nextExam ? readReadiness([nextExam.id]) : null,
     nextExam ? listRequirements() : [],
   ]);
   const requirements = allRequirements.filter((r) => r.active);
   const cells = nextExam ? readiness?.get(nextExam.id) : undefined;
+  const canManage = session.profile.role !== "staff";
   const canRemoveDocuments = session.profile.role !== "staff";
   const { student: s, lessons, installments, payments, exams, documents, scans } = card;
   const today = addisDay();
@@ -108,6 +111,12 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
           })}
         />
         {s.status === "completed" ? <p className="font-medium">{t("completed")}</p> : null}
+        {canManage && s.lessons_attended > 0 ? (
+          <Link href={`/students/${s.id}/certificate`} prefetch={false} className="inline-flex min-h-12 w-fit items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4">
+            <FileText className="size-4" aria-hidden />
+            {t("trainingLetter")}
+          </Link>
+        ) : null}
       </header>
 
       <Section title={t("money")}>
@@ -269,6 +278,19 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
           </ActionForm>
         ) : null}
       </Section>
+
+      {reminders.length > 0 ? (
+        <Section title={t("reminders")}>
+          <ul>
+            {reminders.map((r) => (
+              <li key={r.id} className="flex items-start gap-2 border-b py-2 text-sm">
+                <MessageSquareText className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
+                <span>{t("reminderLine", { what: t(`reminderKinds.${r.kind}`), day: date(r.forDay), at: date(addisDay(r.at)) })}</span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ) : null}
 
       <Section title={t("documents")}>
         <p className="text-sm text-muted-foreground">{t("scanHint")}</p>

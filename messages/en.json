@@ -213,7 +213,15 @@
     "scanOpenPdf": "Open the PDF",
     "scanViewTitle": "{paper}: {name}",
     "scanViewAlt": "Scan of {paper} for {name}",
-    "scanClose": "Close"
+    "scanClose": "Close",
+    "trainingLetter": "Training letter to print",
+    "reminders": "Reminders",
+    "reminderLine": "{what}, {day} · prepared {at}",
+    "reminderKinds": {
+      "lessons": "Lessons",
+      "installment": "Installment due",
+      "exam": "Exam"
+    }
   },
   "lessons": {
     "status": {
@@ -294,7 +302,8 @@
       "not_member": "That person is not an active member of this school.",
       "generic": "Could not save. Try again."
     },
-    "examListLink": "What the office asks for before an exam"
+    "examListLink": "What the office asks for before an exam",
+    "remindersLink": "SMS reminders for students"
   },
   "skills": {
     "title": "Skills shown",
@@ -545,5 +554,43 @@
       "balance_zero": "Course fee fully paid",
       "age_18": "18 years old on the exam day"
     }
+  },
+  "reminders": {
+    "title": "SMS reminders",
+    "intro": "Choose what students are reminded of. Each student gets at most one message an evening, at about 17:13, with everything new in it.",
+    "kinds": {
+      "lessons": "Tomorrow's lessons",
+      "installments": "Installment due",
+      "exams": "Exam coming"
+    },
+    "hints": {
+      "lessons": "The hours of the lessons booked for the next day.",
+      "installments": "The amount and the day, three days before it is due.",
+      "exams": "Kind, day and place, three days before."
+    },
+    "save": "Save",
+    "saved": "Saved.",
+    "now": "Prepare today's reminders now",
+    "queued": "{count, plural, =0 {Nothing new to remind anyone of.} one {# message is ready to go.} other {# messages are ready to go.}}",
+    "note": "In Amharic, with the Ethiopian date. Nobody is told the same thing twice. Messages go out once SMS is switched on for your school; each SMS costs money."
+  },
+  "training": {
+    "title": "Training letter",
+    "bodyDone": "{school} confirms that {name} has completed all the lessons of the course below.",
+    "bodySoFar": "{school} confirms that {name} is in training here and has attended the lessons below so far.",
+    "course": "Course",
+    "licenceClass": "Licence class",
+    "started": "Started",
+    "lastLesson": "Last lesson",
+    "lessons": "Lessons attended",
+    "lessonsValue": "{done} of {total}",
+    "hours": "Practice",
+    "hoursValue": "{hours, plural, one {# hour} other {# hours}}",
+    "nationalId": "ID number",
+    "passedOn": "passed, {date}",
+    "notLicence": "This letter is about training only. It is not a driving licence.",
+    "signature": "Head of the school, name and signature",
+    "stamp": "School stamp",
+    "print": "Print the letter"
   }
 }

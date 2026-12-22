@@ -1,6 +1,9 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale } from "next-intl/server";
+import { ChevronRight, CreditCard } from "lucide-react";
 import { StaffScreen } from "@/components/staff/staff-screen";
+import { subscriptionStrings } from "@/lib/galmee/billing-payments";
 import { staffStrings } from "@/lib/galmee/staff";
 import { getSession } from "@/server/dal/session";
 import { getStaffOverview } from "@/server/dal/staff";
@@ -23,6 +26,11 @@ export default async function StaffPage() {
         members={overview.members}
         invites={overview.invites}
       />
+      <Link href="/subscription" className="flex min-h-12 items-center gap-3 rounded-md border bg-card px-4 py-3 font-semibold">
+        <CreditCard className="size-5 text-muted-foreground" aria-hidden />
+        <span className="flex-1">{subscriptionStrings(locale).title}</span>
+        <ChevronRight className="size-5 text-muted-foreground" aria-hidden />
+      </Link>
     </div>
   );
 }

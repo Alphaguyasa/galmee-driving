@@ -213,7 +213,15 @@
     "scanOpenPdf": "PDF ክፈት",
     "scanViewTitle": "{paper}: {name}",
     "scanViewAlt": "የ{name} {paper} ስካን",
-    "scanClose": "ዝጋ"
+    "scanClose": "ዝጋ",
+    "trainingLetter": "የሥልጠና ደብዳቤ አትም",
+    "reminders": "ማስታወሻዎች",
+    "reminderLine": "{what}፣ {day} · የተዘጋጀው {at}",
+    "reminderKinds": {
+      "lessons": "ትምህርት",
+      "installment": "የክፍያ ቀን",
+      "exam": "ፈተና"
+    }
   },
   "lessons": {
     "status": {
@@ -294,7 +302,8 @@
       "not_member": "ይህ ሰው የዚህ ትምህርት ቤት ንቁ አባል አይደለም።",
       "generic": "ማስቀመጥ አልተቻለም። እንደገና ይሞክሩ።"
     },
-    "examListLink": "ከፈተና በፊት ቢሮው የሚጠይቀው"
+    "examListLink": "ከፈተና በፊት ቢሮው የሚጠይቀው",
+    "remindersLink": "ለተማሪዎች የSMS ማስታወሻ"
   },
   "skills": {
     "title": "የታዩ ችሎታዎች",
@@ -545,5 +554,43 @@
       "balance_zero": "የኮርሱ ክፍያ ተጠናቋል",
       "age_18": "በፈተናው ቀን 18 ዓመት"
     }
+  },
+  "reminders": {
+    "title": "የSMS ማስታወሻ",
+    "intro": "ተማሪዎች ምን እንደሚታወሳቸው ይምረጡ። እያንዳንዱ ተማሪ በአንድ ምሽት ቢበዛ አንድ መልእክት ይደርሰዋል፣ በ17:13 (11:13) ገደማ፣ አዲስ የሆነውን ሁሉ የያዘ።",
+    "kinds": {
+      "lessons": "የነገ ትምህርት",
+      "installments": "የክፍያ ቀን",
+      "exams": "የሚመጣ ፈተና"
+    },
+    "hints": {
+      "lessons": "ለቀጣዩ ቀን የተያዙ ትምህርቶች ሰዓት።",
+      "installments": "መጠኑና ቀኑ፣ ከመድረሱ ሦስት ቀን በፊት።",
+      "exams": "ዓይነቱ፣ ቀኑና ቦታው፣ ከሦስት ቀን በፊት።"
+    },
+    "save": "አስቀምጥ",
+    "saved": "ተቀምጧል።",
+    "now": "የዛሬን ማስታወሻዎች አሁን አዘጋጅ",
+    "queued": "{count, plural, =0 {አዲስ የሚታወስ ነገር የለም።} other {# መልእክት ለመላክ ተዘጋጅቷል።}}",
+    "note": "በአማርኛ፣ በኢትዮጵያ ቀን። ለማንም ስለ አንድ ነገር ሁለት ጊዜ አይላክም። መልእክቶቹ የሚላኩት SMS ለትምህርት ቤትዎ ሲከፈት ነው፤ እያንዳንዱ SMS ገንዘብ ያስከፍላል።"
+  },
+  "training": {
+    "title": "የሥልጠና ደብዳቤ",
+    "bodyDone": "{school}፣ {name} ከዚህ በታች ያለውን ኮርስ ትምህርቶች በሙሉ ማጠናቀቃቸውን ያረጋግጣል።",
+    "bodySoFar": "{school}፣ {name} እዚህ በሥልጠና ላይ እንደሆኑና እስካሁን ከዚህ በታች ያሉትን ትምህርቶች መከታተላቸውን ያረጋግጣል።",
+    "course": "ኮርስ",
+    "licenceClass": "የመንጃ ፈቃድ ደረጃ",
+    "started": "የጀመሩበት",
+    "lastLesson": "የመጨረሻ ትምህርት",
+    "lessons": "የተከታተሏቸው ትምህርቶች",
+    "lessonsValue": "ከ{total} {done}",
+    "hours": "ልምምድ",
+    "hoursValue": "{hours} ሰዓት",
+    "nationalId": "የመታወቂያ ቁጥር",
+    "passedOn": "አልፈዋል፣ {date}",
+    "notLicence": "ይህ ደብዳቤ ስለ ሥልጠና ብቻ ነው። የመንጃ ፈቃድ አይደለም።",
+    "signature": "የትምህርት ቤቱ ኃላፊ፣ ስምና ፊርማ",
+    "stamp": "የትምህርት ቤቱ ማህተም",
+    "print": "ደብዳቤውን አትም"
   }
 }

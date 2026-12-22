@@ -1,9 +1,11 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Download } from "lucide-react";
+import { Download, Wallet } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ReportsView } from "@/components/reports-view";
 import { buttonVariants } from "@/components/ui/button";
 import { addisDay } from "@/lib/addis-time";
+import { cashDayStrings } from "@/lib/galmee/cash-day";
 import { cn } from "@/lib/utils";
 import { getSession } from "@/server/dal/session";
 
@@ -34,6 +36,10 @@ export default async function ReportsPage() {
         <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
         <p className="text-muted-foreground print:hidden">{t("intro")}</p>
       </div>
+      <Link href="/reports/cash" prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "w-fit print:hidden")}>
+        <Wallet aria-hidden />
+        {cashDayStrings(locale).link}
+      </Link>
       <ReportsView lang={locale} today={addisDay()} tenantName={tenant.name} />
       {profile.role === "owner" ? <ExportAll /> : null}
     </div>
