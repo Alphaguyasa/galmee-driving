@@ -130,7 +130,6 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
               <li key={p.id} className="border-b text-sm">
                 <Link
                   href={`/students/${s.id}/payments/${p.id}`}
-                  aria-label={tReceipt("openReceipt", { amount: money(p.amount), date: date(addisDay(p.createdAt)) })}
                   className="flex min-h-12 items-center justify-between gap-3 py-2 hover:bg-accent/40"
                 >
                   <span className="text-muted-foreground">

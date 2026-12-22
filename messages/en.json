@@ -319,8 +319,7 @@
     "reference": "Reference: {ref}",
     "widthLabel": "Paper",
     "width58": "58 mm",
-    "width80": "80 mm",
-    "openReceipt": "Receipt for {amount} on {date}"
+    "width80": "80 mm"
   },
   "reports": {
     "title": "Reports",

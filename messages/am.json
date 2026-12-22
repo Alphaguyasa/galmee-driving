@@ -319,8 +319,7 @@
     "reference": "ማጣቀሻ: {ref}",
     "widthLabel": "ወረቀት",
     "width58": "58 ሚሜ",
-    "width80": "80 ሚሜ",
-    "openReceipt": "የ{amount} ደረሰኝ፣ {date}"
+    "width80": "80 ሚሜ"
   },
   "reports": {
     "title": "ሪፖርቶች",

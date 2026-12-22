@@ -319,8 +319,7 @@
     "reference": "Wabii: {ref}",
     "widthLabel": "Waraqaa",
     "width58": "58 mm",
-    "width80": "80 mm",
-    "openReceipt": "Nagahee {amount}, {date}"
+    "width80": "80 mm"
   },
   "reports": {
     "title": "Gabaasa",
