@@ -6,6 +6,7 @@ import { addExamAction, bookLessonAction, documentAction, examResultAction, upda
 import { addLessonsAction, cancelExamAction, moveExamAction, resumeStudentAction, stopStudentAction } from "@/actions/corrections";
 import { birthDateAction } from "@/actions/exam-readiness";
 import { ActionForm } from "@/components/driving/action-form";
+import { BookingFields } from "@/components/driving/booking-fields";
 import { BirthDateField } from "@/components/driving/birth-date-field";
 import { DateField, SelectField } from "@/components/driving/fields";
 import { ScanUpload, ScanView } from "@/components/driving/document-scan";
@@ -218,16 +219,12 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
           instructors.some((i) => i.active) ? (
             <ActionForm action={bookLessonAction} submitLabel={t("bookLesson")} doneLabel={t("lessonBooked")} className="grid gap-3 rounded-md border bg-card p-3">
               <input type="hidden" name="enrollment" value={s.id} />
-              <DateField name="date" label={t("date")} defaultValue={addDays(today, 1)} />
-              <div className="grid gap-2">
-                <Label htmlFor="time">{t("time")}</Label>
-                <Input id="time" name="time" type="time" defaultValue="08:00" required />
-              </div>
-              <SelectField name="instructor" label={t("instructor")} options={instructors.filter((i) => i.active).map((i) => ({ value: i.id, label: i.name }))} />
-              <SelectField
-                name="vehicle"
-                label={t("vehicle")}
-                options={[{ value: "", label: t("noVehicle") }, ...vehicles.filter((v) => v.active).map((v) => ({ value: v.id, label: [v.plate, v.label].filter(Boolean).join(" ") }))]}
+              <BookingFields
+                booked={lessons.length}
+                firstDay={addDays(today, 1)}
+                minutes={card.lessonMinutes}
+                instructors={instructors.filter((i) => i.active).map((i) => ({ value: i.id, label: i.name }))}
+                vehicles={[{ value: "", label: t("noVehicle") }, ...vehicles.filter((v) => v.active).map((v) => ({ value: v.id, label: [v.plate, v.label].filter(Boolean).join(" ") }))]}
               />
               <div className="grid gap-2">
                 <Label htmlFor="count">{t("seriesCount")}</Label>

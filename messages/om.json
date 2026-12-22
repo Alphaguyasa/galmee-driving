@@ -245,7 +245,11 @@
       "second": "Guyyaa lama lamaan",
       "weekly": "Torban torbaniin"
     },
-    "seriesBooked": "Barnoonni {count} qabameera"
+    "seriesBooked": "Barnoonni {count} qabameera",
+    "freeTimes": "Sa'aatii bilisaa guyyaa sanaa",
+    "noFreeTimes": "Guyyaa sana sa'aatiin bilisaa hin jiru",
+    "freeLoading": "Sa'aatii bilisaa barbaadaa jira…",
+    "freeUnknown": "Walqunnamtii malee sa'aatii bilisaa agarsiisuun hin danda'amu"
   },
   "lessons": {
     "status": {

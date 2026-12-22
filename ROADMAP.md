@@ -133,5 +133,5 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 - [x] Book a series of lessons in one go (every day but Sunday, every second day, weekly); a day that is taken is left out and named
 - [x] Attended, missed or cancelled marked without a connection; the mark waits on the phone and is sent once
 - [x] The day's lessons on paper with room for the student's signature
-- [ ] Free times of an instructor and a car shown while booking
+- [x] Free times of an instructor and a car to tap while booking
 - [ ] Skills ticked without a connection

@@ -245,7 +245,11 @@
       "second": "በየሁለት ቀኑ",
       "weekly": "በየሳምንቱ"
     },
-    "seriesBooked": "{count} ትምህርት ተይዟል"
+    "seriesBooked": "{count} ትምህርት ተይዟል",
+    "freeTimes": "በዚያ ቀን ነፃ ሰዓቶች",
+    "noFreeTimes": "በዚያ ቀን ነፃ ሰዓት የለም",
+    "freeLoading": "ነፃ ሰዓቶችን በመፈለግ ላይ…",
+    "freeUnknown": "ያለ ግንኙነት ነፃ ሰዓቶችን ማሳየት አይቻልም"
   },
   "lessons": {
     "status": {

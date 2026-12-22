@@ -245,7 +245,11 @@
       "second": "Every second day",
       "weekly": "Every week"
     },
-    "seriesBooked": "{count, plural, one {# lesson booked} other {# lessons booked}}"
+    "seriesBooked": "{count, plural, one {# lesson booked} other {# lessons booked}}",
+    "freeTimes": "Free times on that day",
+    "noFreeTimes": "Nothing free on that day",
+    "freeLoading": "Looking for free times…",
+    "freeUnknown": "Free times cannot be shown without a connection"
   },
   "lessons": {
     "status": {
