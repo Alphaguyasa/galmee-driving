@@ -94,7 +94,11 @@
     "lesson_not_attended": "Skills can only be ticked for an attended lesson.",
     "bad_skill": "Unknown skill.",
     "bad_file": "That file could not be linked to this student.",
-    "file_missing": "The upload did not finish. Try again."
+    "file_missing": "The upload did not finish. Try again.",
+    "requirement_not_found": "That item is not on the list any more.",
+    "auto_requirement": "This item cannot be ticked by hand. Let it go with a reason instead.",
+    "note_required": "Write the reason.",
+    "bad_requirement": "Choose how this item is checked."
   },
   "board": {
     "search": "Search name or phone",
@@ -287,7 +291,8 @@
       "taken": "That login already belongs to another instructor.",
       "not_member": "That person is not an active member of this school.",
       "generic": "Could not save. Try again."
-    }
+    },
+    "examListLink": "What the office asks for before an exam"
   },
   "skills": {
     "title": "Skills shown",
@@ -446,6 +451,88 @@
       "installments": "Installments must be 1 to 24",
       "firstDue": "First due date not valid",
       "phoneTwice": "Same phone twice on this course"
+    }
+  },
+  "birth": {
+    "label": "Date of birth (Ethiopian calendar, optional)",
+    "day": "Day of birth",
+    "month": "Month of birth",
+    "year": "Year of birth",
+    "dayEmpty": "Day",
+    "monthEmpty": "Month",
+    "yearEmpty": "Year",
+    "shown": "{date}, {age, plural, one {# year} other {# years}} old",
+    "wrong": "Check the day, month and year.",
+    "hint": "Needed to check that the student is 18 on the exam day."
+  },
+  "readiness": {
+    "state": {
+      "ok": "done",
+      "missing": "missing",
+      "waived": "let go"
+    },
+    "ready": "Ready",
+    "missing": "{count} missing",
+    "readyOf": "{ready} of {all, plural, one {# student} other {# students}} ready",
+    "openList": "Check list and printing",
+    "allDone": "Every exam on this day has a result.",
+    "printPack": "Print the exam pack",
+    "remind": "{count, plural, one {Remind # student} other {Remind # students}} what to bring (SMS)",
+    "remindHint": "Each student gets one message per exam, in Amharic, with only what is still missing. Messages go out once SMS is switched on for your school.",
+    "reminded": "{count, plural, =0 {No message was needed.} one {# message is queued.} other {# messages are queued.}}",
+    "remindedStudent": "Reminder queued",
+    "noRequirements": "The office list is empty. Add what the office asks for.",
+    "editList": "Change what the office asks for",
+    "close": "Close",
+    "whyPaper": "This paper has not been received yet.",
+    "whyPaid": "The course fee is not fully paid.",
+    "whyNoBirth": "The date of birth is not filled in on the student card.",
+    "whyAge": "The student is not 18 yet on the exam day.",
+    "whyManual": "Tick it when you have seen it.",
+    "markOk": "Mark as done",
+    "markPaper": "Paper received",
+    "openStudent": "Open the student card",
+    "waive": "Let it go",
+    "waiveNote": "Reason (printed on the cover sheet)",
+    "undo": "Undo",
+    "forExam": "For the {exam} exam, {date}",
+    "birthTitle": "Date of birth",
+    "birthNone": "not filled in",
+    "birthSave": "Save date of birth",
+    "birthSaved": "Saved.",
+    "packTitle": "Exam pack",
+    "packParts": "What to print",
+    "parts": {
+      "all": "Everything",
+      "manifest": "Student list",
+      "covers": "Cover sheets"
+    },
+    "packHint": "A4 paper: the list on one side-on page, then one cover sheet per student.",
+    "print": "Print"
+  },
+  "examList": {
+    "back": "Setup",
+    "title": "Exam list",
+    "hint": "Every student with an exam is checked against this list. Items that are turned off disappear from the check; what was ticked before is kept.",
+    "off": "off",
+    "up": "Move up",
+    "down": "Move down",
+    "turnOff": "Turn off",
+    "turnOn": "Turn on",
+    "edit": "Edit {name}",
+    "save": "Save",
+    "saved": "Saved.",
+    "add": "Add an item",
+    "addAction": "Add to the list",
+    "name": "Name in English",
+    "nameAm": "Name in Amharic (used in the SMS)",
+    "nameOm": "Name in Afaan Oromo",
+    "check": "How it is checked",
+    "checks": {
+      "manual": "Ticked by hand",
+      "paper": "Paper received: {paper}",
+      "balance_zero": "Course fee fully paid",
+      "age_18": "18 years old on the exam day"
     }
   }
 }

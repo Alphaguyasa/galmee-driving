@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import * as driving from "@/server/dal/driving";
+import { setBirthDate } from "@/server/dal/exam-readiness";
 import { getSession, getUserId } from "@/server/dal/session";
 import { isScanPathFor } from "@/lib/document-scan";
 import {
@@ -37,19 +38,25 @@ async function requireManager() {
 function refreshStudent(id: string) {
   revalidatePath("/");
   revalidatePath("/schedule");
-  revalidatePath("/exams");
+  revalidatePath("/exams", "layout");
   revalidatePath(`/students/${id}`);
 }
 
 export async function enrollAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   await requireLogin();
   const parsed = enrollSchema.safeParse({
-    ...formToObject(formData, ["name", "phone", "nationalId", "course", "start", "down", "method", "installments", "firstDue", "clientRef"]),
+    ...formToObject(formData, ["name", "phone", "nationalId", "course", "start", "down", "method", "installments", "firstDue", "birthOn", "clientRef"]),
     documents: formData.getAll("documents"),
   });
-  if (!parsed.success) return { error: parsed.error.issues[0]?.path[0] === "phone" ? "phone" : "form" };
+  if (!parsed.success) {
+    const field = parsed.error.issues[0]?.path[0];
+    return { error: field === "phone" ? "phone" : field === "birthOn" ? "bad_date" : "form" };
+  }
+  if (parsed.data.birthOn && parsed.data.birthOn >= parsed.data.start) return { error: "bad_date" };
   const result = await driving.enroll(parsed.data);
   if (!result.ok) return { error: result.error };
+  // The student is registered by now; if only the birth date fails, it can still be filled in on the card.
+  if (parsed.data.birthOn) await setBirthDate(result.data, parsed.data.birthOn);
   revalidatePath("/");
   redirect(`/students/${result.data}`);
 }
@@ -116,7 +123,7 @@ export async function documentAction(_prev: ActionState, formData: FormData): Pr
   if (parsed.data.received !== "true" && !(await requireManager())) return { error: "not_allowed" };
   const result = await driving.setDocument(parsed.data.enrollment, parsed.data.kind, parsed.data.received === "true");
   if (!result.ok) return { error: result.error };
-  revalidatePath(`/students/${parsed.data.enrollment}`);
+  refreshStudent(parsed.data.enrollment);
   return { done: true };
 }
 

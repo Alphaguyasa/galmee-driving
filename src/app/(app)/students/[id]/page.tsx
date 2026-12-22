@@ -3,13 +3,17 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { CheckCircle2, Circle, ReceiptText } from "lucide-react";
 import { addExamAction, bookLessonAction, documentAction, examResultAction } from "@/actions/driving";
+import { birthDateAction } from "@/actions/exam-readiness";
 import { ActionForm } from "@/components/driving/action-form";
+import { BirthDateField } from "@/components/driving/birth-date-field";
 import { ClientRef } from "@/components/driving/client-ref";
 import { DateField, SelectField } from "@/components/driving/fields";
 import { ScanUpload, ScanView } from "@/components/driving/document-scan";
 import { LessonRow } from "@/components/driving/lesson-row";
 import { PayForm } from "@/components/driving/pay-form";
 import { SkillProgress } from "@/components/driving/skill-picker";
+import { ReadinessBadge } from "@/components/driving/readiness-badge";
+import { ReadinessChips } from "@/components/driving/readiness-chips";
 import { RoadLine } from "@/components/driving/road-line";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
 import { BirrInput } from "@/components/galmee/birr-input";
@@ -20,6 +24,9 @@ import { addDays, addisDay } from "@/lib/addis-time";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
 import { cn } from "@/lib/utils";
+import { missingCount } from "@/lib/exam-readiness";
+import { requirementName } from "@/lib/galmee/exam-pack";
+import { getBirthDate, listRequirements, readReadiness } from "@/server/dal/exam-readiness";
 import { getStudent, listInstructors, listVehicles } from "@/server/dal/driving";
 import { getSession } from "@/server/dal/session";
 import { ShareTextButton } from "@/components/galmee/share-text-button";
@@ -50,7 +57,16 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
     listVehicles(),
   ]);
   if (!card) notFound();
-  const session = await getSession();
+  const nextExam = [...card.exams].reverse().find((x) => x.result === "pending") ?? null;
+  const [session, tReady, birthOn, readiness, allRequirements] = await Promise.all([
+    getSession(),
+    getTranslations("readiness"),
+    getBirthDate(id),
+    nextExam ? readReadiness([nextExam.id]) : null,
+    nextExam ? listRequirements() : [],
+  ]);
+  const requirements = allRequirements.filter((r) => r.active);
+  const cells = nextExam ? readiness?.get(nextExam.id) : undefined;
   const canRemoveDocuments = session.profile.role !== "staff";
   const { student: s, lessons, installments, payments, exams, documents, scans } = card;
   const today = addisDay();
@@ -214,6 +230,32 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
             </li>
           ))}
         </ul>
+        {nextExam && requirements.length > 0 ? (
+          <div className="grid gap-3 rounded-md border bg-card p-3">
+            <div className="flex items-start justify-between gap-3">
+              <h3 className="font-semibold">{tReady("forExam", { exam: tExams(`kinds.${nextExam.kind}`), date: date(nextExam.examOn) })}</h3>
+              <ReadinessBadge missing={missingCount(cells, requirements)} />
+            </div>
+            <ReadinessChips
+              exam={nextExam.id}
+              enrollment={s.id}
+              student={s.student_name}
+              items={requirements.map((r) => ({
+                requirement: r.id, name: requirementName(r, locale), kind: r.kind, documentKind: r.documentKind, computedRule: r.computedRule,
+                cell: cells?.[r.id] ?? { state: "missing", note: null, reason: null },
+              }))}
+            />
+          </div>
+        ) : null}
+        <details className="rounded-md border bg-card p-3" open={Boolean(nextExam) && !birthOn}>
+          <summary className="cursor-pointer font-semibold">
+            {tReady("birthTitle")}: <span className="num">{birthOn ? formatEthiopianDate(birthOn, locale) : tReady("birthNone")}</span>
+          </summary>
+          <ActionForm action={birthDateAction} submitLabel={tReady("birthSave")} doneLabel={tReady("birthSaved")} className="mt-3 grid gap-3">
+            <input type="hidden" name="enrollment" value={s.id} />
+            <BirthDateField key={birthOn ?? "none"} name="birthOn" defaultValue={birthOn} />
+          </ActionForm>
+        </details>
         {active ? (
           <ActionForm action={addExamAction} submitLabel={t("addExam")} doneLabel={t("examAdded")} className="grid gap-3 rounded-md border bg-card p-3">
             <ClientRef />

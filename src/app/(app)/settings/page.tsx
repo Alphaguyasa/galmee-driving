@@ -63,6 +63,9 @@ export default async function SettingsPage() {
       <Link href="/staff" className="inline-flex min-h-11 w-fit items-center rounded-md border bg-card px-4 text-sm font-semibold hover:bg-muted">
         {t("staffLink")}
       </Link>
+      <Link href="/settings/exam-list" className="-mt-5 inline-flex min-h-11 w-fit items-center rounded-md border bg-card px-4 text-sm font-semibold hover:bg-muted">
+        {t("examListLink")}
+      </Link>
 
       <section className="grid gap-3">
         <h2 className="text-lg font-semibold">{t("courses")}</h2>

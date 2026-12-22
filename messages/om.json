@@ -94,7 +94,11 @@
     "lesson_not_attended": "Dandeettiin barnoota irratti argamee qofaaf filatama.",
     "bad_skill": "Dandeettii hin beekamne.",
     "bad_file": "Faayiliin kun barataa kanaan walqabachuu hin dandeenye.",
-    "file_missing": "Olkaa'uun hin xumuramne. Irra deebi'ii yaali."
+    "file_missing": "Olkaa'uun hin xumuramne. Irra deebi'ii yaali.",
+    "requirement_not_found": "Wanti kun tarree irra hin jiru.",
+    "auto_requirement": "Kun harkaan mallatteeffamuu hin danda'u. Sababaan dhiisi.",
+    "note_required": "Sababa barreessi.",
+    "bad_requirement": "Akkamitti akka mirkanaa'u filadhu."
   },
   "board": {
     "search": "Maqaa ykn bilbila barbaadi",
@@ -287,7 +291,8 @@
       "taken": "Seensi kun kan leenjisaa biraa ti.",
       "not_member": "Namni kun miseensa hojii irra jiru mana barumsaa kanaa miti.",
       "generic": "Olkaa'uun hin danda'amne. Irra deebi'aa yaalaa."
-    }
+    },
+    "examListLink": "Qormaata dura waan waajjirri gaafatu"
   },
   "skills": {
     "title": "Dandeettii mul'atan",
@@ -446,6 +451,88 @@
       "installments": "Kaffaltiiwwan 1 hanga 24 ta'uu qabu",
       "firstDue": "Guyyaan kaffaltii jalqabaa sirrii miti",
       "phoneTwice": "Bilbila tokko koorsii kana irratti si'a lama"
+    }
+  },
+  "birth": {
+    "label": "Guyyaa dhalootaa (lakkoofsa Itoophiyaa, dirqama miti)",
+    "day": "Guyyaa dhalootaa",
+    "month": "Ji'a dhalootaa",
+    "year": "Bara dhalootaa",
+    "dayEmpty": "Guyyaa",
+    "monthEmpty": "Ji'a",
+    "yearEmpty": "Bara",
+    "shown": "{date}, umrii waggaa {age}",
+    "wrong": "Guyyaa, ji'aa fi bara mirkaneessi.",
+    "hint": "Guyyaa qormaataa barataan waggaa 18 guutuu mirkaneessuuf barbaachisa."
+  },
+  "readiness": {
+    "state": {
+      "ok": "guutameera",
+      "missing": "hin jiru",
+      "waived": "dhiifameera"
+    },
+    "ready": "Qophaa'eera",
+    "missing": "{count} hin jiru",
+    "readyOf": "Barattoota {all} keessaa {ready} qophaa'aniiru",
+    "openList": "Mirkaneessuu fi maxxansuu",
+    "allDone": "Qormaanni guyyaa kanaa hundi bu'aa qaba.",
+    "printPack": "Sanadoota qormaataa maxxansi",
+    "remind": "Barattoota {count} waan fidan yaadachiisi (SMS)",
+    "remindHint": "Barataan tokko qormaata tokkoof ergaa tokko qofa argata, Afaan Amaaraatiin, waan hafe qofa. Ergaan kan ergamu yeroo SMS'n mana barumsaa keessaniif banamu dha.",
+    "reminded": "{count, plural, =0 {Ergaan hin barbaachifne.} other {Ergaan # erguuf qophaa'eera.}}",
+    "remindedStudent": "Yaadachiisni qophaa'eera",
+    "noRequirements": "Tarreen waajjiraa duwwaa dha. Waan waajjirri gaafatu dabali.",
+    "editList": "Waan waajjirri gaafatu jijjiiri",
+    "close": "Cufi",
+    "whyPaper": "Sanadni kun ammaaf hin dhufne.",
+    "whyPaid": "Kaffaltiin koorsii guutuutti hin kaffalamne.",
+    "whyNoBirth": "Guyyaan dhalootaa kaardii barataa irratti hin guutamne.",
+    "whyAge": "Barataan guyyaa qormaataa waggaa 18 hin guutu.",
+    "whyManual": "Yeroo argitu mallatteessi.",
+    "markOk": "Guutameera jedhi",
+    "markPaper": "Sanadni dhufeera",
+    "openStudent": "Kaardii barataa bani",
+    "waive": "Dhiisi",
+    "waiveNote": "Sababa (fuula haguuggii irratti maxxanfama)",
+    "undo": "Deebisi",
+    "forExam": "Qormaata {exam}f, {date}",
+    "birthTitle": "Guyyaa dhalootaa",
+    "birthNone": "hin guutamne",
+    "birthSave": "Guyyaa dhalootaa olkaa'i",
+    "birthSaved": "Olkaa'ameera.",
+    "packTitle": "Sanadoota qormaataa",
+    "packParts": "Maal maxxansita",
+    "parts": {
+      "all": "Hunda",
+      "manifest": "Tarree barattootaa",
+      "covers": "Fuulota haguuggii"
+    },
+    "packHint": "Waraqaa A4: tarreen fuula dalgee irratti, achiin booda barataa tokkoof fuula haguuggii tokko.",
+    "print": "Maxxansi"
+  },
+  "examList": {
+    "back": "Qindaa'ina",
+    "title": "Tarree qormaataa",
+    "hint": "Barataan qormaata qabu hundi tarree kanaan mirkanaa'a. Wanti dhaamfame mirkaneessa keessaa ba'a; mallattoon duraan godhame ni tura.",
+    "off": "dhaamfameera",
+    "up": "Gara ol",
+    "down": "Gara gadi",
+    "turnOff": "Dhaamsi",
+    "turnOn": "Ibsi",
+    "edit": "{name} sirreessi",
+    "save": "Olkaa'i",
+    "saved": "Olkaa'ameera.",
+    "add": "Kan haaraa dabali",
+    "addAction": "Tarreetti dabali",
+    "name": "Maqaa Afaan Ingiliziitiin",
+    "nameAm": "Maqaa Afaan Amaaraatiin (SMS keessatti)",
+    "nameOm": "Maqaa Afaan Oromootiin",
+    "check": "Akkamitti mirkanaa'a",
+    "checks": {
+      "manual": "Harkaan mallatteeffama",
+      "paper": "Sanadni dhufeera: {paper}",
+      "balance_zero": "Kaffaltiin koorsii xumurameera",
+      "age_18": "Guyyaa qormaataa waggaa 18"
     }
   }
 }

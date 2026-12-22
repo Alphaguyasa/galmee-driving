@@ -4,6 +4,7 @@ const KNOWN = [
   "no_lessons_left", "student_busy", "instructor_busy", "vehicle_busy", "bad_status", "lesson_not_found",
   "lesson_cancelled", "lesson_in_future", "lesson_not_attended", "bad_skill", "exam_pending", "exam_not_found", "exam_done", "not_allowed",
   "not_demo_tenant", "already_loaded", "bad_file", "file_missing",
+  "requirement_not_found", "auto_requirement", "note_required", "bad_requirement",
 ] as const;
 
 export type DrivingErrorKey = (typeof KNOWN)[number] | "generic" | "name_taken" | "plate_taken";

@@ -62,6 +62,7 @@ export const enrollSchema = z.object({
   method: z.enum(PAY_METHODS),
   installments: z.coerce.number().int().min(0).max(24),
   firstDue: optionalDay,
+  birthOn: optionalDay.optional(),
   documents: z.array(z.enum(DOCUMENT_KINDS)).max(4),
   clientRef: uuid,
 });
@@ -112,3 +113,25 @@ export const courseSchema = z.object({
 export const instructorSchema = z.object({ name: z.string().trim().min(2).max(120), phone: optionalPhone });
 export const vehicleSchema = z.object({ plate: z.string().trim().min(2).max(20), label: optionalText(60) });
 export const toggleSchema = z.object({ id: uuid, active: z.enum(["true", "false"]) });
+
+export const birthDateSchema = z.object({ enrollment: uuid, birthOn: optionalDay });
+export const examCheckSchema = z.object({ exam: uuid, requirement: uuid, state: z.enum(["ok", "waived", "missing"]), note: optionalText(200) });
+export const remindSchema = z.object({ exams: z.array(uuid).min(1).max(200) });
+export const moveSchema = z.object({ id: uuid, step: z.enum(["up", "down"]) });
+/** What an exam requirement is checked against: one of the papers, something the app works out, or a tick by hand. */
+export const REQUIREMENT_CHECKS = ["manual", ...DOCUMENT_KINDS, "balance_zero", "age_18"] as const;
+export type RequirementCheck = (typeof REQUIREMENT_CHECKS)[number];
+export const requirementSchema = z.object({
+  id: optionalUuid,
+  name: z.string().trim().min(2).max(80),
+  nameAm: optionalText(80),
+  nameOm: optionalText(80),
+  check: z.enum(REQUIREMENT_CHECKS).transform((c) =>
+    c === "manual"
+      ? { kind: "manual" as const, documentKind: null, computedRule: null }
+      : c === "balance_zero" || c === "age_18"
+        ? { kind: "computed" as const, documentKind: null, computedRule: c }
+        : { kind: "document" as const, documentKind: c, computedRule: null },
+  ),
+  sort: z.union([z.literal(""), z.coerce.number().int().min(0).max(10_000)]).transform((v) => (v === "" ? 1000 : v)),
+});

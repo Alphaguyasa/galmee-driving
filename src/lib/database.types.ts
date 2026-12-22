@@ -483,9 +483,14 @@ export type Database = {
           created_at: string
           created_by: string
           customer_id: string | null
+          decided_at: string | null
+          decision: string | null
           expires_at: string
           id: string
           kind: string
+          pending_at: string | null
+          pending_chat: string | null
+          pending_name: string | null
           tenant_id: string
           used_at: string | null
           user_id: string | null
@@ -496,9 +501,14 @@ export type Database = {
           created_at?: string
           created_by?: string
           customer_id?: string | null
+          decided_at?: string | null
+          decision?: string | null
           expires_at: string
           id?: string
           kind: string
+          pending_at?: string | null
+          pending_chat?: string | null
+          pending_name?: string | null
           tenant_id: string
           used_at?: string | null
           user_id?: string | null
@@ -508,9 +518,14 @@ export type Database = {
           created_at?: string
           created_by?: string
           customer_id?: string | null
+          decided_at?: string | null
+          decision?: string | null
           expires_at?: string
           id?: string
           kind?: string
+          pending_at?: string | null
+          pending_chat?: string | null
+          pending_name?: string | null
           tenant_id?: string
           used_at?: string | null
           user_id?: string | null
@@ -612,6 +627,7 @@ export type Database = {
       bot_links: {
         Row: {
           active: boolean
+          brief_day: string | null
           chat_id: string
           created_at: string
           customer_id: string | null
@@ -626,6 +642,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           active?: boolean
+          brief_day?: string | null
           chat_id: string
           created_at?: string
           customer_id?: string | null
@@ -639,6 +656,7 @@ export type Database = {
         }
         Update: {
           active?: boolean
+          brief_day?: string | null
           chat_id?: string
           created_at?: string
           customer_id?: string | null
@@ -1357,6 +1375,7 @@ export type Database = {
       dr_enrollments: {
         Row: {
           balance: number | null
+          birth_on: string | null
           client_ref: string | null
           course_id: string
           created_at: string
@@ -1375,6 +1394,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           balance?: never
+          birth_on?: string | null
           client_ref?: string | null
           course_id: string
           created_at?: string
@@ -1392,6 +1412,7 @@ export type Database = {
         }
         Update: {
           balance?: never
+          birth_on?: string | null
           client_ref?: string | null
           course_id?: string
           created_at?: string
@@ -1501,6 +1522,366 @@ export type Database = {
           },
           {
             foreignKeyName: "dr_enrollments_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "wh_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+        ]
+      }
+      dr_exam_checks: {
+        Row: {
+          checked_by: string | null
+          exam_id: string
+          id: string
+          note: string | null
+          requirement_id: string
+          state: string
+          tenant_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          checked_by?: string | null
+          exam_id: string
+          id?: string
+          note?: string | null
+          requirement_id: string
+          state: string
+          tenant_id?: string
+          updated_at?: string
+        }
+        Update: {
+          checked_by?: string | null
+          exam_id?: string
+          id?: string
+          note?: string | null
+          requirement_id?: string
+          state?: string
+          tenant_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dr_exam_checks_exam_id_fkey"
+            columns: ["exam_id"]
+            isOneToOne: false
+            referencedRelation: "dr_exams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "dr_exam_checks_requirement_id_fkey"
+            columns: ["requirement_id"]
+            isOneToOne: false
+            referencedRelation: "dr_exam_requirements"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "dr_exam_checks_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "cf_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_exam_checks_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "cl_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_exam_checks_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "dr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_exam_checks_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "gr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_exam_checks_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "ht_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_exam_checks_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "ph_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_exam_checks_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "rn_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_exam_checks_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "sc_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_exam_checks_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "dr_exam_checks_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_exam_checks_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "wh_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+        ]
+      }
+      dr_exam_nudges: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          exam_id: string
+          notification_id: string | null
+          tenant_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          exam_id: string
+          notification_id?: string | null
+          tenant_id?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          exam_id?: string
+          notification_id?: string | null
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dr_exam_nudges_exam_id_fkey"
+            columns: ["exam_id"]
+            isOneToOne: true
+            referencedRelation: "dr_exams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "dr_exam_nudges_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "cf_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_exam_nudges_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "cl_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_exam_nudges_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "dr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_exam_nudges_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "gr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_exam_nudges_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "ht_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_exam_nudges_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "ph_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_exam_nudges_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "rn_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_exam_nudges_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "sc_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_exam_nudges_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "dr_exam_nudges_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_exam_nudges_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "wh_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+        ]
+      }
+      dr_exam_requirements: {
+        Row: {
+          active: boolean
+          computed_rule: string | null
+          created_at: string
+          document_kind: string | null
+          id: string
+          kind: string
+          name: string
+          name_am: string | null
+          name_om: string | null
+          seed_key: string | null
+          sort: number
+          tenant_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          computed_rule?: string | null
+          created_at?: string
+          document_kind?: string | null
+          id?: string
+          kind: string
+          name: string
+          name_am?: string | null
+          name_om?: string | null
+          seed_key?: string | null
+          sort?: number
+          tenant_id?: string
+        }
+        Update: {
+          active?: boolean
+          computed_rule?: string | null
+          created_at?: string
+          document_kind?: string | null
+          id?: string
+          kind?: string
+          name?: string
+          name_am?: string | null
+          name_om?: string | null
+          seed_key?: string | null
+          sort?: number
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dr_exam_requirements_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "cf_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_exam_requirements_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "cl_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_exam_requirements_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "dr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_exam_requirements_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "gr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_exam_requirements_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "ht_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_exam_requirements_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "ph_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_exam_requirements_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "rn_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_exam_requirements_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "sc_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_exam_requirements_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "dr_exam_requirements_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_exam_requirements_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
             referencedRelation: "wh_owner_summary"
@@ -1765,14 +2146,13 @@ export type Database = {
       }
       dr_instructors: {
         Row: {
-          /** Added by the pending instructor-accounts change; absent until it is applied. */
-          user_id?: string | null
           active: boolean
           created_at: string
           id: string
           name: string
           phone: string | null
           tenant_id: string
+          user_id: string | null
         }
         ComputedFields: never
         Insert: {
@@ -1782,15 +2162,16 @@ export type Database = {
           name: string
           phone?: string | null
           tenant_id?: string
+          user_id?: string | null
         }
         Update: {
-          user_id?: string | null
           active?: boolean
           created_at?: string
           id?: string
           name?: string
           phone?: string | null
           tenant_id?: string
+          user_id?: string | null
         }
         Relationships: [
           {
@@ -1869,6 +2250,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "wh_owner_summary"
             referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_instructors_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["user_id"]
           },
         ]
       }
@@ -3236,6 +3624,7 @@ export type Database = {
           full_name: string
           phone: string | null
           role: Database["public"]["Enums"]["user_role"]
+          sessions_revoked_at: string | null
           tenant_id: string
           user_id: string
         }
@@ -3246,6 +3635,7 @@ export type Database = {
           full_name: string
           phone?: string | null
           role?: Database["public"]["Enums"]["user_role"]
+          sessions_revoked_at?: string | null
           tenant_id: string
           user_id: string
         }
@@ -3255,6 +3645,7 @@ export type Database = {
           full_name?: string
           phone?: string | null
           role?: Database["public"]["Enums"]["user_role"]
+          sessions_revoked_at?: string | null
           tenant_id?: string
           user_id?: string
         }
@@ -4006,26 +4397,44 @@ export type Database = {
       }
       subscriptions: {
         Row: {
+          canceled_at: string | null
+          exempt: boolean
+          grace_days: number
           monthly_fee: number | null
           paid_until: string | null
           plan: string
           setup_fee: number | null
           tenant_id: string
+          trial_days: number
+          trial_started_on: string
+          updated_at: string
         }
         ComputedFields: never
         Insert: {
+          canceled_at?: string | null
+          exempt?: boolean
+          grace_days?: number
           monthly_fee?: number | null
           paid_until?: string | null
           plan?: string
           setup_fee?: number | null
           tenant_id: string
+          trial_days?: number
+          trial_started_on?: string
+          updated_at?: string
         }
         Update: {
+          canceled_at?: string | null
+          exempt?: boolean
+          grace_days?: number
           monthly_fee?: number | null
           paid_until?: string | null
           plan?: string
           setup_fee?: number | null
           tenant_id?: string
+          trial_days?: number
+          trial_started_on?: string
+          updated_at?: string
         }
         Relationships: [
           {
@@ -4914,7 +5323,10 @@ export type Database = {
         Args: { p_batch: string; p_new_qty: number; p_reason: string }
         Returns: undefined
       }
-      bot_bind_chat: { Args: { p_chat: string; p_code: string }; Returns: Json }
+      bot_bind_chat: {
+        Args: { p_chat: string; p_chat_name?: string; p_code: string }
+        Returns: Json
+      }
       bot_chat_lang: { Args: { p_chat: string }; Returns: string }
       bot_create_link_code: {
         Args: { p_customer?: string; p_kind: string; p_user?: string }
@@ -5006,6 +5418,18 @@ export type Database = {
         }
         Returns: string
       }
+      dr_exam_readiness: {
+        Args: { p_exams: string[] }
+        Returns: {
+          auto: boolean
+          enrollment_id: string
+          exam_id: string
+          note: string
+          reason: string
+          requirement_id: string
+          state: string
+        }[]
+      }
       dr_exam_result: {
         Args: { p_exam: string; p_result: string }
         Returns: undefined
@@ -5025,9 +5449,40 @@ export type Database = {
         }
         Returns: string
       }
+      dr_queue_exam_nudges: { Args: { p_exams: string[] }; Returns: number }
+      dr_save_requirement: {
+        Args: {
+          p_computed_rule?: string
+          p_document_kind?: string
+          p_id: string
+          p_kind: string
+          p_name: string
+          p_name_am: string
+          p_name_om: string
+          p_sort?: number
+        }
+        Returns: string
+      }
+      dr_set_birth_date: {
+        Args: { p_birth_on: string; p_enrollment: string }
+        Returns: undefined
+      }
+      dr_set_check: {
+        Args: {
+          p_exam: string
+          p_note?: string
+          p_requirement: string
+          p_state: string
+        }
+        Returns: undefined
+      }
       dr_set_lesson_skills: {
         Args: { p_lesson: string; p_skills: string[] }
         Returns: string[]
+      }
+      dr_toggle_requirement: {
+        Args: { p_active: boolean; p_id: string }
+        Returns: undefined
       }
       holiday_window: {
         Args: {
@@ -5377,3 +5832,4 @@ export const Constants = {
     },
   },
 } as const
+

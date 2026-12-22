@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { enrollAction } from "@/actions/driving";
 import { ActionForm } from "@/components/driving/action-form";
+import { BirthDateField } from "@/components/driving/birth-date-field";
 import { ClientRef } from "@/components/driving/client-ref";
 import { DateField, SelectField } from "@/components/driving/fields";
 import { buttonVariants } from "@/components/ui/button";
@@ -65,6 +66,7 @@ export default async function NewStudentPage() {
           <Label htmlFor="nationalId">{t("nationalId")}</Label>
           <Input id="nationalId" name="nationalId" maxLength={40} autoComplete="off" />
         </div>
+        <BirthDateField name="birthOn" defaultValue={null} />
         <SelectField
           name="course"
           label={t("course")}
