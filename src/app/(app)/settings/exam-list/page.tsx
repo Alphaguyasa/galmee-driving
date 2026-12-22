@@ -81,7 +81,7 @@ export default async function ExamListPage() {
 
       <section className="grid gap-3 rounded-md border bg-card p-3">
         <h2 className="text-lg font-semibold">{t("add")}</h2>
-        <ActionForm action={saveRequirementAction} submitLabel={t("addAction")} doneLabel={t("saved")} className="grid gap-3">{fields("new")}</ActionForm>
+        <ActionForm clearOnDone action={saveRequirementAction} submitLabel={t("addAction")} doneLabel={t("saved")} className="grid gap-3">{fields("new")}</ActionForm>
       </section>
     </div>
   );

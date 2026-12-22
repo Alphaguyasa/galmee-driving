@@ -98,7 +98,10 @@
     "requirement_not_found": "That item is not on the list any more.",
     "auto_requirement": "This item cannot be ticked by hand. Let it go with a reason instead.",
     "note_required": "Write the reason.",
-    "bad_requirement": "Choose how this item is checked."
+    "bad_requirement": "Choose how this item is checked.",
+    "phone_taken": "Another student already has this phone number.",
+    "offline": "No connection, so nothing was saved. Try again when it is back.",
+    "locked": "Read-only: the subscription is not paid, so nothing new can be recorded. The owner or a manager can pay on the Subscription page."
   },
   "board": {
     "search": "Search name or phone",
@@ -125,7 +128,9 @@
     "nextLesson": "{date} {time}",
     "nextExam": "Exam {date}",
     "register": "Register student",
-    "loadDemo": "Load demo students"
+    "loadDemo": "Load demo students",
+    "showAll": "Show all {count} students",
+    "myCash": "Money I took today"
   },
   "newStudent": {
     "title": "Register student",
@@ -221,7 +226,12 @@
       "lessons": "Lessons",
       "installment": "Installment due",
       "exam": "Exam"
-    }
+    },
+    "edit": "Correct name or phone",
+    "editSave": "Save",
+    "editSaved": "Saved.",
+    "name": "Student full name",
+    "phone": "Phone (optional)"
   },
   "lessons": {
     "status": {

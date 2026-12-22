@@ -67,6 +67,8 @@ export const enrollSchema = z.object({
   clientRef: uuid,
 });
 
+export const updateStudentSchema = z.object({ enrollment: uuid, name: z.string().trim().min(2).max(120), phone: optionalPhone });
+
 export const bookLessonSchema = z.object({
   enrollment: uuid,
   instructor: uuid,

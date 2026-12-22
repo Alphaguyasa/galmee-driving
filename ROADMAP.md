@@ -115,3 +115,15 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 - [x] Cash of the day for closing the drawer, by method and by person, with signature lines on paper; staff see only their own
 - [x] Training letter to sign and stamp: lessons attended, hours, exams passed, and that it is not a licence
 - [x] Subscription page for owner and manager, and a note under the header when a payment is due. Payment steps show once `GALMEE_PAY_TO` is set
+
+## M-desk: fixing mistakes and big schools
+
+- [x] A second lesson or exam from the same open student card is booked (it was taken for a repeat of the first)
+- [x] Correct a student's name or phone (owner and manager), with a phone another student has refused
+- [x] Student list: the first 100 with "Show all", and a phone found whether it was typed with 0 or +251
+- [x] Read-only when the subscription is not paid: payments wait on the phone instead of being lost, and the form says why
+- [x] Forms keep what was typed when something is refused or the connection drops; a missing record keeps the navigation
+- [ ] Take back a wrong payment, with the reason
+- [ ] Move or cancel an exam date
+- [ ] A student who stops the course, and who comes back
+- [ ] Extra lessons sold after the course is used up

@@ -78,7 +78,7 @@ export default async function SettingsPage() {
             <Row key={c.id} id={c.id} active={c.active} title={c.name} detail={t("courseDetail", { lessons: c.lessons_total, minutes: c.lesson_minutes, fee: formatBirr(c.fee, locale) })} action={toggleCourseAction} labels={labels} />
           ))}
         </ul>
-        <ActionForm action={addCourseAction} submitLabel={t("addCourse")} doneLabel={t("added")} className="grid gap-3 rounded-md border bg-card p-3">
+        <ActionForm clearOnDone action={addCourseAction} submitLabel={t("addCourse")} doneLabel={t("added")} className="grid gap-3 rounded-md border bg-card p-3">
           <Field name="name" label={t("courseName")} required />
           <Field name="licenceClass" label={t("licenceClass")} />
           <Field name="lessonsTotal" label={t("lessonsTotal")} type="number" inputMode="numeric" required defaultValue="25" />
@@ -107,7 +107,7 @@ export default async function SettingsPage() {
             />
           ))}
         </ul>
-        <ActionForm action={addInstructorAction} submitLabel={t("addInstructor")} doneLabel={t("added")} className="grid gap-3 rounded-md border bg-card p-3">
+        <ActionForm clearOnDone action={addInstructorAction} submitLabel={t("addInstructor")} doneLabel={t("added")} className="grid gap-3 rounded-md border bg-card p-3">
           <Field name="name" label={t("instructorName")} required />
           <Field name="phone" label={t("phone")} type="tel" inputMode="tel" />
         </ActionForm>
@@ -121,7 +121,7 @@ export default async function SettingsPage() {
             <Row key={v.id} id={v.id} active={v.active} title={v.plate} detail={v.label ?? undefined} action={toggleVehicleAction} labels={labels} />
           ))}
         </ul>
-        <ActionForm action={addVehicleAction} submitLabel={t("addVehicle")} doneLabel={t("added")} className="grid gap-3 rounded-md border bg-card p-3">
+        <ActionForm clearOnDone action={addVehicleAction} submitLabel={t("addVehicle")} doneLabel={t("added")} className="grid gap-3 rounded-md border bg-card p-3">
           <Field name="plate" label={t("plate")} required />
           <Field name="label" label={t("vehicleLabel")} />
         </ActionForm>

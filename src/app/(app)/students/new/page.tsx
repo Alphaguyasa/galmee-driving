@@ -3,7 +3,6 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { enrollAction } from "@/actions/driving";
 import { ActionForm } from "@/components/driving/action-form";
 import { BirthDateField } from "@/components/driving/birth-date-field";
-import { ClientRef } from "@/components/driving/client-ref";
 import { DateField, SelectField } from "@/components/driving/fields";
 import { buttonVariants } from "@/components/ui/button";
 import { BirrInput } from "@/components/galmee/birr-input";
@@ -53,7 +52,6 @@ export default async function NewStudentPage() {
         </Link>
       ) : null}
       <ActionForm action={enrollAction} submitLabel={t("submit")} className="grid gap-4">
-        <ClientRef />
         <div className="grid gap-2">
           <Label htmlFor="name">{t("name")}</Label>
           <Input id="name" name="name" required minLength={2} maxLength={120} autoComplete="off" />

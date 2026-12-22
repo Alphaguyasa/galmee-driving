@@ -98,7 +98,10 @@
     "requirement_not_found": "Wanti kun tarree irra hin jiru.",
     "auto_requirement": "Kun harkaan mallatteeffamuu hin danda'u. Sababaan dhiisi.",
     "note_required": "Sababa barreessi.",
-    "bad_requirement": "Akkamitti akka mirkanaa'u filadhu."
+    "bad_requirement": "Akkamitti akka mirkanaa'u filadhu.",
+    "phone_taken": "Lakkoofsi bilbilaa kun kan barataa biraati.",
+    "offline": "Walqunnamtiin waan hin jirreef wanti olkaa'ame hin jiru. Yeroo deebi'u irra deebi'aa yaalaa.",
+    "locked": "Ilaaluuf qofa: kaffaltiin waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u. Abbaan qabeenyaa ykn hoggansi fuula kaffaltii irratti kaffaluu danda'a."
   },
   "board": {
     "search": "Maqaa ykn bilbila barbaadi",
@@ -125,7 +128,9 @@
     "nextLesson": "{date} {time}",
     "nextExam": "Qormaata {date}",
     "register": "Barataa galmeessi",
-    "loadDemo": "Barattoota agarsiisaa fe'i"
+    "loadDemo": "Barattoota agarsiisaa fe'i",
+    "showAll": "Barattoota {count} hunda agarsiisi",
+    "myCash": "Maallaqa har'a ani fuudhe"
   },
   "newStudent": {
     "title": "Barataa galmeessi",
@@ -221,7 +226,12 @@
       "lessons": "Barnoota",
       "installment": "Guyyaa kaffaltii",
       "exam": "Qormaata"
-    }
+    },
+    "edit": "Maqaa ykn bilbila sirreessi",
+    "editSave": "Olkaa'i",
+    "editSaved": "Olkaa'ameera.",
+    "name": "Maqaa barataa guutuu",
+    "phone": "Bilbila (filannoo)"
   },
   "lessons": {
     "status": {

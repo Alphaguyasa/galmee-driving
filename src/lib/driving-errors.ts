@@ -7,9 +7,11 @@ const KNOWN = [
   "requirement_not_found", "auto_requirement", "note_required", "bad_requirement",
 ] as const;
 
-export type DrivingErrorKey = (typeof KNOWN)[number] | "generic" | "name_taken" | "plate_taken";
+export type DrivingErrorKey = (typeof KNOWN)[number] | "generic" | "locked" | "name_taken" | "phone_taken" | "plate_taken";
 
 /** Turns a database error message into a translation key; anything unknown stays generic. */
 export function drivingErrorKey(message: string | undefined): DrivingErrorKey {
+  // The school may not record right now: the subscription is not paid, or Galmee holds the account.
+  if (/^(locked|paused)$/.test(message?.trim() ?? "")) return "locked";
   return KNOWN.find((code) => message?.includes(code)) ?? "generic";
 }

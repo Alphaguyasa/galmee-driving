@@ -5,6 +5,12 @@ import { createSyncEngine, type RpcCall, type SyncEngine } from "@/lib/galmee/of
 import { createClient } from "@/lib/supabase/client";
 import { QUEUEABLE_RPCS } from "@/lib/offline-pay";
 
+/** Says whether the school is read-only (unpaid after the grace days, or closed). Set by the signed-in frame. */
+let writeLocked: () => boolean = () => false;
+export function setWriteLock(check: (() => boolean) | null): void {
+  writeLocked = check ?? (() => false);
+}
+
 let instance: { queue: OfflineQueue; engine: SyncEngine } | null = null;
 
 /** One queue and one replay engine per browser tab. */
@@ -17,6 +23,6 @@ export function getOffline(): { queue: OfflineQueue; engine: SyncEngine } {
     return { data, error, status };
   };
   const queue = createOfflineQueue({ dbName: "galmee-driving-queue", rpcs: QUEUEABLE_RPCS });
-  instance = { queue, engine: createSyncEngine({ queue, call }) };
+  instance = { queue, engine: createSyncEngine({ queue, call, isClosed: () => writeLocked() }) };
   return instance;
 }

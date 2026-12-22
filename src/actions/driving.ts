@@ -19,6 +19,7 @@ import {
   lessonSkillsSchema,
   markLessonSchema,
   toggleSchema,
+  updateStudentSchema,
   vehicleSchema,
 } from "@/server/validation";
 
@@ -59,6 +60,17 @@ export async function enrollAction(_prev: ActionState, formData: FormData): Prom
   if (parsed.data.birthOn) await setBirthDate(result.data, parsed.data.birthOn);
   revalidatePath("/");
   redirect(`/students/${result.data}`);
+}
+
+export async function updateStudentAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  await requireLogin();
+  if (!(await requireManager())) return { error: "not_allowed" };
+  const parsed = updateStudentSchema.safeParse(formToObject(formData, ["enrollment", "name", "phone"]));
+  if (!parsed.success) return { error: parsed.error.issues[0]?.path[0] === "phone" ? "phone" : "form" };
+  const result = await driving.updateStudent(parsed.data.enrollment, parsed.data);
+  if (!result.ok) return { error: result.error };
+  refreshStudent(parsed.data.enrollment);
+  return { done: true };
 }
 
 export async function bookLessonAction(_prev: ActionState, formData: FormData): Promise<ActionState> {

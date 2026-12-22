@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { drivingErrorKey } from "@/lib/driving-errors";
+import { QueueClosedError } from "@/lib/galmee/offline-sync";
+import { useBilling } from "@/lib/galmee/use-billing";
 import { getOffline } from "@/lib/offline";
 import { payRpcArgs } from "@/lib/offline-pay";
 
@@ -19,6 +21,7 @@ export function PayForm({ enrollment, submitLabel, className, children }: { enro
   const t = useTranslations("errors");
   const tSync = useTranslations("sync");
   const router = useRouter();
+  const { locked } = useBilling();
   const [note, setNote] = useState<Note>(null);
   const [clientRef, setClientRef] = useState(() => crypto.randomUUID());
   const [pending, startTransition] = useTransition();
@@ -38,8 +41,8 @@ export function PayForm({ enrollment, submitLabel, className, children }: { enro
         setNote(null);
         router.push(typeof res.data === "string" ? `/students/${enrollment}/payments/${res.data}?new=1` : `/students/${enrollment}`);
         router.refresh();
-      } catch {
-        setNote({ kind: "error", key: "generic" });
+      } catch (e) {
+        setNote({ kind: "error", key: e instanceof QueueClosedError ? "locked" : "generic" });
       }
     });
   }
@@ -47,9 +50,9 @@ export function PayForm({ enrollment, submitLabel, className, children }: { enro
   return (
     <form onSubmit={onSubmit} className={className ?? "grid gap-3"}>
       {children}
-      {note?.kind === "error" ? (
+      {locked || note?.kind === "error" ? (
         <p role="alert" className="text-sm text-destructive">
-          {t(note.key)}
+          {t(locked || note?.kind !== "error" ? "locked" : note.key)}
         </p>
       ) : null}
       {note?.kind === "queued" ? (
@@ -57,7 +60,7 @@ export function PayForm({ enrollment, submitLabel, className, children }: { enro
           {tSync("queued")}
         </p>
       ) : null}
-      <Button type="submit" size="lg" disabled={pending} aria-busy={pending}>
+      <Button type="submit" size="lg" disabled={pending || locked} aria-busy={pending}>
         {submitLabel}
       </Button>
     </form>

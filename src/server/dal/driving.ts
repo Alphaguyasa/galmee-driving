@@ -6,6 +6,8 @@ import type { Enums } from "@/lib/database.types";
 import type { DocumentKind, Skill } from "@/server/validation";
 import { skillsGained, withSkills } from "@/lib/lesson-skills";
 import { balanceAfterPayment, type PaymentReceipt } from "@/lib/driving-receipt";
+import { phoneForms, phoneSearch } from "@/lib/phone";
+import { readByIds, readPages } from "@/lib/read-pages";
 import { SCAN_BUCKET } from "@/lib/document-scan";
 
 /** The generated types mark every SQL function argument as non-null; these functions take null for "not given". */
@@ -14,7 +16,8 @@ const SQL_NULL = null as unknown as string;
 export type Result<T = void> = { ok: true; data: T } | { ok: false; error: string };
 
 function fail(error: { message: string; code?: string } | null): { ok: false; error: string } {
-  if (error?.code === "42501") return { ok: false, error: "not_allowed" };
+  // `paused` (Galmee holds the account) also comes with this code.
+  if (error?.code === "42501" && drivingErrorKey(error.message) !== "locked") return { ok: false, error: "not_allowed" };
   return { ok: false, error: drivingErrorKey(error?.message) };
 }
 
@@ -43,27 +46,37 @@ export type StudentRow = {
 
 export type BoardFilter = "all" | "owes" | "finished" | "exam";
 const BOARD_LIMIT = 100;
-/** Most students who owe read to find the ones whose lessons are over (the API answers at most 1000 rows). */
-const OWES_LIMIT = 1000;
+const MAX_STUDENTS = 10_000;
 
 /** Commas and parentheses would break a PostgREST `or` filter; wildcards would widen it. */
 function safeTerm(q: string) {
   return q.replace(/[,()%_*\\]/g, " ").trim();
 }
 
-export async function listStudents(q: string, filter: BoardFilter): Promise<StudentRow[]> {
+/** Students for the board: the first hundred, or every one with `all`, and how many there are. */
+export async function listStudents(q: string, filter: BoardFilter, all = false): Promise<{ rows: StudentRow[]; total: number }> {
   const supabase = await createClient();
-  let query = supabase.from("dr_student_board").select(BOARD_COLUMNS).neq("status", "withdrawn");
   const term = safeTerm(q);
-  if (term) query = query.or(`student_name.ilike.%${term}%,student_phone.ilike.%${term}%`);
-  if (filter === "owes") query = query.gt("balance", 0).order("overdue", { ascending: false }).order("balance", { ascending: false });
-  else if (filter === "finished") query = query.gt("balance", 0).order("balance", { ascending: false });
-  else if (filter === "exam") query = query.not("next_exam_on", "is", null).order("next_exam_on");
-  else query = query.order("status").order("student_name");
-  const { data, error } = await query.limit(filter === "finished" ? OWES_LIMIT : BOARD_LIMIT);
+  const phone = phoneSearch(term);
+  const page = (from: number, to: number) => {
+    let query = supabase.from("dr_student_board").select(BOARD_COLUMNS, { count: "exact" }).neq("status", "withdrawn");
+    if (term) query = query.or(`student_name.ilike.%${term}%,student_phone.ilike.%${phone ?? term}%`);
+    if (filter === "owes") query = query.gt("balance", 0).order("overdue", { ascending: false }).order("balance", { ascending: false });
+    else if (filter === "finished") query = query.gt("balance", 0).order("balance", { ascending: false });
+    else if (filter === "exam") query = query.not("next_exam_on", "is", null).order("next_exam_on");
+    else query = query.order("status").order("student_name");
+    // The id last keeps pages from repeating or skipping students with the same name or balance.
+    return query.order("id").range(from, to);
+  };
+  // "Finished, owes" compares two columns, which the API cannot do: every student who owes is read and sifted here.
+  if (all || filter === "finished") {
+    const { rows } = await readPages(page, MAX_STUDENTS);
+    const found = (rows as StudentRow[]).filter((s) => filter !== "finished" || s.status === "completed" || s.lessons_attended >= s.lessons_total);
+    return { rows: all ? found : found.slice(0, BOARD_LIMIT), total: found.length };
+  }
+  const { data, error, count } = await page(0, BOARD_LIMIT - 1);
   if (error) throw error;
-  const rows = data as StudentRow[];
-  return filter === "finished" ? rows.filter((s) => s.status === "completed" || s.lessons_attended >= s.lessons_total).slice(0, BOARD_LIMIT) : rows;
+  return { rows: data as StudentRow[], total: count ?? data.length };
 }
 
 export type StudentCard = {
@@ -126,6 +139,22 @@ export async function getStudent(id: string): Promise<StudentCard | null> {
     })),
     exams: (exams.data ?? []).map((x) => ({ id: x.id, kind: x.kind, examOn: x.exam_on, place: x.place, result: x.result })),
   };
+}
+
+/** Corrects a student's name and phone. Owner and managers (the table policy says the same); a phone another student has is refused. */
+export async function updateStudent(enrollment: string, input: { name: string; phone?: string }): Promise<Result> {
+  const supabase = await createClient();
+  const { data: row, error } = await supabase.from("dr_enrollments").select("customer_id").eq("id", enrollment).maybeSingle();
+  if (error) return fail(error);
+  if (!row) return { ok: false, error: "enrollment_not_found" };
+  if (input.phone) {
+    const other = await supabase.from("customers").select("id").in("phone", phoneForms(input.phone)).neq("id", row.customer_id).limit(1);
+    if (other.error) return fail(other.error);
+    if (other.data.length > 0) return { ok: false, error: "phone_taken" };
+  }
+  const saved = await supabase.from("customers").update({ name: input.name, phone: input.phone ?? null }).eq("id", row.customer_id).select("id");
+  if (saved.error) return fail(saved.error);
+  return saved.data.length === 1 ? { ok: true, data: undefined } : { ok: false, error: "not_allowed" };
 }
 
 /** The student's course as it is set up: its licence class and how long one lesson is. */
@@ -193,17 +222,14 @@ export type ExamRow = {
 
 export async function listUpcomingExams(): Promise<ExamRow[]> {
   const supabase = await createClient();
-  const { data: exams, error } = await supabase
-    .from("dr_exams")
-    .select("id, kind, exam_on, place, enrollment_id")
-    .eq("result", "pending")
-    .order("exam_on")
-    .limit(200);
-  if (error) throw error;
+  const { rows: exams } = await readPages(
+    (from, to) => supabase.from("dr_exams").select("id, kind, exam_on, place, enrollment_id").eq("result", "pending").order("exam_on").order("id").range(from, to),
+    5000,
+  );
   if (exams.length === 0) return [];
-  const ids = [...new Set(exams.map((x) => x.enrollment_id))];
-  const { data: students, error: studentError } = await supabase.from("dr_student_board").select("id, student_name").in("id", ids);
-  if (studentError) throw studentError;
+  const students = await readByIds([...new Set(exams.map((x) => x.enrollment_id))], (some, from, to) =>
+    supabase.from("dr_student_board").select("id, student_name").in("id", some).order("id").range(from, to),
+  );
   const names = new Map(students.map((s) => [s.id, s.student_name]));
   return exams.map((x) => ({
     id: x.id, kind: x.kind, examOn: x.exam_on, place: x.place, enrollmentId: x.enrollment_id, studentName: names.get(x.enrollment_id) ?? "",

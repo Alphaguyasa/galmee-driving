@@ -2,11 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { CheckCircle2, Circle, FileText, MessageSquareText, ReceiptText } from "lucide-react";
-import { addExamAction, bookLessonAction, documentAction, examResultAction } from "@/actions/driving";
+import { addExamAction, bookLessonAction, documentAction, examResultAction, updateStudentAction } from "@/actions/driving";
 import { birthDateAction } from "@/actions/exam-readiness";
 import { ActionForm } from "@/components/driving/action-form";
 import { BirthDateField } from "@/components/driving/birth-date-field";
-import { ClientRef } from "@/components/driving/client-ref";
 import { DateField, SelectField } from "@/components/driving/fields";
 import { ScanUpload, ScanView } from "@/components/driving/document-scan";
 import { LessonRow } from "@/components/driving/lesson-row";
@@ -117,6 +116,22 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
             {t("trainingLetter")}
           </Link>
         ) : null}
+        {canManage ? (
+          <details className="rounded-md border bg-card p-3">
+            <summary className="cursor-pointer font-semibold">{t("edit")}</summary>
+            <ActionForm action={updateStudentAction} submitLabel={t("editSave")} doneLabel={t("editSaved")} className="mt-3 grid gap-3">
+              <input type="hidden" name="enrollment" value={s.id} />
+              <div className="grid gap-2">
+                <Label htmlFor="edit-name">{t("name")}</Label>
+                <Input id="edit-name" name="name" defaultValue={s.student_name} required minLength={2} maxLength={120} autoComplete="off" />
+              </div>
+              <div className="grid gap-2">
+                <Label htmlFor="edit-phone">{t("phone")}</Label>
+                <Input id="edit-phone" name="phone" type="tel" inputMode="tel" defaultValue={s.student_phone ?? ""} autoComplete="off" />
+              </div>
+            </ActionForm>
+          </details>
+        ) : null}
       </header>
 
       <Section title={t("money")}>
@@ -184,7 +199,6 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
         {active ? (
           instructors.some((i) => i.active) ? (
             <ActionForm action={bookLessonAction} submitLabel={t("bookLesson")} doneLabel={t("lessonBooked")} className="grid gap-3 rounded-md border bg-card p-3">
-              <ClientRef />
               <input type="hidden" name="enrollment" value={s.id} />
               <DateField name="date" label={t("date")} defaultValue={addDays(today, 1)} />
               <div className="grid gap-2">
@@ -267,7 +281,6 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
         </details>
         {active ? (
           <ActionForm action={addExamAction} submitLabel={t("addExam")} doneLabel={t("examAdded")} className="grid gap-3 rounded-md border bg-card p-3">
-            <ClientRef />
             <input type="hidden" name="enrollment" value={s.id} />
             <SelectField name="kind" label={t("examKind")} options={EXAM_KINDS.map((k) => ({ value: k, label: tExams(`kinds.${k}`) }))} />
             <DateField name="examOn" label={t("examDate")} defaultValue={addDays(today, 14)} />

@@ -21,17 +21,18 @@ import { ThemeSetting } from "@/components/galmee/theme-setting";
 const DEMO_TENANT = "Galmee Driving School Demo";
 const FILTERS: BoardFilter[] = ["all", "owes", "finished", "exam"];
 
-export default async function StudentBoard({ searchParams }: { searchParams: Promise<{ q?: string; show?: string }> }) {
-  const { q, show } = await searchParams;
+export default async function StudentBoard({ searchParams }: { searchParams: Promise<{ q?: string; show?: string; all?: string }> }) {
+  const { q, show, all } = await searchParams;
   const parsed = searchParam.safeParse(q ?? "");
   const query = parsed.success ? parsed.data : "";
   const filter: BoardFilter = FILTERS.includes(show as BoardFilter) ? (show as BoardFilter) : "all";
-  const [t, locale, students, { tenant }] = await Promise.all([getTranslations("board"), getLocale() as Promise<Locale>, listStudents(query, filter), getSession()]);
+  const [t, locale, { rows: students, total }, { tenant, profile }] = await Promise.all([getTranslations("board"), getLocale() as Promise<Locale>, listStudents(query, filter, all === "1"), getSession()]);
 
-  const link = (next: BoardFilter) => {
+  const link = (next: BoardFilter, everyone = false) => {
     const params = new URLSearchParams();
     if (query) params.set("q", query);
     if (next !== "all") params.set("show", next);
+    if (everyone) params.set("all", "1");
     const text = params.toString();
     return text ? `/?${text}` : "/";
   };
@@ -132,6 +133,16 @@ export default async function StudentBoard({ searchParams }: { searchParams: Pro
           ))}
         </ListSheet>
       )}
+      {total > students.length ? (
+        <Link href={link(filter, true)} prefetch={false} className={buttonVariants({ variant: "outline" })}>
+          {t("showAll", { count: total })}
+        </Link>
+      ) : null}
+      {profile.role === "staff" ? (
+        <Link href="/reports/cash" prefetch={false} className="inline-flex min-h-11 w-fit items-center text-sm font-semibold text-primary underline underline-offset-4">
+          {t("myCash")}
+        </Link>
+      ) : null}
 
       <div className="sticky bottom-20 md:bottom-4">
         <Link href="/students/new" className={cn(buttonVariants({ size: "lg" }), "h-12 w-full shadow-md")}>
