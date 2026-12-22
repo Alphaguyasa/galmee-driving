@@ -22,7 +22,7 @@ export function InstructorLogin({ instructorId, instructorName, userId, members 
         value={value}
         disabled={pending}
         aria-label={t("instructorLoginFor", { name: instructorName })}
-        className="h-11 rounded-md border bg-background px-3"
+        className="h-11 w-full min-w-0 rounded-md border bg-background px-3"
         onChange={(e) => {
           const next = e.target.value;
           const before = value;
