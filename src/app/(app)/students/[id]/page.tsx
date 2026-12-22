@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { CheckCircle2, Circle, FileText, MessageSquareText, ReceiptText } from "lucide-react";
 import { addExamAction, bookLessonAction, documentAction, examResultAction, updateStudentAction } from "@/actions/driving";
+import { addLessonsAction, cancelExamAction, moveExamAction, resumeStudentAction, stopStudentAction } from "@/actions/corrections";
 import { birthDateAction } from "@/actions/exam-readiness";
 import { ActionForm } from "@/components/driving/action-form";
 import { BirthDateField } from "@/components/driving/birth-date-field";
@@ -13,6 +14,7 @@ import { PayForm } from "@/components/driving/pay-form";
 import { SkillProgress } from "@/components/driving/skill-picker";
 import { ReadinessBadge } from "@/components/driving/readiness-badge";
 import { ReadinessChips } from "@/components/driving/readiness-chips";
+import { ReasonForm } from "@/components/driving/reason-form";
 import { RoadLine } from "@/components/driving/road-line";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
 import { BirrInput } from "@/components/galmee/birr-input";
@@ -20,12 +22,14 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
 import { addDays, addisDay } from "@/lib/addis-time";
+import { STOP_REASONS } from "@/lib/corrections";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
 import { cn } from "@/lib/utils";
 import { missingCount } from "@/lib/exam-readiness";
 import { requirementName } from "@/lib/galmee/exam-pack";
 import { getBirthDate, listRequirements, readReadiness } from "@/server/dal/exam-readiness";
+import { getCorrections } from "@/server/dal/corrections";
 import { getStudent, listInstructors, listVehicles } from "@/server/dal/driving";
 import { listStudentReminders } from "@/server/dal/reminders";
 import { getSession } from "@/server/dal/session";
@@ -58,11 +62,13 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
   ]);
   if (!card) notFound();
   const nextExam = [...card.exams].reverse().find((x) => x.result === "pending") ?? null;
-  const [session, tReady, birthOn, reminders, readiness, allRequirements] = await Promise.all([
+  const [session, tReady, birthOn, reminders, fixes, tFix, readiness, allRequirements] = await Promise.all([
     getSession(),
     getTranslations("readiness"),
     getBirthDate(id),
     listStudentReminders(id),
+    getCorrections(id),
+    getTranslations("corrections"),
     nextExam ? readReadiness([nextExam.id]) : null,
     nextExam ? listRequirements() : [],
   ]);
@@ -106,10 +112,20 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
             business: session.tenant.name,
             name: s.student_name ?? "",
             balance: s.balance ?? 0,
-            entries: payments.map((p) => ({ at: p.createdAt, kind: "paid" as const, amount: p.amount })),
+            entries: payments.filter((p) => !fixes?.cancelled.has(p.id)).map((p) => ({ at: p.createdAt, kind: "paid" as const, amount: p.amount })),
           })}
         />
         {s.status === "completed" ? <p className="font-medium">{t("completed")}</p> : null}
+        {s.status === "withdrawn" ? (
+          <div className="grid gap-3 rounded-md border border-destructive p-3">
+            <p className="font-semibold">{fixes?.stopped ? tFix("stoppedOn", { date: date(addisDay(fixes.stopped.at)), reason: fixes.stopped.reason }) : tFix("stopped")}</p>
+            {canManage && fixes ? (
+              <ActionForm action={resumeStudentAction} submitLabel={tFix("resume")} variant="outline">
+                <input type="hidden" name="enrollment" value={s.id} />
+              </ActionForm>
+            ) : null}
+          </div>
+        ) : null}
         {canManage && s.lessons_attended > 0 ? (
           <Link href={`/students/${s.id}/certificate`} prefetch={false} className="inline-flex min-h-12 w-fit items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4">
             <FileText className="size-4" aria-hidden />
@@ -167,16 +183,17 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
         {payments.length > 0 ? (
           <ul>
             {payments.map((p) => (
-              <li key={p.id} className="border-b text-sm">
+              <li key={p.id} className={cn("border-b text-sm", fixes?.cancelled.has(p.id) && "text-muted-foreground")}>
                 <Link
                   href={`/students/${s.id}/payments/${p.id}`}
                   className="flex min-h-12 items-center justify-between gap-3 py-2 hover:bg-accent/40"
                 >
                   <span className="text-muted-foreground">
                     {date(addisDay(p.createdAt))} · {tMethods(p.method)}
+                    {fixes?.cancelled.has(p.id) ? <span className="font-semibold text-destructive"> · {tFix("cancelled")}</span> : null}
                   </span>
                   <span className="flex items-center gap-2">
-                    <span className="num font-medium">{money(p.amount)}</span>
+                    <span className={cn("num font-medium", fixes?.cancelled.has(p.id) && "line-through")}>{money(p.amount)}</span>
                     <span className="inline-flex items-center gap-1 text-primary underline underline-offset-4">
                       <ReceiptText className="size-4" aria-hidden />
                       {tReceipt("reprint")}
@@ -216,6 +233,30 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
             <p className="text-sm text-muted-foreground">{t("noInstructors")}</p>
           )
         ) : null}
+        {fixes?.extras.length ? (
+          <ul className="grid gap-1 text-sm">
+            {fixes.extras.map((x) => (
+              <li key={x.id} className="num">{tFix("extraLine", { count: x.lessons, amount: money(x.amount), date: date(addisDay(x.at)) })}</li>
+            ))}
+          </ul>
+        ) : null}
+        {active && canManage && fixes ? (
+          <details className="rounded-md border bg-card p-3" open={s.lessons_attended + s.lessons_booked >= s.lessons_total}>
+            <summary className="cursor-pointer font-semibold">{tFix("extraOpen")}</summary>
+            <ActionForm key={fixes.extras.length} action={addLessonsAction} submitLabel={tFix("extraSave")} className="mt-3 grid gap-3">
+              <input type="hidden" name="enrollment" value={s.id} />
+              <div className="grid gap-2">
+                <Label htmlFor="extra-lessons">{tFix("extraCount")}</Label>
+                <Input id="extra-lessons" name="lessons" type="number" inputMode="numeric" min={1} max={100} defaultValue={5} required className="num" />
+              </div>
+              <div className="grid gap-2">
+                <Label htmlFor="extra-amount">{tFix("extraPrice")}</Label>
+                <BirrInput id="extra-amount" name="amount" unitLabel={birr} />
+              </div>
+              <DateField name="due" label={tFix("extraDue")} defaultValue={today} />
+            </ActionForm>
+          </details>
+        ) : null}
         {lessons.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t("noLessons")}</p>
         ) : (
@@ -249,6 +290,26 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
                     </ActionForm>
                   ))}
                 </div>
+              ) : null}
+              {x.result === "pending" && fixes ? (
+                <details>
+                  <summary className="cursor-pointer py-1 text-sm font-semibold text-primary">{tFix("examOpen")}</summary>
+                  <div className="mt-2 grid gap-4 rounded-md border bg-card p-3">
+                    <ActionForm key={`${x.examOn}${x.place ?? ""}`} action={moveExamAction} submitLabel={tFix("examMove")} className="grid gap-3">
+                      <input type="hidden" name="enrollment" value={s.id} />
+                      <input type="hidden" name="exam" value={x.id} />
+                      <DateField name="examOn" label={t("examDate")} defaultValue={x.examOn} />
+                      <div className="grid gap-2">
+                        <Label htmlFor={`place-${x.id}`}>{t("examPlace")}</Label>
+                        <Input id={`place-${x.id}`} name="place" maxLength={120} defaultValue={x.place ?? ""} autoComplete="off" />
+                      </div>
+                    </ActionForm>
+                    <ActionForm action={cancelExamAction} submitLabel={tFix("examCancel")} variant="destructive">
+                      <input type="hidden" name="enrollment" value={s.id} />
+                      <input type="hidden" name="exam" value={x.id} />
+                    </ActionForm>
+                  </div>
+                </details>
               ) : null}
             </li>
           ))}
@@ -337,6 +398,24 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
           })}
         </ul>
       </Section>
+
+      {active && canManage && fixes ? (
+        <details className="rounded-md border bg-card p-3">
+          <summary className="cursor-pointer font-semibold">{tFix("stopOpen")}</summary>
+          <p className="my-3 text-sm">{tFix("stopExplain")}</p>
+          <ReasonForm action={stopStudentAction} reasons={STOP_REASONS.filter((r) => r !== "other").map((r) => tFix(`stopReasons.${r}`))} submitLabel={tFix("stopYes")}>
+            <input type="hidden" name="enrollment" value={s.id} />
+            {s.balance > 0 ? (
+              <SelectField
+                name="balance"
+                label={tFix("stopBalance", { amount: money(s.balance) })}
+                defaultValue="keep"
+                options={[{ value: "keep", label: tFix("balanceKeep") }, { value: "close", label: tFix("balanceClose") }]}
+              />
+            ) : null}
+          </ReasonForm>
+        </details>
+      ) : null}
     </div>
   );
 }

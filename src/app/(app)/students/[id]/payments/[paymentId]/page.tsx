@@ -2,13 +2,18 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { CheckCircle2 } from "lucide-react";
+import { cancelPaymentAction } from "@/actions/corrections";
+import { ReasonForm } from "@/components/driving/reason-form";
 import { ReceiptWidthToggle, receiptWidthParam } from "@/components/driving/receipt-width-toggle";
 import { PrintReceiptButton } from "@/components/galmee/print-receipt-button";
 import { Receipt } from "@/components/galmee/receipt";
 import type { Locale } from "@/i18n/config";
+import { CANCEL_REASONS } from "@/lib/corrections";
 import { feeReceiptData, paymentRef } from "@/lib/driving-receipt";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
+import { canCorrect } from "@/server/dal/corrections";
 import { getPaymentReceipt } from "@/server/dal/driving";
+import { formatBirr } from "@/lib/money";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
 
@@ -25,20 +30,22 @@ export default async function PaymentReceiptPage({
   if (!uuidParam.safeParse(id).success || !uuidParam.safeParse(paymentId).success) notFound();
   const width = receiptWidthParam(sp.w);
 
-  const [{ tenant }, t, locale, payment] = await Promise.all([
+  const [{ tenant, profile }, t, tFix, locale, payment] = await Promise.all([
     getSession(),
     getTranslations("receipt"),
+    getTranslations("corrections"),
     getLocale() as Promise<Locale>,
     getPaymentReceipt(paymentId, id),
   ]);
   if (!payment) notFound();
+  const mayCancel = profile.role !== "staff" && !payment.cancelled && (await canCorrect());
 
   const data = feeReceiptData(payment, {
     tenant: { name: tenant.name },
     lang: locale,
     ethDate: formatEthiopianDate(payment.createdAt, locale),
     lineLabel: t("lineLabel"),
-    footer: payment.balanceAfter <= 0 ? t("settled") : undefined,
+    footer: payment.cancelled ? tFix("cancelled") : payment.balanceAfter <= 0 ? t("settled") : undefined,
   });
   const href = `/students/${payment.enrollmentId}/payments/${payment.id}`;
 
@@ -50,7 +57,15 @@ export default async function PaymentReceiptPage({
       >
         {t("back", { name: payment.studentName })}
       </Link>
-      {sp.new === "1" ? (
+      {payment.cancelled ? (
+        <p role="status" className="rounded-md border border-destructive p-3">
+          <span className="font-bold text-destructive">{tFix("cancelled")}</span>
+          <span className="block text-sm">
+            {formatEthiopianDate(payment.cancelled.at, locale)} · {payment.cancelled.reason}
+          </span>
+        </p>
+      ) : null}
+      {sp.new === "1" && !payment.cancelled ? (
         <p role="status" className="flex items-center gap-2 rounded-md border border-money-in p-3 text-money-in print:hidden">
           <CheckCircle2 className="size-5 shrink-0" aria-hidden />
           {t("saved")}
@@ -67,6 +82,16 @@ export default async function PaymentReceiptPage({
       <div className="print:hidden">
         <PrintReceiptButton targetId={RECEIPT_ID} label={t("print")} />
       </div>
+      {mayCancel ? (
+        <details className="rounded-md border bg-card p-3 print:hidden">
+          <summary className="cursor-pointer font-semibold">{tFix("paymentOpen")}</summary>
+          <p className="my-3 text-sm">{tFix("paymentExplain", { amount: formatBirr(payment.amount, locale) })}</p>
+          <ReasonForm action={cancelPaymentAction} reasons={CANCEL_REASONS.filter((r) => r !== "other").map((r) => tFix(`cancelReasons.${r}`))} submitLabel={tFix("paymentYes")}>
+            <input type="hidden" name="enrollment" value={payment.enrollmentId} />
+            <input type="hidden" name="payment" value={payment.id} />
+          </ReasonForm>
+        </details>
+      ) : null}
     </div>
   );
 }

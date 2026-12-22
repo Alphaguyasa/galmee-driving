@@ -78,6 +78,20 @@ export const bookLessonSchema = z.object({
   clientRef: uuid,
 });
 
+const reason = z.string().trim().min(3).max(200);
+export const cancelPaymentSchema = z.object({ enrollment: uuid, payment: uuid, reason });
+export const moveExamSchema = z.object({ enrollment: uuid, exam: uuid, examOn: day, place: optionalText(120) });
+export const cancelExamSchema = z.object({ enrollment: uuid, exam: uuid });
+export const stopStudentSchema = z.object({ enrollment: uuid, reason, balance: z.enum(["", "keep", "close"]) });
+export const resumeStudentSchema = z.object({ enrollment: uuid });
+export const addLessonsSchema = z.object({
+  enrollment: uuid,
+  lessons: z.coerce.number().int().min(1).max(100),
+  amount: z.union([z.literal(""), z.coerce.number().min(0).max(1_000_000)]).transform((v) => (v === "" ? 0 : v)),
+  due: day,
+  clientRef: uuid,
+});
+
 export const markLessonSchema = z.object({ lesson: uuid, status: z.enum(LESSON_MARKS) });
 
 export const lessonSkillsSchema = z.object({ lesson: uuid, skills: z.array(z.enum(SKILLS)).max(SKILLS.length) });

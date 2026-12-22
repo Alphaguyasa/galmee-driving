@@ -29,6 +29,7 @@ describe("feeReceiptData", () => {
     id: "0a1b2c3d-4e5f-6789-abcd-ef0123456789", enrollmentId: "e1", amount: 2000, method: "telebirr", reference: null,
     createdAt: "2026-11-20T09:00:00Z", studentName: "Lensa Tadesse", studentPhone: "0911 111 111",
     courseName: "Automobile (Level 1)", fee: 6500, balanceAfter: 1500,
+  cancelled: null,
   };
   it("prints one course line, the method and what is still owed", () => {
     const m = receiptModel(feeReceiptData(p, { tenant: { name: "Abdi Driving School" }, lang: "en", ethDate: "Hidar 11, 2019", lineLabel: "Course payment" }));

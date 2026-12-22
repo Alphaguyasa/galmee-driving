@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
+import { listCancellations } from "./corrections";
 import { getSession } from "./session";
 
 /** Rows read per request (the API returns at most 1000) and the most read from one table. */
@@ -100,6 +101,12 @@ export async function exportTenantData(): Promise<ExportResult> {
         readAll("dr_exam_requirements", "id, name, name_am, name_om, kind, document_kind, computed_rule, sort, active, created_at", "sort"),
         readAll("dr_exam_checks", "id, exam_id, requirement_id, state, note, checked_by, updated_at", "updated_at"),
       ]);
+    // The reason a payment was cancelled is written beside it.
+    const cancelled = new Map((await listCancellations("2000-01-01T00:00:00Z", new Date(Date.now() + 86_400_000).toISOString())).rows.map((c) => [c.paymentId, c]));
+    for (const p of payments.rows) {
+      const c = cancelled.get(String(p.id));
+      if (c) Object.assign(p, { cancelled_at: c.at, cancel_reason: c.reason });
+    }
     return {
       ok: true,
       data: { tenantName: session.tenant.name, staff, customers, courses, instructors, vehicles, enrollments, payments, installments, lessons, skills, exams, documents, requirements, examChecks },

@@ -101,7 +101,10 @@
     "bad_requirement": "Choose how this item is checked.",
     "phone_taken": "Another student already has this phone number.",
     "offline": "No connection, so nothing was saved. Try again when it is back.",
-    "locked": "Read-only: the subscription is not paid, so nothing new can be recorded. The owner or a manager can pay on the Subscription page."
+    "locked": "Read-only: the subscription is not paid, so nothing new can be recorded. The owner or a manager can pay on the Subscription page.",
+    "reason_required": "Say why.",
+    "payment_not_found": "That payment was not found.",
+    "bad_lessons": "Enter between 1 and 100 lessons."
   },
   "board": {
     "search": "Search name or phone",
@@ -111,13 +114,15 @@
       "all": "All",
       "owes": "Owes",
       "exam": "Exam",
-      "finished": "Finished, owes"
+      "finished": "Finished, owes",
+      "stopped": "Stopped"
     },
     "empty": {
       "all": "No students yet. Register your first student.",
       "owes": "Nobody owes money.",
       "exam": "No exams are booked.",
-      "finished": "Nobody has finished the lessons and still owes money."
+      "finished": "Nobody has finished the lessons and still owes money.",
+      "stopped": "Nobody has stopped the course."
     },
     "noMatch": "No student matches that search.",
     "lessonsDone": "{done} of {total} lessons done",
@@ -130,7 +135,8 @@
     "register": "Register student",
     "loadDemo": "Load demo students",
     "showAll": "Show all {count} students",
-    "myCash": "Money I took today"
+    "myCash": "Money I took today",
+    "stopped": "Stopped"
   },
   "newStudent": {
     "title": "Register student",
@@ -269,7 +275,8 @@
     "results": {
       "pending": "Waiting",
       "passed": "Passed",
-      "failed": "Failed"
+      "failed": "Failed",
+      "cancelled": "Cancelled"
     },
     "mark": {
       "passed": "Passed",
@@ -423,7 +430,9 @@
       "updated": "Changed at",
       "nameAm": "Name (Amharic)",
       "nameOm": "Name (Afaan Oromo)",
-      "checkedAgainst": "Checked against"
+      "checkedAgainst": "Checked against",
+      "cancelledAt": "Cancelled at",
+      "cancelReason": "Reason for cancelling"
     },
     "about": {
       "field": "Item",
@@ -602,5 +611,43 @@
     "signature": "Head of the school, name and signature",
     "stamp": "School stamp",
     "print": "Print the letter"
+  },
+  "corrections": {
+    "why": "Why?",
+    "other": "Another reason",
+    "write": "Write the reason",
+    "cancelled": "Cancelled",
+    "paymentOpen": "Recorded by mistake?",
+    "paymentExplain": "The payment stays with a cancelled mark. The student owes {amount} more again, and today's money goes down by it. This cannot be undone; record the right payment after it.",
+    "paymentYes": "Cancel this payment",
+    "cancelReasons": {
+      "wrongStudent": "Wrong student",
+      "wrongAmount": "Wrong amount",
+      "twice": "Recorded twice"
+    },
+    "examOpen": "Change the date or cancel",
+    "examMove": "Save the new date",
+    "examCancel": "Cancel this exam",
+    "extraOpen": "Sell extra lessons",
+    "extraCount": "How many lessons",
+    "extraPrice": "Price for all of them (empty: free)",
+    "extraDue": "To be paid by",
+    "extraSave": "Add lessons",
+    "extraLine": "{count, plural, one {# extra lesson} other {# extra lessons}} · {amount} · {date}",
+    "stopOpen": "The student stops the course",
+    "stopExplain": "Lessons still to come and exams without a result are cancelled, so the instructor and the car are free again. The student stays under \"Stopped\" and can come back.",
+    "stopYes": "Stop the course",
+    "stopBalance": "What about the {amount} still owed?",
+    "balanceKeep": "The student still owes it",
+    "balanceClose": "Let it go, nothing more to pay",
+    "stopReasons": {
+      "moved": "Moved away",
+      "money": "Cannot pay",
+      "time": "No time",
+      "otherSchool": "Went to another school"
+    },
+    "stopped": "Stopped the course",
+    "stoppedOn": "Stopped on {date}: {reason}",
+    "resume": "The student is back"
   }
 }

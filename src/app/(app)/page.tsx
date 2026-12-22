@@ -14,19 +14,20 @@ import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
 import { cn } from "@/lib/utils";
 import { listStudents, type BoardFilter } from "@/server/dal/driving";
+import { canCorrect } from "@/server/dal/corrections";
 import { getSession } from "@/server/dal/session";
 import { searchParam } from "@/server/validation";
 import { ThemeSetting } from "@/components/galmee/theme-setting";
 
 const DEMO_TENANT = "Galmee Driving School Demo";
-const FILTERS: BoardFilter[] = ["all", "owes", "finished", "exam"];
+const FILTERS: BoardFilter[] = ["all", "owes", "finished", "exam", "stopped"];
 
 export default async function StudentBoard({ searchParams }: { searchParams: Promise<{ q?: string; show?: string; all?: string }> }) {
   const { q, show, all } = await searchParams;
   const parsed = searchParam.safeParse(q ?? "");
   const query = parsed.success ? parsed.data : "";
   const filter: BoardFilter = FILTERS.includes(show as BoardFilter) ? (show as BoardFilter) : "all";
-  const [t, locale, { rows: students, total }, { tenant, profile }] = await Promise.all([getTranslations("board"), getLocale() as Promise<Locale>, listStudents(query, filter, all === "1"), getSession()]);
+  const [t, locale, { rows: students, total }, { tenant, profile }, correcting] = await Promise.all([getTranslations("board"), getLocale() as Promise<Locale>, listStudents(query, filter, all === "1"), getSession(), canCorrect()]);
 
   const link = (next: BoardFilter, everyone = false) => {
     const params = new URLSearchParams();
@@ -60,7 +61,8 @@ export default async function StudentBoard({ searchParams }: { searchParams: Pro
       </form>
 
       <nav aria-label={t("filter")} className="flex flex-wrap gap-1">
-        {FILTERS.map((f) => (
+        {/* Nobody can be marked as stopped before the database can do it. */}
+        {FILTERS.filter((f) => f !== "stopped" || correcting).map((f) => (
           <Link
             key={f}
             href={link(f)}
@@ -106,7 +108,7 @@ export default async function StudentBoard({ searchParams }: { searchParams: Pro
                 <>
                   <RoadLine done={s.lessons_attended} total={s.lessons_total} label={t("lessonsDone", { done: s.lessons_attended, total: s.lessons_total })} />
                   <span className="flex items-baseline justify-between gap-3">
-                    <span className="min-w-0 truncate">{s.status === "completed" ? t("completed") : s.course_name}</span>
+                    <span className="min-w-0 truncate">{s.status === "completed" ? t("completed") : s.status === "withdrawn" ? `${t("stopped")} · ${s.course_name}` : s.course_name}</span>
                     <span className="num shrink-0" aria-hidden>
                       {s.lessons_attended}/{s.lessons_total}
                     </span>

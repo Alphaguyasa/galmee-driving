@@ -101,7 +101,10 @@
     "bad_requirement": "Akkamitti akka mirkanaa'u filadhu.",
     "phone_taken": "Lakkoofsi bilbilaa kun kan barataa biraati.",
     "offline": "Walqunnamtiin waan hin jirreef wanti olkaa'ame hin jiru. Yeroo deebi'u irra deebi'aa yaalaa.",
-    "locked": "Ilaaluuf qofa: kaffaltiin waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u. Abbaan qabeenyaa ykn hoggansi fuula kaffaltii irratti kaffaluu danda'a."
+    "locked": "Ilaaluuf qofa: kaffaltiin waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u. Abbaan qabeenyaa ykn hoggansi fuula kaffaltii irratti kaffaluu danda'a.",
+    "reason_required": "Sababa filadhu ykn barreessi.",
+    "payment_not_found": "Kaffaltiin sun hin argamne.",
+    "bad_lessons": "Barnoota 1 hanga 100 galchi."
   },
   "board": {
     "search": "Maqaa ykn bilbila barbaadi",
@@ -111,13 +114,15 @@
       "all": "Hunda",
       "owes": "Kan qaban",
       "exam": "Qormaata",
-      "finished": "Xumuree kan irraa hafe"
+      "finished": "Xumuree kan irraa hafe",
+      "stopped": "Kan dhaaban"
     },
     "empty": {
       "all": "Barataan hin jiru. Barataa jalqabaa galmeessi.",
       "owes": "Namni maallaqa qabu hin jiru.",
       "exam": "Qormaanni qabame hin jiru.",
-      "finished": "Barataan barnoota xumuree kaffaltiin irraa hafe hin jiru."
+      "finished": "Barataan barnoota xumuree kaffaltiin irraa hafe hin jiru.",
+      "stopped": "Barataan dhaabe hin jiru."
     },
     "noMatch": "Barataan wal fakkaatu hin argamne.",
     "lessonsDone": "Barnoota {total} keessaa {done} xumurameera",
@@ -130,7 +135,8 @@
     "register": "Barataa galmeessi",
     "loadDemo": "Barattoota agarsiisaa fe'i",
     "showAll": "Barattoota {count} hunda agarsiisi",
-    "myCash": "Maallaqa har'a ani fuudhe"
+    "myCash": "Maallaqa har'a ani fuudhe",
+    "stopped": "Dhaabeera"
   },
   "newStudent": {
     "title": "Barataa galmeessi",
@@ -269,7 +275,8 @@
     "results": {
       "pending": "Eegaa jira",
       "passed": "Darbeera",
-      "failed": "Kufeera"
+      "failed": "Kufeera",
+      "cancelled": "Haqameera"
     },
     "mark": {
       "passed": "Darbeera",
@@ -423,7 +430,9 @@
       "updated": "Yeroo jijjiirame",
       "nameAm": "Maqaa (Amaariffa)",
       "nameOm": "Maqaa (Afaan Oromoo)",
-      "checkedAgainst": "Kan ittiin mirkanaa'u"
+      "checkedAgainst": "Kan ittiin mirkanaa'u",
+      "cancelledAt": "Kan haqame",
+      "cancelReason": "Sababa haquu"
     },
     "about": {
       "field": "Wanta",
@@ -602,5 +611,43 @@
     "signature": "Hoogganaa mana barumsaa, maqaa fi mallattoo",
     "stamp": "Chaappaa mana barumsaa",
     "print": "Xalayicha maxxansi"
+  },
+  "corrections": {
+    "why": "Maaliif?",
+    "other": "Sababa biraa",
+    "write": "Sababa barreessi",
+    "cancelled": "Haqameera",
+    "paymentOpen": "Dogoggoraan galmaa'ee?",
+    "paymentExplain": "Kaffaltiin «haqameera» jedhamee ni hafa. Barataan {amount} irra deebi'ee ni qabaata, maallaqni har'aas hammuma sanaan hir'ata. Kun hin deebi'u; sana booda kaffaltii sirrii galmeessi.",
+    "paymentYes": "Kaffaltii kana haqi",
+    "cancelReasons": {
+      "wrongStudent": "Barataa dogoggoraa",
+      "wrongAmount": "Hanga dogoggoraa",
+      "twice": "Al lama galmaa'e"
+    },
+    "examOpen": "Guyyaa jijjiiri ykn haqi",
+    "examMove": "Guyyaa haaraa olkaa'i",
+    "examCancel": "Qormaata kana haqi",
+    "extraOpen": "Barnoota dabalataa gurguri",
+    "extraCount": "Barnoota meeqa",
+    "extraPrice": "Gatii hunda isaanii (duwwaa: bilisa)",
+    "extraDue": "Hanga yoomiitti kaffalama",
+    "extraSave": "Barnoota dabali",
+    "extraLine": "Barnoota dabalataa {count} · {amount} · {date}",
+    "stopOpen": "Barataan barnoota dhaabeera",
+    "stopExplain": "Barnoonni dhufuuf jiruu fi qormaanni bu'aa hin qabne ni haqamu; leenjisaa fi konkolaataan bilisa ta'u. Barataan «Kan dhaaban» jala ni tura, deebi'uus ni danda'a.",
+    "stopYes": "Barnoota dhaabi",
+    "stopBalance": "{amount} hin kaffalamin hoo?",
+    "balanceKeep": "Barataan ammas ni qabaata",
+    "balanceClose": "Dhiisi, wanti kaffalamu hin hafne",
+    "stopReasons": {
+      "moved": "Bakka biraa deeme",
+      "money": "Kaffaluu hin dandeenye",
+      "time": "Yeroo hin qabu",
+      "otherSchool": "Mana barumsaa biraa deeme"
+    },
+    "stopped": "Barnoota dhaabeera",
+    "stoppedOn": "{date} dhaabeera: {reason}",
+    "resume": "Barataan deebi'eera"
   }
 }

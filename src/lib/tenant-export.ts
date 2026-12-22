@@ -79,9 +79,9 @@ export function tenantExportSheets(data: TenantExportInput, t: ExportT, exported
       key: "payments",
       table: data.payments,
       rows: [
-        head("created", "student", "amount", "method", "reference", "recordedBy", "id", "clientRef"),
+        head("created", "student", "amount", "method", "reference", "recordedBy", "cancelledAt", "cancelReason", "id", "clientRef"),
         ...data.payments.rows.map((r) => [
-          text(r.created_at), student(r.enrollment_id), money(r.amount), text(r.method), text(r.reference), person(r.created_by), text(r.id), text(r.client_ref),
+          text(r.created_at), student(r.enrollment_id), money(r.amount), text(r.method), text(r.reference), person(r.created_by), text(r.cancelled_at), text(r.cancel_reason), text(r.id), text(r.client_ref),
         ]),
       ],
     },

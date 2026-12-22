@@ -8,6 +8,7 @@ import { skillsGained, withSkills } from "@/lib/lesson-skills";
 import { balanceAfterPayment, type PaymentReceipt } from "@/lib/driving-receipt";
 import { phoneForms, phoneSearch } from "@/lib/phone";
 import { readByIds, readPages } from "@/lib/read-pages";
+import { getCorrections } from "./corrections";
 import { SCAN_BUCKET } from "@/lib/document-scan";
 
 /** The generated types mark every SQL function argument as non-null; these functions take null for "not given". */
@@ -44,7 +45,7 @@ export type StudentRow = {
   overdue: number;
 };
 
-export type BoardFilter = "all" | "owes" | "finished" | "exam";
+export type BoardFilter = "all" | "owes" | "finished" | "exam" | "stopped";
 const BOARD_LIMIT = 100;
 const MAX_STUDENTS = 10_000;
 
@@ -59,7 +60,8 @@ export async function listStudents(q: string, filter: BoardFilter, all = false):
   const term = safeTerm(q);
   const phone = phoneSearch(term);
   const page = (from: number, to: number) => {
-    let query = supabase.from("dr_student_board").select(BOARD_COLUMNS, { count: "exact" }).neq("status", "withdrawn");
+    let query = supabase.from("dr_student_board").select(BOARD_COLUMNS, { count: "exact" });
+    query = filter === "stopped" ? query.eq("status", "withdrawn") : query.neq("status", "withdrawn");
     if (term) query = query.or(`student_name.ilike.%${term}%,student_phone.ilike.%${phone ?? term}%`);
     if (filter === "owes") query = query.gt("balance", 0).order("overdue", { ascending: false }).order("balance", { ascending: false });
     else if (filter === "finished") query = query.gt("balance", 0).order("balance", { ascending: false });
@@ -168,10 +170,11 @@ export async function getCourseOf(enrollment: string): Promise<{ licenceClass: s
 /** One course payment with what the student owed right after it, for the fee receipt. Null when it is not this student's. */
 export async function getPaymentReceipt(paymentId: string, enrollmentId: string): Promise<PaymentReceipt | null> {
   const supabase = await createClient();
-  const [payment, board, all] = await Promise.all([
+  const [payment, board, all, corrections] = await Promise.all([
     supabase.from("dr_payments").select("id, enrollment_id, amount, method, reference, created_at").eq("id", paymentId).eq("enrollment_id", enrollmentId).maybeSingle(),
     supabase.from("dr_student_board").select("student_name, student_phone, course_name, fee, balance").eq("id", enrollmentId).maybeSingle(),
     supabase.from("dr_payments").select("id, amount, created_at").eq("enrollment_id", enrollmentId).limit(1000),
+    getCorrections(enrollmentId),
   ]);
   for (const r of [payment, board, all]) if (r.error) throw r.error;
   if (!payment.data || !board.data) return null;
@@ -184,7 +187,9 @@ export async function getPaymentReceipt(paymentId: string, enrollmentId: string)
       Number(b.balance),
       { id: p.id, createdAt: p.created_at },
       (all.data ?? []).map((x) => ({ id: x.id, amount: Number(x.amount), createdAt: x.created_at })),
+      [...(corrections?.cancelled.values() ?? []), ...(corrections?.extras ?? [])],
     ),
+    cancelled: corrections?.cancelled.get(p.id) ?? null,
   };
 }
 
