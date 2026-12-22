@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { MAX_SERIES, REPEATS } from "@/lib/lesson-series";
 
 export const MIN_PASSWORD = 10;
 
@@ -46,7 +47,6 @@ export const searchParam = z.string().trim().max(60);
 export const PAY_METHODS = ["cash", "telebirr", "cbe_birr", "bank", "other"] as const;
 export const DOCUMENT_KINDS = ["id_card", "photo", "medical", "education"] as const;
 export type DocumentKind = (typeof DOCUMENT_KINDS)[number];
-export const LESSON_MARKS = ["attended", "missed", "cancelled"] as const;
 /** Skills an instructor can tick after an attended lesson, in teaching order. Same list as the dr_lesson_skills check. */
 export const SKILLS = ["controls", "mirrors", "steering", "gears", "reversing", "hill_start", "parking", "traffic"] as const;
 export type Skill = (typeof SKILLS)[number];
@@ -75,6 +75,8 @@ export const bookLessonSchema = z.object({
   vehicle: optionalUuid,
   date: day,
   time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/),
+  count: z.coerce.number().int().min(1).max(MAX_SERIES),
+  repeat: z.enum(REPEATS),
   clientRef: uuid,
 });
 
@@ -91,8 +93,6 @@ export const addLessonsSchema = z.object({
   due: day,
   clientRef: uuid,
 });
-
-export const markLessonSchema = z.object({ lesson: uuid, status: z.enum(LESSON_MARKS) });
 
 export const lessonSkillsSchema = z.object({ lesson: uuid, skills: z.array(z.enum(SKILLS)).max(SKILLS.length) });
 

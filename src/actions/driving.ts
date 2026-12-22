@@ -2,6 +2,11 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { getLocale, getTranslations } from "next-intl/server";
+import type { Locale } from "@/i18n/config";
+import { formatEthiopianDate } from "@/lib/ethiopian-date";
+import { seriesDays } from "@/lib/lesson-series";
+import { seriesRef } from "@/lib/lesson-series-ref";
 import * as driving from "@/server/dal/driving";
 import { setBirthDate } from "@/server/dal/exam-readiness";
 import { getSession, getUserId } from "@/server/dal/session";
@@ -17,14 +22,13 @@ import {
   formToObject,
   instructorSchema,
   lessonSkillsSchema,
-  markLessonSchema,
   toggleSchema,
   updateStudentSchema,
   vehicleSchema,
 } from "@/server/validation";
 
 /** `error` is a key in the `errors` message namespace. */
-export type ActionState = { error?: string; done?: boolean } | undefined;
+export type ActionState = { error?: string; done?: boolean; /** Said in place of the usual "done" note, one line each. */ lines?: string[] } | undefined;
 
 // Server Actions are public endpoints: every one checks the login and validates; RLS and the RPCs re-check tenant and role.
 async function requireLogin() {
@@ -73,25 +77,41 @@ export async function updateStudentAction(_prev: ActionState, formData: FormData
   return { done: true };
 }
 
+/**
+ * Books one lesson, or a series at the same time of day. A day that cannot be booked (instructor, car or student busy)
+ * is left out and named in the answer; the others are booked. Sending the same form again books nothing twice.
+ */
 export async function bookLessonAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   await requireLogin();
-  const parsed = bookLessonSchema.safeParse(formToObject(formData, ["enrollment", "instructor", "vehicle", "date", "time", "clientRef"]));
+  const parsed = bookLessonSchema.safeParse(formToObject(formData, ["enrollment", "instructor", "vehicle", "date", "time", "count", "repeat", "clientRef"]));
   if (!parsed.success) return { error: "form" };
-  const result = await driving.bookLesson(parsed.data);
-  if (!result.ok) return { error: result.error };
-  refreshStudent(parsed.data.enrollment);
-  return { done: true };
-}
-
-export async function markLessonAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  await requireLogin();
-  const parsed = markLessonSchema.safeParse(formToObject(formData, ["lesson", "status"]));
-  if (!parsed.success) return { error: "form" };
-  const result = await driving.markLesson(parsed.data.lesson, parsed.data.status);
-  if (!result.ok) return { error: result.error };
-  const enrollment = formData.get("enrollment");
-  if (typeof enrollment === "string") refreshStudent(enrollment);
-  return { done: true };
+  const { count, repeat, clientRef, date, ...lesson } = parsed.data;
+  if (count === 1) {
+    const result = await driving.bookLesson({ ...lesson, date, clientRef });
+    if (!result.ok) return { error: result.error };
+    refreshStudent(lesson.enrollment);
+    return { done: true };
+  }
+  const [t, tErrors, locale] = await Promise.all([getTranslations("student"), getTranslations("errors"), getLocale() as Promise<Locale>]);
+  const refused: string[] = [];
+  let booked = 0;
+  let last: string | undefined;
+  for (const [i, day] of seriesDays(date, repeat, count).entries()) {
+    const result = await driving.bookLesson({ ...lesson, date: day, clientRef: seriesRef(clientRef, i) });
+    if (result.ok) booked++;
+    else {
+      last = result.error;
+      // Nothing after this can succeed either: the course is used up, or the student or instructor is not available at all.
+      if (!["student_busy", "instructor_busy", "vehicle_busy"].includes(result.error)) {
+        refused.push(tErrors(result.error));
+        break;
+      }
+      refused.push(`${formatEthiopianDate(day, locale, { withEra: false })}: ${tErrors(result.error)}`);
+    }
+  }
+  if (booked === 0) return { error: last ?? "generic" };
+  refreshStudent(lesson.enrollment);
+  return { done: true, lines: [t("seriesBooked", { count: booked }), ...refused] };
 }
 
 export async function lessonSkillsAction(_prev: ActionState, formData: FormData): Promise<ActionState> {

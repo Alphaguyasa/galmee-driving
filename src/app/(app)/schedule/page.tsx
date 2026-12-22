@@ -3,9 +3,10 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { SelectField } from "@/components/driving/fields";
 import { LessonRow } from "@/components/driving/lesson-row";
+import { PrintButton } from "@/components/driving/print-button";
 import { Button, buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
-import { addDays, addisDay } from "@/lib/addis-time";
+import { addDays, addisDay, addisTime } from "@/lib/addis-time";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { cn } from "@/lib/utils";
 import { listInstructors, listLessonsForDay, listVehicles } from "@/server/dal/driving";
@@ -51,7 +52,7 @@ export default async function SchedulePage({ searchParams }: { searchParams: Pro
         )
       ) : null}
       <div className="flex items-center justify-between gap-2">
-        <Link href={link(addDays(day, -1))} aria-label={t("previous")} className={cn(buttonVariants({ variant: "outline", size: "icon" }))}>
+        <Link href={link(addDays(day, -1))} aria-label={t("previous")} className={cn(buttonVariants({ variant: "outline", size: "icon" }), "print:hidden")}>
           <ChevronLeft aria-hidden />
         </Link>
         <div className="text-center">
@@ -61,15 +62,15 @@ export default async function SchedulePage({ searchParams }: { searchParams: Pro
               {t("today")}
             </Link>
           ) : (
-            <p className="text-sm text-muted-foreground">{t("today")}</p>
+            <p className="text-sm text-muted-foreground print:hidden">{t("today")}</p>
           )}
         </div>
-        <Link href={link(addDays(day, 1))} aria-label={t("next")} className={cn(buttonVariants({ variant: "outline", size: "icon" }))}>
+        <Link href={link(addDays(day, 1))} aria-label={t("next")} className={cn(buttonVariants({ variant: "outline", size: "icon" }), "print:hidden")}>
           <ChevronRight aria-hidden />
         </Link>
       </div>
 
-      <form action="/schedule" className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+      <form action="/schedule" className="print:hidden grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
         <input type="hidden" name="day" value={day} />
         <SelectField name="instructor" label={t("instructor")} defaultValue={instructor ?? ""} options={[{ value: "", label: t("all") }, ...instructors.map((i) => ({ value: i.id, label: i.name }))]} />
         <SelectField name="vehicle" label={t("vehicle")} defaultValue={vehicle ?? ""} options={[{ value: "", label: t("all") }, ...vehicles.map((v) => ({ value: v.id, label: v.plate }))]} />
@@ -81,11 +82,37 @@ export default async function SchedulePage({ searchParams }: { searchParams: Pro
       {lessons.length === 0 ? (
         <p className="text-muted-foreground">{t("empty")}</p>
       ) : (
-        <ul>
-          {lessons.map((l) => (
-            <LessonRow key={l.id} lesson={l} showStudent now={now} />
-          ))}
-        </ul>
+        <>
+          <div className="print:hidden">
+            <PrintButton label={t("print")} />
+          </div>
+          <ul className="print:hidden">
+            {lessons.map((l) => (
+              <LessonRow key={l.id} lesson={l} showStudent now={now} />
+            ))}
+          </ul>
+          {/* On paper: a list for the car park, with room to sign. */}
+          <table className="hidden w-full border-collapse text-left text-sm print:table">
+            <thead>
+              <tr>
+                {["time", "student", "instructor", "vehicle", "signature"].map((k) => (
+                  <th key={k} scope="col" className="border border-black px-2 py-1">{t(k)}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {lessons.map((l) => (
+                <tr key={l.id} className="break-inside-avoid">
+                  <td className="num border border-black px-2 py-3 whitespace-nowrap">{addisTime(l.starts_at)}–{addisTime(l.ends_at)}</td>
+                  <td className="border border-black px-2 py-3">{l.student_name}</td>
+                  <td className="border border-black px-2 py-3">{l.instructor_name}</td>
+                  <td className="num border border-black px-2 py-3">{l.vehicle_plate ?? ""}</td>
+                  <td className="w-1/4 border border-black px-2 py-3" />
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
       )}
     </div>
   );

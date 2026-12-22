@@ -300,12 +300,6 @@ export async function bookLesson(input: { enrollment: string; instructor: string
   return error ? fail(error) : { ok: true, data: undefined };
 }
 
-export async function markLesson(lesson: string, status: string): Promise<Result> {
-  const supabase = await createClient();
-  const { error } = await supabase.rpc("dr_mark_lesson", { p_lesson: lesson, p_status: status });
-  return error ? fail(error) : { ok: true, data: undefined };
-}
-
 export async function addExam(input: { enrollment: string; kind: string; examOn: string; place?: string; clientRef: string }): Promise<Result> {
   const supabase = await createClient();
   const { error } = await supabase.rpc("dr_add_exam", {

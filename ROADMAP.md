@@ -127,3 +127,11 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 - [ ] Move or cancel an exam date
 - [ ] A student who stops the course, and who comes back
 - [ ] Extra lessons sold after the course is used up
+
+## M-yard: planning and the car park
+
+- [x] Book a series of lessons in one go (every day but Sunday, every second day, weekly); a day that is taken is left out and named
+- [x] Attended, missed or cancelled marked without a connection; the mark waits on the phone and is sent once
+- [x] The day's lessons on paper with room for the student's signature
+- [ ] Free times of an instructor and a car shown while booking
+- [ ] Skills ticked without a connection

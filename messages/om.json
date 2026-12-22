@@ -237,7 +237,15 @@
     "editSave": "Olkaa'i",
     "editSaved": "Olkaa'ameera.",
     "name": "Maqaa barataa guutuu",
-    "phone": "Bilbila (filannoo)"
+    "phone": "Bilbila (filannoo)",
+    "seriesCount": "Barnoota meeqa",
+    "seriesRepeat": "Yoo tokko caale",
+    "repeats": {
+      "workdays": "Guyyaa hunda, Dilbata malee",
+      "second": "Guyyaa lama lamaan",
+      "weekly": "Torban torbaniin"
+    },
+    "seriesBooked": "Barnoonni {count} qabameera"
   },
   "lessons": {
     "status": {
@@ -248,7 +256,8 @@
     },
     "attended": "Argameera",
     "missed": "Hin argamne",
-    "cancel": "Haqi"
+    "cancel": "Haqi",
+    "waiting": "{status}: bilbila kana irratti eeggachaa jira; yeroo neetworkiin deebi'u ni ergama"
   },
   "schedule": {
     "title": "Sagantaa",
@@ -261,7 +270,11 @@
     "apply": "Agarsiisi",
     "empty": "Guyyaa kana barnoonni hin jiru. Kaardii barataa irraa qabadhu.",
     "myLessons": "Barnoota koo qofa",
-    "allLessons": "Barnoota hunda"
+    "allLessons": "Barnoota hunda",
+    "print": "Tarree guyyaa maxxansi",
+    "time": "Sa'aatii",
+    "student": "Barataa",
+    "signature": "Mallattoo barataa"
   },
   "exams": {
     "title": "Guyyaalee qormaataa",
@@ -361,7 +374,8 @@
   "sync": {
     "queued": "Bilbila kana irratti olkaa'ameera. Yeroo neetworkiin deebi'u ni ergama.",
     "queuedPayment": "Kaffaltii · {amount}",
-    "queueRefused": "Sarvarichi galmee kana hin fudhanne."
+    "queueRefused": "Sarvarichi galmee kana hin fudhanne.",
+    "queuedMark": "{name} · {status}"
   },
   "export": {
     "title": "Waan hundaa garagalcha kuusaa",

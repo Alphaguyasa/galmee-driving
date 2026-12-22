@@ -237,7 +237,15 @@
     "editSave": "Save",
     "editSaved": "Saved.",
     "name": "Student full name",
-    "phone": "Phone (optional)"
+    "phone": "Phone (optional)",
+    "seriesCount": "How many lessons",
+    "seriesRepeat": "When there is more than one",
+    "repeats": {
+      "workdays": "Every day, not on Sunday",
+      "second": "Every second day",
+      "weekly": "Every week"
+    },
+    "seriesBooked": "{count, plural, one {# lesson booked} other {# lessons booked}}"
   },
   "lessons": {
     "status": {
@@ -248,7 +256,8 @@
     },
     "attended": "Attended",
     "missed": "Missed",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "waiting": "{status}: waiting on this phone, sent when the network is back"
   },
   "schedule": {
     "title": "Schedule",
@@ -261,7 +270,11 @@
     "apply": "Show",
     "empty": "No lessons on this day. Book one from a student card.",
     "myLessons": "Only my lessons",
-    "allLessons": "All lessons"
+    "allLessons": "All lessons",
+    "print": "Print the day's list",
+    "time": "Time",
+    "student": "Student",
+    "signature": "Student's signature"
   },
   "exams": {
     "title": "Exam dates",
@@ -361,7 +374,8 @@
   "sync": {
     "queued": "Saved on this phone. It will be sent when the network is back.",
     "queuedPayment": "Payment · {amount}",
-    "queueRefused": "The server refused this entry."
+    "queueRefused": "The server refused this entry.",
+    "queuedMark": "{name} · {status}"
   },
   "export": {
     "title": "Keep a copy of everything",

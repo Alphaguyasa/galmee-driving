@@ -26,6 +26,7 @@ import { STOP_REASONS } from "@/lib/corrections";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
 import { cn } from "@/lib/utils";
+import { MAX_SERIES, REPEATS } from "@/lib/lesson-series";
 import { missingCount } from "@/lib/exam-readiness";
 import { requirementName } from "@/lib/galmee/exam-pack";
 import { getBirthDate, listRequirements, readReadiness } from "@/server/dal/exam-readiness";
@@ -228,6 +229,11 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
                 label={t("vehicle")}
                 options={[{ value: "", label: t("noVehicle") }, ...vehicles.filter((v) => v.active).map((v) => ({ value: v.id, label: [v.plate, v.label].filter(Boolean).join(" ") }))]}
               />
+              <div className="grid gap-2">
+                <Label htmlFor="count">{t("seriesCount")}</Label>
+                <Input id="count" name="count" type="number" inputMode="numeric" min={1} max={MAX_SERIES} defaultValue={1} required className="num" />
+              </div>
+              <SelectField name="repeat" label={t("seriesRepeat")} options={REPEATS.map((r) => ({ value: r, label: t(`repeats.${r}`) }))} />
             </ActionForm>
           ) : (
             <p className="text-sm text-muted-foreground">{t("noInstructors")}</p>

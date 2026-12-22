@@ -1,28 +1,16 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { Car, UserRound } from "lucide-react";
-import { markLessonAction } from "@/actions/driving";
-import { ActionForm } from "@/components/driving/action-form";
+import { LessonMarks } from "@/components/driving/lesson-marks";
 import { SkillPicker } from "@/components/driving/skill-picker";
 import type { Locale } from "@/i18n/config";
 import { addisDay, addisTime } from "@/lib/addis-time";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import type { LessonRow as Lesson } from "@/server/dal/driving";
 
-function Mark({ lesson, enrollment, status, label, variant }: { lesson: string; enrollment: string; status: string; label: string; variant: "secondary" | "outline" }) {
-  return (
-    <ActionForm action={markLessonAction} submitLabel={label} size="sm" variant={variant} className="contents">
-      <input type="hidden" name="lesson" value={lesson} />
-      <input type="hidden" name="enrollment" value={enrollment} />
-      <input type="hidden" name="status" value={status} />
-    </ActionForm>
-  );
-}
-
 export async function LessonRow({ lesson, showStudent, showDate, now }: { lesson: Lesson; showStudent?: boolean; showDate?: boolean; now: number }) {
   const [t, locale] = await Promise.all([getTranslations("lessons"), getLocale() as Promise<Locale>]);
   const open = lesson.status === "scheduled";
-  const started = new Date(lesson.starts_at).getTime() <= now;
   return (
     <li className="grid gap-2 border-b py-3">
       <div className="flex items-baseline justify-between gap-3">
@@ -49,18 +37,8 @@ export async function LessonRow({ lesson, showStudent, showDate, now }: { lesson
           </span>
         ) : null}
       </div>
-      {open ? (
-        <div className="flex flex-wrap gap-2">
-          {started ? (
-            <>
-              <Mark lesson={lesson.id} enrollment={lesson.enrollment_id} status="attended" label={t("attended")} variant="secondary" />
-              <Mark lesson={lesson.id} enrollment={lesson.enrollment_id} status="missed" label={t("missed")} variant="outline" />
-            </>
-          ) : null}
-          <Mark lesson={lesson.id} enrollment={lesson.enrollment_id} status="cancelled" label={t("cancel")} variant="outline" />
-        </div>
-      ) : null}
-      {lesson.status === "attended" ? <SkillPicker lesson={lesson.id} enrollment={lesson.enrollment_id} skills={lesson.skills} /> : null}
+      {open ? <LessonMarks lesson={lesson.id} student={lesson.student_name} startsAt={lesson.starts_at} renderedAt={now} /> : null}
+      {lesson.status === "attended" ? <div className="print:hidden"><SkillPicker lesson={lesson.id} enrollment={lesson.enrollment_id} skills={lesson.skills} /></div> : null}
     </li>
   );
 }

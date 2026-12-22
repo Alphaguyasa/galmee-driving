@@ -237,7 +237,15 @@
     "editSave": "አስቀምጥ",
     "editSaved": "ተቀምጧል።",
     "name": "የተማሪው ሙሉ ስም",
-    "phone": "ስልክ (አማራጭ)"
+    "phone": "ስልክ (አማራጭ)",
+    "seriesCount": "ስንት ትምህርት",
+    "seriesRepeat": "ከአንድ በላይ ሲሆን",
+    "repeats": {
+      "workdays": "በየቀኑ፣ ከእሁድ በስተቀር",
+      "second": "በየሁለት ቀኑ",
+      "weekly": "በየሳምንቱ"
+    },
+    "seriesBooked": "{count} ትምህርት ተይዟል"
   },
   "lessons": {
     "status": {
@@ -248,7 +256,8 @@
     },
     "attended": "ተገኝቷል",
     "missed": "አልተገኘም",
-    "cancel": "ሰርዝ"
+    "cancel": "ሰርዝ",
+    "waiting": "{status}፦ በዚህ ስልክ እየጠበቀ ነው፤ ኔትወርክ ሲመለስ ይላካል"
   },
   "schedule": {
     "title": "መርሐ ግብር",
@@ -261,7 +270,11 @@
     "apply": "አሳይ",
     "empty": "በዚህ ቀን ትምህርት የለም። ከተማሪ ካርድ ይያዙ።",
     "myLessons": "የእኔ ትምህርቶች ብቻ",
-    "allLessons": "ሁሉም ትምህርቶች"
+    "allLessons": "ሁሉም ትምህርቶች",
+    "print": "የቀኑን ዝርዝር አትም",
+    "time": "ሰዓት",
+    "student": "ተማሪ",
+    "signature": "የተማሪው ፊርማ"
   },
   "exams": {
     "title": "የፈተና ቀኖች",
@@ -361,7 +374,8 @@
   "sync": {
     "queued": "በዚህ ስልክ ተቀምጧል። ኔትወርክ ሲመለስ ይላካል።",
     "queuedPayment": "ክፍያ · {amount}",
-    "queueRefused": "አገልጋዩ ይህን ግቤት አልተቀበለውም።"
+    "queueRefused": "አገልጋዩ ይህን ግቤት አልተቀበለውም።",
+    "queuedMark": "{name} · {status}"
   },
   "export": {
     "title": "የሁሉንም ነገር ቅጂ ያስቀምጡ",

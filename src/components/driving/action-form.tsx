@@ -65,7 +65,13 @@ export function ActionForm({
           {t(result.error)}
         </p>
       ) : null}
-      {result?.done && doneLabel ? (
+      {result?.lines ? (
+        <ul role="status" className="grid gap-1 text-sm">
+          {result.lines.map((line, i) => (
+            <li key={line} className={i === 0 ? "font-semibold" : undefined}>{line}</li>
+          ))}
+        </ul>
+      ) : result?.done && doneLabel ? (
         <p role="status" className="text-sm text-muted-foreground">
           {doneLabel}
         </p>
