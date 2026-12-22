@@ -107,12 +107,14 @@
     "filters": {
       "all": "All",
       "owes": "Owes",
-      "exam": "Exam"
+      "exam": "Exam",
+      "finished": "Finished, owes"
     },
     "empty": {
       "all": "No students yet. Register your first student.",
       "owes": "Nobody owes money.",
-      "exam": "No exams are booked."
+      "exam": "No exams are booked.",
+      "finished": "Nobody has finished the lessons and still owes money."
     },
     "noMatch": "No student matches that search.",
     "lessonsDone": "{done} of {total} lessons done",
@@ -353,7 +355,9 @@
       "documents": "Documents",
       "courses": "Courses",
       "instructors": "Instructors",
-      "vehicles": "Vehicles"
+      "vehicles": "Vehicles",
+      "examChecks": "Exam checks",
+      "requirements": "Exam list"
     },
     "col": {
       "id": "ID",
@@ -393,7 +397,14 @@
       "lessonMinutes": "Minutes per lesson",
       "active": "Active",
       "plate": "Plate",
-      "label": "Label"
+      "label": "Label",
+      "birthOn": "Date of birth",
+      "requirement": "Asked for",
+      "note": "Note",
+      "updated": "Changed at",
+      "nameAm": "Name (Amharic)",
+      "nameOm": "Name (Afaan Oromo)",
+      "checkedAgainst": "Checked against"
     },
     "about": {
       "field": "Item",

@@ -19,7 +19,7 @@ import { searchParam } from "@/server/validation";
 import { ThemeSetting } from "@/components/galmee/theme-setting";
 
 const DEMO_TENANT = "Galmee Driving School Demo";
-const FILTERS: BoardFilter[] = ["all", "owes", "exam"];
+const FILTERS: BoardFilter[] = ["all", "owes", "finished", "exam"];
 
 export default async function StudentBoard({ searchParams }: { searchParams: Promise<{ q?: string; show?: string }> }) {
   const { q, show } = await searchParams;
@@ -58,7 +58,7 @@ export default async function StudentBoard({ searchParams }: { searchParams: Pro
         </div>
       </form>
 
-      <nav aria-label={t("filter")} className="flex gap-1">
+      <nav aria-label={t("filter")} className="flex flex-wrap gap-1">
         {FILTERS.map((f) => (
           <Link
             key={f}

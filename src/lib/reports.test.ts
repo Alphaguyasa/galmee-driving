@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createReportFetcher, tileValue } from "@/lib/galmee/report";
 import { reportCsv } from "@/lib/galmee/report-csv";
-import { chunks, collectionRow, completeLessons, dayRange, DRIVING_REPORTS, installmentRow, instructorLessonRows, instructorPassRows, runnerClient, SOURCES } from "./reports";
+import { collectionRow, completeLessons, dayRange, DRIVING_REPORTS, installmentRow, instructorLessonRows, instructorPassRows, runnerClient, SOURCES, vehicleRows } from "./reports";
 
 const names = new Map([["e1", { id: "e1", student_name: "Lensa Bekele", student_phone: "0911000001", course_name: "Automobile" }]]);
 
@@ -27,11 +27,6 @@ describe("driving reports", () => {
   it("turns the kit's UTC range into Addis days for date columns (end exclusive)", () => {
     // Hidar 2019 E.C. = 10 Nov to 9 Dec 2026; Addis midnight is 21:00 UTC the day before.
     expect(dayRange({ from: "2026-11-09T21:00:00.000Z", to: "2026-12-09T21:00:00.000Z" })).toEqual({ fromDay: "2026-11-10", toDay: "2026-12-10" });
-  });
-
-  it("splits ids into chunks", () => {
-    expect(chunks([1, 2, 3, 4, 5], 2)).toEqual([[1, 2], [3, 4], [5]]);
-    expect(chunks([])).toEqual([]);
   });
 
   it("passes the period to the right runner through the kit fetcher", async () => {
@@ -130,5 +125,33 @@ describe("completeLessons", () => {
   it("keeps complete view rows and drops rows with a missing key column", () => {
     const full = { enrollment_id: "e", instructor_id: "i", instructor_name: null, starts_at: "2026-12-01T05:00:00Z", ends_at: "2026-12-01T06:00:00Z", status: "attended" };
     expect(completeLessons([full, { ...full, instructor_id: null }, { ...full, starts_at: null }])).toEqual([full]);
+  });
+});
+
+describe("vehicleRows", () => {
+  const drive = (vehicle: string | null, day: string, status = "attended", minutes = 60) => ({
+    vehicle_id: vehicle, vehicle_plate: vehicle ? `P-${vehicle}` : null, starts_at: `${day}T06:00:00Z`, ends_at: new Date(Date.parse(`${day}T06:00:00Z`) + minutes * 60000).toISOString(), status,
+  });
+  const cars = [{ id: "a", plate: "P-a", label: "Vitz" }, { id: "b", plate: "P-b", label: null }, { id: "c", plate: "P-c", label: "Corolla" }];
+
+  it("lists hours, days used and days standing still while other cars taught, idlest first", () => {
+    const rows = vehicleRows(
+      [
+        drive("a", "2026-12-01"), drive("a", "2026-12-01", "attended", 45), drive("a", "2026-12-02"), drive("a", "2026-12-03"),
+        drive("b", "2026-12-02"), drive("b", "2026-12-05", "missed"), drive(null, "2026-12-06"), drive("old", "2026-12-01"),
+      ],
+      cars,
+      "2026-11-30T21:00:00Z",
+    );
+    expect(rows.map((r) => [r.vehicle, r.lessons, r.hours, r.days, r.idle, r.missed])).toEqual([
+      ["P-c Corolla", 0, 0, 0, 3, 0],
+      ["P-b", 1, 1, 1, 2, 1],
+      ["P-old", 1, 1, 1, 2, 0],
+      ["P-a Vitz", 4, 3.8, 3, 0, 0],
+    ]);
+  });
+
+  it("shows every car as used 0 days when nothing was taught", () => {
+    expect(vehicleRows([], cars, "2026-11-30T21:00:00Z").map((r) => [r.days, r.idle])).toEqual([[0, 0], [0, 0], [0, 0]]);
   });
 });

@@ -66,6 +66,10 @@
 - [ ] Owner Telegram: today's collections + students with lessons done but balance unpaid
 - [x] Lesson-count report per instructor (lessons taught, hours, students, missed, cancelled)
 - [x] Instructor accounts (instructors log in and see their own day): login picker per instructor in Setup, "Only my lessons" on the schedule
+- [x] Vehicle report: lessons, hours and days used per car, and the days it stood still while the school was teaching
+- [x] Reports read every row of the period, also past 1,000 (lessons and payments of a busy school were cut off before)
+- [x] Board: students who finished their lessons and still owe
+- [x] Exam list, exam checks and dates of birth in the full Excel export
 - [x] Pass-rate report per instructor (each exam counts for the instructor who taught most of that student's lessons)
 
 Out of scope: vehicle maintenance tracking (that belongs to a garage system). Demo data is complete; it is not extended further.

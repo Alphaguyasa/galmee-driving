@@ -5,9 +5,8 @@ import { useTranslations } from "next-intl";
 import { ExportCsvButton } from "@/components/galmee/export-csv-button";
 import { ReportScreen } from "@/components/galmee/report-screen";
 import { SummaryPrintButton } from "@/components/galmee/summary-print-button";
-import { createReportFetcher } from "@/lib/galmee/report";
+import { createReportFetcher, type ReportRow } from "@/lib/galmee/report";
 import {
-  chunks,
   collectionRow,
   completeLessons,
   dayRange,
@@ -17,9 +16,12 @@ import {
   instructorPassRows,
   runnerClient,
   SOURCES,
+  vehicleRows,
+  type Range,
   type SourceRunner,
   type StudentName,
 } from "@/lib/reports";
+import { readByIds, readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/client";
 
 const fail = (message: string) => ({ data: null, error: { message } });
@@ -28,21 +30,30 @@ type Client = ReturnType<typeof createClient>;
 type Student = StudentName & { status: string };
 
 /** Names, phones and courses for the students on a report (flat view, no embeds). */
-async function studentNames(supabase: Client, ids: string[]): Promise<Map<string, Student> | null> {
-  const names = new Map<string, Student>();
-  for (const part of chunks([...new Set(ids)])) {
-    const { data, error } = await supabase
-      .from("dr_student_board")
-      .select("id, student_name, student_phone, course_name, status")
-      .in("id", part);
-    if (error) return null;
-    for (const s of data) if (s.id) names.set(s.id, s as Student);
-  }
-  return names;
+async function studentNames(supabase: Client, ids: string[]): Promise<Map<string, Student>> {
+  const rows = await readByIds([...new Set(ids)], (some, a, b) =>
+    supabase.from("dr_student_board").select("id, student_name, student_phone, course_name, status").in("id", some).order("id").range(a, b),
+  );
+  return new Map(rows.flatMap((s) => (s.id ? [[s.id, s as Student]] : [])));
+}
+
+/** Most lessons read for one report: about 60 cars working every day of a year. */
+const LESSON_CAP = 100_000;
+
+/** Turns a runner that throws into the kit's data-or-error answer; a report without a period is refused. */
+function guarded(run: (range: Range, limit: number) => Promise<ReportRow[]>): SourceRunner {
+  return async (range, limit) => {
+    if (!range) return fail("range_required");
+    try {
+      return { data: await run(range, limit), error: null };
+    } catch (e) {
+      return fail(e instanceof Error ? e.message : "report_failed");
+    }
+  };
 }
 
 /**
- * The reports screen: fees collected and installments falling due, over the Galmee period
+ * The reports screen: fees, installments, instructors, vehicles and exam results, over the Galmee period
  * picker (Ethiopian months included). Rows come straight from Supabase with the user's
  * session (RLS keeps them to this school); offline, the last loaded copy shows with a
  * "saved copy" badge.
@@ -51,75 +62,75 @@ export function ReportsView({ lang, today, tenantName }: { lang: string; today: 
   const tm = useTranslations("methods");
   const fetcher = useMemo(() => {
     const supabase = createClient();
-    const runners: Record<string, SourceRunner> = {
-      [SOURCES.collections]: async (range, limit) => {
-        if (!range) return fail("range_required");
-        const { data, error } = await supabase
-          .from("dr_payments")
-          .select("id, enrollment_id, created_at, amount, method, reference")
-          .gte("created_at", range.from)
-          .lt("created_at", range.to)
-          .order("created_at")
-          .limit(limit);
-        if (error) return fail(error.message);
-        const names = await studentNames(supabase, data.map((r) => r.enrollment_id));
-        if (!names) return fail("names_failed");
-        return { data: data.map((r) => collectionRow(r, names, (m) => (tm.has(m) ? tm(m) : m))), error: null };
-      },
-      [SOURCES.due]: async (range, limit) => {
-        if (!range) return fail("range_required");
-        const { fromDay, toDay } = dayRange(range);
-        const { data, error } = await supabase
-          .from("dr_installments")
-          .select("id, enrollment_id, seq, due_on, amount, paid")
-          .gte("due_on", fromDay)
-          .lt("due_on", toDay)
-          .order("due_on")
-          .order("seq")
-          .limit(limit);
-        if (error) return fail(error.message);
-        const names = await studentNames(supabase, data.map((r) => r.enrollment_id));
-        if (!names) return fail("names_failed");
-        // A withdrawn student will not pay the rest; their installments are not "due".
-        const live = data.filter((r) => names.get(r.enrollment_id)?.status !== "withdrawn");
-        return { data: live.map((r) => installmentRow(r, names)), error: null };
-      },
-      [SOURCES.instructorLessons]: async (range, limit) => {
-        if (!range) return fail("range_required");
-        const { data, error } = await supabase
-          .from("dr_lesson_board")
-          .select("enrollment_id, instructor_id, instructor_name, starts_at, ends_at, status")
-          .gte("starts_at", range.from)
-          .lt("starts_at", range.to)
-          .order("starts_at")
-          .limit(limit);
-        if (error) return fail(error.message);
-        return { data: instructorLessonRows(completeLessons(data)), error: null };
-      },
-      [SOURCES.passRate]: async (range, limit) => {
-        if (!range) return fail("range_required");
-        const { fromDay, toDay } = dayRange(range);
-        const { data: exams, error } = await supabase
-          .from("dr_exams")
-          .select("id, enrollment_id, exam_on, kind, result")
-          .gte("exam_on", fromDay)
-          .lt("exam_on", toDay)
-          .order("exam_on")
-          .limit(limit);
-        if (error) return fail(error.message);
-        const lessons = [];
-        for (const part of chunks([...new Set(exams.map((x) => x.enrollment_id))])) {
-          const res = await supabase
+    const lessonsBetween = (from: string, to: string) =>
+      readPages(
+        (a, b) =>
+          supabase
             .from("dr_lesson_board")
-            .select("enrollment_id, instructor_id, instructor_name, starts_at, ends_at, status")
-            .in("enrollment_id", part)
-            .eq("status", "attended")
-            .limit(5000);
-          if (res.error) return fail(res.error.message);
-          lessons.push(...completeLessons(res.data));
-        }
-        return { data: instructorPassRows(exams, lessons), error: null };
-      },
+            .select("id, enrollment_id, instructor_id, instructor_name, vehicle_id, vehicle_plate, starts_at, ends_at, status")
+            .gte("starts_at", from).lt("starts_at", to)
+            .order("starts_at").order("id").range(a, b),
+        LESSON_CAP,
+      );
+    const runners: Record<string, SourceRunner> = {
+      [SOURCES.collections]: guarded(async (range, limit) => {
+        const { rows } = await readPages(
+          (a, b) =>
+            supabase
+              .from("dr_payments")
+              .select("id, enrollment_id, created_at, amount, method, reference")
+              .gte("created_at", range.from).lt("created_at", range.to)
+              .order("created_at").order("id").range(a, b),
+          limit,
+        );
+        const names = await studentNames(supabase, rows.map((r) => r.enrollment_id));
+        return rows.map((r) => collectionRow(r, names, (m) => (tm.has(m) ? tm(m) : m)));
+      }),
+      [SOURCES.due]: guarded(async (range, limit) => {
+        const { fromDay, toDay } = dayRange(range);
+        const { rows } = await readPages(
+          (a, b) =>
+            supabase
+              .from("dr_installments")
+              .select("id, enrollment_id, seq, due_on, amount, paid")
+              .gte("due_on", fromDay).lt("due_on", toDay)
+              .order("due_on").order("seq").order("id").range(a, b),
+          limit,
+        );
+        const names = await studentNames(supabase, rows.map((r) => r.enrollment_id));
+        // A withdrawn student will not pay the rest; their installments are not "due".
+        return rows.filter((r) => names.get(r.enrollment_id)?.status !== "withdrawn").map((r) => installmentRow(r, names));
+      }),
+      // The next three add lessons up, so every lesson of the period is read, not only the kit's row cap.
+      [SOURCES.instructorLessons]: guarded(async (range) => instructorLessonRows(completeLessons((await lessonsBetween(range.from, range.to)).rows))),
+      [SOURCES.vehicles]: guarded(async (range) => {
+        const [{ rows }, cars] = await Promise.all([
+          lessonsBetween(range.from, range.to),
+          supabase.from("dr_vehicles").select("id, plate, label").eq("active", true).order("plate"),
+        ]);
+        if (cars.error) throw new Error(cars.error.message);
+        return vehicleRows(rows, cars.data, range.from);
+      }),
+      [SOURCES.passRate]: guarded(async (range, limit) => {
+        const { fromDay, toDay } = dayRange(range);
+        const { rows: exams } = await readPages(
+          (a, b) =>
+            supabase
+              .from("dr_exams")
+              .select("id, enrollment_id, exam_on, kind, result")
+              .gte("exam_on", fromDay).lt("exam_on", toDay)
+              .order("exam_on").order("id").range(a, b),
+          limit,
+        );
+        const lessons = await readByIds([...new Set(exams.map((x) => x.enrollment_id))], (ids, a, b) =>
+          supabase
+            .from("dr_lesson_board")
+            .select("id, enrollment_id, instructor_id, instructor_name, starts_at, ends_at, status")
+            .in("enrollment_id", ids).eq("status", "attended")
+            .order("id").range(a, b),
+        );
+        return instructorPassRows(exams, completeLessons(lessons));
+      }),
     };
     return createReportFetcher(runnerClient(runners));
   }, [tm]);

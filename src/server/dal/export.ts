@@ -18,7 +18,9 @@ type Table =
   | "dr_lessons"
   | "dr_lesson_skills"
   | "dr_exams"
-  | "dr_documents";
+  | "dr_documents"
+  | "dr_exam_requirements"
+  | "dr_exam_checks";
 
 type Query = {
   order(column: string): Query;
@@ -41,6 +43,8 @@ export type TenantExportDTO = {
   skills: ExportTable;
   exams: ExportTable;
   documents: ExportTable;
+  requirements: ExportTable;
+  examChecks: ExportTable;
 };
 
 export type ExportResult = { ok: true; data: TenantExportDTO } | { ok: false; code: "forbidden" | "generic" };
@@ -75,7 +79,7 @@ export async function exportTenantData(): Promise<ExportResult> {
   }
 
   try {
-    const [staff, customers, courses, instructors, vehicles, enrollments, payments, installments, lessons, skills, exams, documents] =
+    const [staff, customers, courses, instructors, vehicles, enrollments, payments, installments, lessons, skills, exams, documents, requirements, examChecks] =
       await Promise.all([
         readAll("profiles", "user_id, full_name", "user_id"),
         readAll("customers", "id, name, phone", "id"),
@@ -84,7 +88,7 @@ export async function exportTenantData(): Promise<ExportResult> {
         readAll("dr_vehicles", "id, plate, label, active, created_at", "created_at"),
         readAll(
           "dr_enrollments",
-          "id, customer_id, course_id, national_id, start_on, fee, lessons_total, paid_total, balance, status, created_by, created_at",
+          "id, customer_id, course_id, national_id, birth_on, start_on, fee, lessons_total, paid_total, balance, status, created_by, created_at",
           "created_at",
         ),
         readAll("dr_payments", "id, enrollment_id, amount, method, reference, created_by, created_at, client_ref", "created_at"),
@@ -93,10 +97,12 @@ export async function exportTenantData(): Promise<ExportResult> {
         readAll("dr_lesson_skills", "id, lesson_id, enrollment_id, skill, created_at", "created_at"),
         readAll("dr_exams", "id, enrollment_id, kind, exam_on, place, result, created_at", "exam_on"),
         readAll("dr_documents", "id, enrollment_id, kind, received_at, received_by", "received_at"),
+        readAll("dr_exam_requirements", "id, name, name_am, name_om, kind, document_kind, computed_rule, sort, active, created_at", "sort"),
+        readAll("dr_exam_checks", "id, exam_id, requirement_id, state, note, checked_by, updated_at", "updated_at"),
       ]);
     return {
       ok: true,
-      data: { tenantName: session.tenant.name, staff, customers, courses, instructors, vehicles, enrollments, payments, installments, lessons, skills, exams, documents },
+      data: { tenantName: session.tenant.name, staff, customers, courses, instructors, vehicles, enrollments, payments, installments, lessons, skills, exams, documents, requirements, examChecks },
     };
   } catch {
     return { ok: false, code: "generic" };

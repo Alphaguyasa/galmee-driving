@@ -107,12 +107,14 @@
     "filters": {
       "all": "Hunda",
       "owes": "Kan qaban",
-      "exam": "Qormaata"
+      "exam": "Qormaata",
+      "finished": "Xumuree kan irraa hafe"
     },
     "empty": {
       "all": "Barataan hin jiru. Barataa jalqabaa galmeessi.",
       "owes": "Namni maallaqa qabu hin jiru.",
-      "exam": "Qormaanni qabame hin jiru."
+      "exam": "Qormaanni qabame hin jiru.",
+      "finished": "Barataan barnoota xumuree kaffaltiin irraa hafe hin jiru."
     },
     "noMatch": "Barataan wal fakkaatu hin argamne.",
     "lessonsDone": "Barnoota {total} keessaa {done} xumurameera",
@@ -353,7 +355,9 @@
       "documents": "Galmeewwan",
       "courses": "Koorsiiwwan",
       "instructors": "Leenjistoota",
-      "vehicles": "Konkolaataawwan"
+      "vehicles": "Konkolaataawwan",
+      "examChecks": "Mirkaneessa qormaataa",
+      "requirements": "Tarree qormaataa"
     },
     "col": {
       "id": "Eenyummaa",
@@ -393,7 +397,14 @@
       "lessonMinutes": "Daqiiqaa barnootaa",
       "active": "Hojii irra",
       "plate": "Gabatee",
-      "label": "Maqaa"
+      "label": "Maqaa",
+      "birthOn": "Guyyaa dhalootaa",
+      "requirement": "Kan gaafatame",
+      "note": "Yaadannoo",
+      "updated": "Yeroo jijjiirame",
+      "nameAm": "Maqaa (Amaariffa)",
+      "nameOm": "Maqaa (Afaan Oromoo)",
+      "checkedAgainst": "Kan ittiin mirkanaa'u"
     },
     "about": {
       "field": "Wanta",

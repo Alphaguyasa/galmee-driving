@@ -41,8 +41,10 @@ export type StudentRow = {
   overdue: number;
 };
 
-export type BoardFilter = "all" | "owes" | "exam";
+export type BoardFilter = "all" | "owes" | "finished" | "exam";
 const BOARD_LIMIT = 100;
+/** Most students who owe read to find the ones whose lessons are over (the API answers at most 1000 rows). */
+const OWES_LIMIT = 1000;
 
 /** Commas and parentheses would break a PostgREST `or` filter; wildcards would widen it. */
 function safeTerm(q: string) {
@@ -55,11 +57,13 @@ export async function listStudents(q: string, filter: BoardFilter): Promise<Stud
   const term = safeTerm(q);
   if (term) query = query.or(`student_name.ilike.%${term}%,student_phone.ilike.%${term}%`);
   if (filter === "owes") query = query.gt("balance", 0).order("overdue", { ascending: false }).order("balance", { ascending: false });
+  else if (filter === "finished") query = query.gt("balance", 0).order("balance", { ascending: false });
   else if (filter === "exam") query = query.not("next_exam_on", "is", null).order("next_exam_on");
   else query = query.order("status").order("student_name");
-  const { data, error } = await query.limit(BOARD_LIMIT);
+  const { data, error } = await query.limit(filter === "finished" ? OWES_LIMIT : BOARD_LIMIT);
   if (error) throw error;
-  return data as StudentRow[];
+  const rows = data as StudentRow[];
+  return filter === "finished" ? rows.filter((s) => s.status === "completed" || s.lessons_attended >= s.lessons_total).slice(0, BOARD_LIMIT) : rows;
 }
 
 export type StudentCard = {

@@ -107,12 +107,14 @@
     "filters": {
       "all": "ሁሉም",
       "owes": "ዕዳ ያለባቸው",
-      "exam": "ፈተና ያላቸው"
+      "exam": "ፈተና ያላቸው",
+      "finished": "ጨርሶ ዕዳ ያለበት"
     },
     "empty": {
       "all": "ገና ተማሪ የለም። የመጀመሪያውን ተማሪ ይመዝግቡ።",
       "owes": "ዕዳ ያለበት የለም።",
-      "exam": "የተያዘ ፈተና የለም።"
+      "exam": "የተያዘ ፈተና የለም።",
+      "finished": "ትምህርቱን ጨርሶ ዕዳ ያለበት ተማሪ የለም።"
     },
     "noMatch": "የሚዛመድ ተማሪ አልተገኘም።",
     "lessonsDone": "ከ{total} ትምህርት {done} ተጠናቋል",
@@ -353,7 +355,9 @@
       "documents": "ሰነዶች",
       "courses": "ኮርሶች",
       "instructors": "አሰልጣኞች",
-      "vehicles": "ተሽከርካሪዎች"
+      "vehicles": "ተሽከርካሪዎች",
+      "examChecks": "የፈተና ማረጋገጫ",
+      "requirements": "የፈተና ዝርዝር"
     },
     "col": {
       "id": "መለያ",
@@ -393,7 +397,14 @@
       "lessonMinutes": "የትምህርት ደቂቃ",
       "active": "ንቁ",
       "plate": "ሰሌዳ",
-      "label": "መለያ ስም"
+      "label": "መለያ ስም",
+      "birthOn": "የትውልድ ቀን",
+      "requirement": "የተጠየቀው",
+      "note": "ማስታወሻ",
+      "updated": "የተቀየረበት",
+      "nameAm": "ስም (አማርኛ)",
+      "nameOm": "ስም (አፋን ኦሮሞ)",
+      "checkedAgainst": "የሚረጋገጥበት"
     },
     "about": {
       "field": "ዝርዝር",

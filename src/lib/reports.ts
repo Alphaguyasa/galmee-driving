@@ -53,13 +53,6 @@ export function dayRange(range: Range): { fromDay: string; toDay: string } {
   return { fromDay: dayOf(range.from), toDay: dayOf(range.to) };
 }
 
-/** Enrollment ids in chunks small enough for a PostgREST `in` filter in the URL. */
-export function chunks<T>(items: T[], size = 150): T[][] {
-  const out: T[][] = [];
-  for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
-  return out;
-}
-
 const num = (v: unknown) => {
   const n = typeof v === "number" ? v : Number(v);
   return Number.isFinite(n) ? n : 0;
@@ -206,10 +199,41 @@ export function instructorPassRows(
     .sort((a, b) => b.exams - a.exams || String(a.instructor).localeCompare(String(b.instructor)));
 }
 
+type VehicleLesson = { vehicle_id: string | null; vehicle_plate: string | null; starts_at: string | null; ends_at: string | null; status: string | null };
+
+/**
+ * How each car was used: lessons given and hours driven, the days it worked, and the days it stood still
+ * while the school was teaching with other cars. A car in use with no lesson at all is listed too, because
+ * that is the one to ask about. Only attended lessons count; most idle days first.
+ */
+export function vehicleRows(lessons: readonly VehicleLesson[], cars: readonly { id: string; plate: string; label: string | null }[], from: string): ReportRow[] {
+  type Use = { plate: string; label: string; lessons: number; minutes: number; days: Set<string>; missed: number };
+  const by = new Map<string, Use>(cars.map((c) => [c.id, { plate: c.plate, label: c.label ?? "", lessons: 0, minutes: 0, days: new Set<string>(), missed: 0 }]));
+  const drivingDays = new Set<string>();
+  for (const l of lessons) {
+    if (!l.vehicle_id || !l.starts_at || !l.ends_at) continue;
+    const use = by.get(l.vehicle_id) ?? { plate: l.vehicle_plate ?? "", label: "", lessons: 0, minutes: 0, days: new Set<string>(), missed: 0 };
+    by.set(l.vehicle_id, use);
+    if (l.status === "missed") use.missed++;
+    if (l.status !== "attended") continue;
+    const day = dayOf(l.starts_at);
+    drivingDays.add(day);
+    use.days.add(day);
+    use.lessons++;
+    use.minutes += Math.max(0, (Date.parse(l.ends_at) - Date.parse(l.starts_at)) / 60000);
+  }
+  return [...by]
+    .map(([id, u]) => ({
+      id, starts_at: from, vehicle: [u.plate, u.label].filter(Boolean).join(" "), lessons: u.lessons, hours: Math.round((u.minutes / 60) * 10) / 10,
+      days: u.days.size, idle: drivingDays.size - u.days.size, missed: u.missed,
+    }))
+    .sort((a, b) => b.idle - a.idle || a.hours - b.hours || a.vehicle.localeCompare(b.vehicle));
+}
+
 const L = (en: string, am: string, om: string) => ({ en, am, om });
 const STUDENT = { key: "student", label: L("Student", "ተማሪ", "Barataa") } as const;
 
-export const SOURCES = { collections: "dr:collections", due: "dr:due", instructorLessons: "dr:instructor-lessons", passRate: "dr:pass-rate" } as const;
+export const SOURCES = { collections: "dr:collections", due: "dr:due", instructorLessons: "dr:instructor-lessons", passRate: "dr:pass-rate", vehicles: "dr:vehicles" } as const;
 
 export const DRIVING_REPORTS: ReportDef[] = [
   {
@@ -268,6 +292,25 @@ export const DRIVING_REPORTS: ReportDef[] = [
       { key: "students", label: L("Students", "ተማሪዎች", "Barattoota") },
       { key: "missed", label: L("Missed", "ያመለጡ", "Dhabame") },
       { key: "cancelled", label: L("Cancelled", "የተሰረዙ", "Haqame") },
+    ],
+  },
+  {
+    key: "vehicles",
+    title: L("Vehicles", "ተሽከርካሪዎች", "Konkolaattota"),
+    source: { view: SOURCES.vehicles },
+    dateCol: "starts_at",
+    tiles: [
+      { key: "hours", label: L("Hours driven", "የተነዱ ሰዓታት", "Sa'aatii oofame"), agg: "sum", col: "hours" },
+      { key: "lessons", label: L("Lessons", "ትምህርቶች", "Barnoota"), agg: "sum", col: "lessons" },
+      { key: "idle", label: L("Days standing still", "ሳይሠሩ የቆሙበት ቀናት", "Guyyoota dhaabatan"), agg: "sum", col: "idle" },
+    ],
+    columns: [
+      { key: "vehicle", label: L("Vehicle", "ተሽከርካሪ", "Konkolaataa") },
+      { key: "lessons", label: L("Lessons", "ትምህርቶች", "Barnoota") },
+      { key: "hours", label: L("Hours", "ሰዓታት", "Sa'aatii") },
+      { key: "days", label: L("Days used", "የሠራበት ቀናት", "Guyyoota hojjete") },
+      { key: "idle", label: L("Days standing still", "የቆመበት ቀናት", "Guyyoota dhaabate") },
+      { key: "missed", label: L("Missed by students", "ተማሪዎች ያመለጡ", "Kan barattoonni dhaban") },
     ],
   },
   {

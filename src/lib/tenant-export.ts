@@ -17,6 +17,8 @@ export type TenantExportInput = {
   skills: Table;
   exams: Table;
   documents: Table;
+  requirements: Table;
+  examChecks: Table;
 };
 
 /** Translator for keys under `export` (sheet.*, col.*, about.*, yes, no). */
@@ -48,6 +50,8 @@ export function tenantExportSheets(data: TenantExportInput, t: ExportT, exported
   const enrollments = index(data.enrollments.rows, "id");
   const staff = index(data.staff.rows, "user_id");
   const lessons = index(data.lessons.rows, "id");
+  const exams = index(data.exams.rows, "id");
+  const requirements = index(data.requirements.rows, "id");
 
   const student = (enrollmentId: unknown): XlsxCell => {
     const e = enrollmentId ? enrollments.get(String(enrollmentId)) : undefined;
@@ -61,11 +65,11 @@ export function tenantExportSheets(data: TenantExportInput, t: ExportT, exported
       key: "students",
       table: data.enrollments,
       rows: [
-        head("student", "phone", "nationalId", "course", "startOn", "fee", "paid", "balance", "lessons", "status", "recordedBy", "created", "id"),
+        head("student", "phone", "nationalId", "birthOn", "course", "startOn", "fee", "paid", "balance", "lessons", "status", "recordedBy", "created", "id"),
         ...data.enrollments.rows.map((r) => {
           const c = customers.get(String(r.customer_id));
           return [
-            text(c?.name), text(c?.phone), text(r.national_id), text(courses.get(String(r.course_id))?.name), text(r.start_on), money(r.fee),
+            text(c?.name), text(c?.phone), text(r.national_id), text(r.birth_on), text(courses.get(String(r.course_id))?.name), text(r.start_on), money(r.fee),
             money(r.paid_total), money(r.balance), num(r.lessons_total), text(r.status), person(r.created_by), text(r.created_at), text(r.id),
           ];
         }),
@@ -114,6 +118,30 @@ export function tenantExportSheets(data: TenantExportInput, t: ExportT, exported
       rows: [
         head("student", "kind", "examOn", "place", "result", "created", "id"),
         ...data.exams.rows.map((r) => [student(r.enrollment_id), text(r.kind), text(r.exam_on), text(r.place), text(r.result), text(r.created_at), text(r.id)]),
+      ],
+    },
+    {
+      key: "examChecks",
+      table: data.examChecks,
+      rows: [
+        head("student", "kind", "examOn", "requirement", "status", "note", "recordedBy", "updated", "id"),
+        ...data.examChecks.rows.map((r) => {
+          const x = exams.get(String(r.exam_id));
+          return [
+            student(x?.enrollment_id), text(x?.kind), text(x?.exam_on), text(requirements.get(String(r.requirement_id))?.name), text(r.state), text(r.note),
+            person(r.checked_by), text(r.updated_at), text(r.id),
+          ];
+        }),
+      ],
+    },
+    {
+      key: "requirements",
+      table: data.requirements,
+      rows: [
+        head("name", "nameAm", "nameOm", "kind", "checkedAgainst", "active", "created", "id"),
+        ...data.requirements.rows.map((r) => [
+          text(r.name), text(r.name_am), text(r.name_om), text(r.kind), text(r.document_kind ?? r.computed_rule), yesNo(r.active), text(r.created_at), text(r.id),
+        ]),
       ],
     },
     {
