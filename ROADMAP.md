@@ -1,5 +1,13 @@
 # ROADMAP: Galmee Driving School
 
+## M-exam: exam day
+
+- [x] Exam list: students grouped by exam day, kind and place, each checked against what the transport office asks for (papers, fee paid, 18 on the exam day, items ticked by hand); an item can be let go with a reason
+- [x] The same check on the student card for the next exam; date of birth at registration and on the card (Ethiopian calendar)
+- [x] Print pack on A4: the student list for the office queue and a cover sheet per student
+- [x] Setup: change, reorder, turn off or add what the office asks for
+- [ ] Reminder SMS with only the missing items goes out (queued from the exam list; waits for the SMS sender)
+
 ## M-polish: everyday details
 
 - [x] Start, first installment, lesson and exam days are picked in the Ethiopian calendar (day, month, year) instead of a Gregorian date box; a day before the first allowed day is flagged
@@ -57,7 +65,7 @@
 - [x] Offline queue for `dr_pay`
 - [ ] Owner Telegram: today's collections + students with lessons done but balance unpaid
 - [x] Lesson-count report per instructor (lessons taught, hours, students, missed, cancelled)
-- [ ] Instructor accounts (instructors log in and see their own day): login picker per instructor in Settings and "Only my lessons" on the schedule are built; they switch on with the database part
+- [x] Instructor accounts (instructors log in and see their own day): login picker per instructor in Setup, "Only my lessons" on the schedule
 - [x] Pass-rate report per instructor (each exam counts for the instructor who taught most of that student's lessons)
 
 Out of scope: vehicle maintenance tracking (that belongs to a garage system). Demo data is complete; it is not extended further.
