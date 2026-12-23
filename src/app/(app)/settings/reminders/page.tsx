@@ -12,7 +12,7 @@ import { getSession } from "@/server/dal/session";
 export default async function RemindersPage() {
   const { profile } = await getSession();
   if (profile.role === "staff") redirect("/");
-  const [settings, t, ts] = await Promise.all([getReminderSettings(), getTranslations("reminders"), getTranslations("settings")]);
+  const [settings, t, ts, tMsg] = await Promise.all([getReminderSettings(), getTranslations("reminders"), getTranslations("settings"), getTranslations("phoneReminders")]);
   const anyOn = REMINDER_KINDS.some((k) => settings[k]);
 
   return (
@@ -37,6 +37,7 @@ export default async function RemindersPage() {
         ))}
       </ActionForm>
       {anyOn ? <QueueReminders /> : null}
+      <Link href="/messages" className="inline-flex min-h-11 w-fit items-center font-semibold text-primary underline underline-offset-4">{tMsg("fromPhone")}</Link>
       <p className="text-sm text-muted-foreground">{t("note")}</p>
     </div>
   );

@@ -20,8 +20,9 @@ export default async function SchedulePage({ searchParams }: { searchParams: Pro
   const day = dayParam.safeParse(sp.day).success ? sp.day! : today;
   const instructor = uuidParam.safeParse(sp.instructor).success ? sp.instructor : undefined;
   const vehicle = uuidParam.safeParse(sp.vehicle).success ? sp.vehicle : undefined;
-  const [t, locale, lessons, instructors, vehicles, links, unmarked, { profile }] = await Promise.all([
+  const [t, tMsg, locale, lessons, instructors, vehicles, links, unmarked, { profile }] = await Promise.all([
     getTranslations("schedule"),
+    getTranslations("phoneReminders"),
     getLocale() as Promise<Locale>,
     listLessonsForDay(day, instructor, vehicle),
     listInstructors(),
@@ -56,6 +57,7 @@ export default async function SchedulePage({ searchParams }: { searchParams: Pro
       ) : null}
       <div className="flex flex-wrap gap-x-5 print:hidden">
         <Link href={`/schedule/week?day=${day}`} prefetch={false} className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">{t("weekLink")}</Link>
+        <Link href="/messages" prefetch={false} className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">{tMsg("link")}</Link>
         {unmarked > 0 ? <Link href="/schedule/unmarked" prefetch={false} className="inline-flex min-h-11 items-center text-sm font-semibold text-owed underline underline-offset-4">{t("unmarkedLink", { count: unmarked })}</Link> : null}
       </div>
       <div className="flex items-center justify-between gap-2">

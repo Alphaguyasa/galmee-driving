@@ -253,7 +253,9 @@
     "freeTimes": "Sa'aatii bilisaa guyyaa sanaa",
     "noFreeTimes": "Guyyaa sana sa'aatiin bilisaa hin jiru",
     "freeLoading": "Sa'aatii bilisaa barbaadaa jira…",
-    "freeUnknown": "Walqunnamtii malee sa'aatii bilisaa agarsiisuun hin danda'amu"
+    "freeUnknown": "Walqunnamtii malee sa'aatii bilisaa agarsiisuun hin danda'amu",
+    "payDue": "Amma kan kaffalamu: {amount}",
+    "payAll": "Hunda: {amount}"
   },
   "lessons": {
     "status": {
@@ -688,5 +690,26 @@
     "stopped": "Barnoota dhaabeera",
     "stoppedOn": "{date} dhaabeera: {reason}",
     "resume": "Barataan deebi'eera"
+  },
+  "phoneReminders": {
+    "link": "Yaadachiisa ergamu",
+    "title": "Ergaawwan har'a ergaman",
+    "back": "Sagantaa barumsaa",
+    "empty": "Har'a namni yaadachiisni isa barbaachisu hin jiru.",
+    "text": "{school}: Akkam {name}. {body}",
+    "lessons": "Barumsa {date}",
+    "lessonText": "Guyyaa {date} sa'aatii {times} {instructor} waliin barumsa konkolaachisuu qabdu. Yoo dhufuu hin dandeenye maaloo har'a nutti himaa.",
+    "money": "Kaffaltii yeroon isaa darbe ykn dhihaate",
+    "lateSince": "{date} irraa eegalee darbe",
+    "dueOn": "kan kaffalamu {date}",
+    "lateText": "Kaffaltiin keessan {amount} guyyaan isaa {date} ture. Maaloo dhuftanii kaffalaa ykn nuuf bilbilaa.",
+    "dueText": "Kaffaltiin keessan {amount} guyyaan isaa {date} dha. Galatoomaa!",
+    "exams": "Qormaata guyyoota 7 itti aananii",
+    "examText": "Qormaanni keessan ({exam}) guyyaa {date} dha. Waraqaa eenyummaa qabadhaatii dursaa dhufaa. Milkaa'aa!",
+    "examTextPlace": "Qormaanni keessan ({exam}) guyyaa {date}, bakka {place} dha. Waraqaa eenyummaa qabadhaatii dursaa dhufaa. Milkaa'aa!",
+    "idle": "Barumsi hafeera, beellamni hin jiru",
+    "idleLeft": "barumsa {count} hafe",
+    "idleText": "Koorsii keessan keessaa barumsi {count} isiniif hafeera. Nuuf bilbilaa, yeroo isiniif mijatu ni qabna.",
+    "fromPhone": "Yookaan tajaajila SMS malee bilbila kana irraa yaadachiisa ergaa"
   }
 }

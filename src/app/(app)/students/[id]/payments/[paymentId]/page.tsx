@@ -6,6 +6,7 @@ import { cancelPaymentAction } from "@/actions/corrections";
 import { ReasonForm } from "@/components/driving/reason-form";
 import { ReceiptWidthToggle, receiptWidthParam } from "@/components/driving/receipt-width-toggle";
 import { PrintReceiptButton } from "@/components/galmee/print-receipt-button";
+import { SendText } from "@/components/galmee/send-text";
 import { Receipt } from "@/components/galmee/receipt";
 import type { Locale } from "@/i18n/config";
 import { CANCEL_REASONS } from "@/lib/corrections";
@@ -29,9 +30,10 @@ export default async function PaymentReceiptPage({
   if (!uuidParam.safeParse(id).success || !uuidParam.safeParse(paymentId).success) notFound();
   const width = receiptWidthParam(sp.w);
 
-  const [{ tenant, profile }, t, tFix, locale, payment] = await Promise.all([
+  const [{ tenant, profile }, t, tStudent, tFix, locale, payment] = await Promise.all([
     getSession(),
     getTranslations("receipt"),
+    getTranslations("student"),
     getTranslations("corrections"),
     getLocale() as Promise<Locale>,
     getPaymentReceipt(paymentId, id),
@@ -46,6 +48,14 @@ export default async function PaymentReceiptPage({
     lineLabel: t("lineLabel"),
     footer: payment.cancelled ? tFix("cancelled") : payment.balanceAfter <= 0 ? t("settled") : undefined,
   });
+  const text = [
+    `${tenant.name}, ${formatEthiopianDate(payment.createdAt, locale)}`,
+    payment.studentName,
+    `${t("lineLabel")}: ${payment.courseName}`,
+    `${tStudent("paid")}: ${formatBirr(payment.amount, locale)}`,
+    payment.balanceAfter > 0 ? `${tStudent("balance")}: ${formatBirr(payment.balanceAfter, locale)}` : t("settled"),
+    paymentRef(payment.id),
+  ].join("\n");
   const href = `/students/${payment.enrollmentId}/payments/${payment.id}`;
 
   return (
@@ -81,6 +91,7 @@ export default async function PaymentReceiptPage({
       <div className="print:hidden">
         <PrintReceiptButton targetId={RECEIPT_ID} label={t("print")} />
       </div>
+      {payment.cancelled ? null : <SendText phone={payment.studentPhone} text={text} lang={locale} />}
       {mayCancel ? (
         <details className="rounded-md border bg-card p-3 print:hidden">
           <summary className="cursor-pointer font-semibold">{tFix("paymentOpen")}</summary>

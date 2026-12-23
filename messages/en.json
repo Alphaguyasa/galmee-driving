@@ -253,7 +253,9 @@
     "freeTimes": "Free times on that day",
     "noFreeTimes": "Nothing free on that day",
     "freeLoading": "Looking for free times…",
-    "freeUnknown": "Free times cannot be shown without a connection"
+    "freeUnknown": "Free times cannot be shown without a connection",
+    "payDue": "Due now: {amount}",
+    "payAll": "All: {amount}"
   },
   "lessons": {
     "status": {
@@ -688,5 +690,26 @@
     "stopped": "Stopped the course",
     "stoppedOn": "Stopped on {date}: {reason}",
     "resume": "The student is back"
+  },
+  "phoneReminders": {
+    "link": "Reminders to send",
+    "title": "Messages to send today",
+    "back": "Schedule",
+    "empty": "Nobody needs a reminder today.",
+    "text": "{school}: Hello {name}. {body}",
+    "lessons": "Lessons on {date}",
+    "lessonText": "You have a driving lesson on {date} at {times} with {instructor}. If you cannot come, please tell us today.",
+    "money": "Payments late or due soon",
+    "lateSince": "late since {date}",
+    "dueOn": "due {date}",
+    "lateText": "Your payment of {amount} was due on {date}. Please come and pay, or call us.",
+    "dueText": "Your payment of {amount} is due on {date}. Thank you!",
+    "exams": "Exams in the next 7 days",
+    "examText": "Your exam ({exam}) is on {date}. Bring your ID and be early. Good luck!",
+    "examTextPlace": "Your exam ({exam}) is on {date} at {place}. Bring your ID and be early. Good luck!",
+    "idle": "Lessons left, none booked",
+    "idleLeft": "{count, plural, one {# lesson left} other {# lessons left}}",
+    "idleText": "You still have {count, plural, one {# lesson} other {# lessons}} in your course. Call us and we will find you a time.",
+    "fromPhone": "Or send reminders from this phone, without the SMS service"
   }
 }

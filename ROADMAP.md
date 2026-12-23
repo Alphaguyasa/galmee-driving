@@ -90,7 +90,7 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 
 ## M5: Client ready
 
-- [ ] Receipt printing (58/80 mm thermal) and Telegram receipt
+- [x] Receipt printing (58/80 mm thermal), and the receipt as an SMS or in Telegram from the phone
 - [x] Data import from Excel/CSV (student list: name, phone, course, start, national ID, paid so far, installments left)
 - [x] Export all tenant data to Excel
 - [x] Error monitoring hook (Sentry, DSN via env)
@@ -145,3 +145,9 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 - [x] Every screen a person opened by tapping also opens without a network, with its scripts, and so do the cards of the students on the schedule, even if nobody opened them; until now only a screen loaded whole was kept, so a tapped one could answer "no internet" during a power cut
 - [x] Log out removes the kept screens from the phone, also those of anyone who was logged in there before, and waits until everything recorded without a network is sent, so it never goes out under the next person's name
 - [x] A broken connection never throws away what was typed in a form: the text stays, and the screen says whether it was sent or may already be saved
+
+## M-phone: telling students without a message service
+
+- [x] Messages to send today: tomorrow's lessons with the time, payments that are late or nearly due, exams of the coming week, students with lessons left and none booked; each opens in the SMS app of the office phone with the number and the words filled in, and the list remembers which were opened
+- [x] The receipt of a payment as an SMS or through any app that shares text
+- [x] Taking a payment: what is due now or the whole rest in one tap, and the change to give back for cash

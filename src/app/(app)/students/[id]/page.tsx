@@ -11,6 +11,7 @@ import { BirthDateField } from "@/components/driving/birth-date-field";
 import { DateField, SelectField } from "@/components/driving/fields";
 import { ScanUpload, ScanView } from "@/components/driving/document-scan";
 import { LessonRow } from "@/components/driving/lesson-row";
+import { PayFields } from "@/components/driving/pay-fields";
 import { PayForm } from "@/components/driving/pay-form";
 import { SkillProgress } from "@/components/driving/skill-progress";
 import { ReadinessBadge } from "@/components/driving/readiness-badge";
@@ -83,6 +84,10 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
   const money = (n: number) => formatBirr(n, locale);
   const birr = (await getTranslations("common"))("birr");
   const date = (d: string) => formatEthiopianDate(d, locale, { withEra: false });
+  // What should be paid by today; before that the next part.
+  const openParts = installments.filter((i) => i.amount > i.paid).sort((a, b) => a.dueOn.localeCompare(b.dueOn));
+  const lateParts = openParts.filter((i) => i.dueOn <= today);
+  const dueNow = (lateParts.length > 0 ? lateParts : openParts.slice(0, 1)).reduce((n, i) => n + Math.round((i.amount - i.paid) * 100), 0) / 100;
   const active = s.status === "active";
   // eslint-disable-next-line react-hooks/purity -- a server component renders once per request; attendance buttons depend on the current time
   const now = Date.now();
@@ -171,15 +176,7 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
         ) : null}
         {s.balance > 0 ? (
           <PayForm enrollment={s.id} submitLabel={t("recordPayment")} className="grid gap-3 rounded-md border bg-card p-3">
-            <div className="grid gap-2">
-              <Label htmlFor="amount">{t("amount")}</Label>
-              <BirrInput id="amount" name="amount" required unitLabel={birr} />
-            </div>
-            <SelectField name="method" label={t("method")} defaultValue="cash" options={PAY_METHODS.map((m) => ({ value: m, label: tMethods(m) }))} />
-            <div className="grid gap-2">
-              <Label htmlFor="reference">{t("reference")}</Label>
-              <Input id="reference" name="reference" maxLength={80} autoComplete="off" />
-            </div>
+            <PayFields due={dueNow} balance={s.balance} methods={PAY_METHODS.map((m) => ({ value: m, label: tMethods(m) }))} birr={birr} />
           </PayForm>
         ) : null}
         {payments.length > 0 ? (

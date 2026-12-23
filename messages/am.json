@@ -253,7 +253,9 @@
     "freeTimes": "በዚያ ቀን ነፃ ሰዓቶች",
     "noFreeTimes": "በዚያ ቀን ነፃ ሰዓት የለም",
     "freeLoading": "ነፃ ሰዓቶችን በመፈለግ ላይ…",
-    "freeUnknown": "ያለ ግንኙነት ነፃ ሰዓቶችን ማሳየት አይቻልም"
+    "freeUnknown": "ያለ ግንኙነት ነፃ ሰዓቶችን ማሳየት አይቻልም",
+    "payDue": "አሁን የሚከፈል፦ {amount}",
+    "payAll": "ሁሉንም፦ {amount}"
   },
   "lessons": {
     "status": {
@@ -688,5 +690,26 @@
     "stopped": "ትምህርቱን አቋርጧል",
     "stoppedOn": "{date} አቋርጧል፦ {reason}",
     "resume": "ተማሪው ተመልሷል"
+  },
+  "phoneReminders": {
+    "link": "የሚላኩ ማስታወሻዎች",
+    "title": "ዛሬ የሚላኩ መልእክቶች",
+    "back": "የትምህርት መርሐ ግብር",
+    "empty": "ዛሬ ማስታወሻ የሚያስፈልገው ሰው የለም።",
+    "text": "{school}፦ ሰላም {name}። {body}",
+    "lessons": "የ{date} ትምህርቶች",
+    "lessonText": "በ{date} {times} ከ{instructor} ጋር የመንዳት ትምህርት አለዎት። መምጣት ካልቻሉ እባክዎ ዛሬ ያሳውቁን።",
+    "money": "ያለፈባቸው ወይም የደረሱ ክፍያዎች",
+    "lateSince": "ከ{date} ጀምሮ ያለፈበት",
+    "dueOn": "የሚከፈልበት {date}",
+    "lateText": "የ{amount} ክፍያዎ የሚከፈልበት ቀን {date} ነበር። እባክዎ መጥተው ይክፈሉ ወይም ይደውሉልን።",
+    "dueText": "የ{amount} ክፍያዎ የሚከፈልበት ቀን {date} ነው። እናመሰግናለን!",
+    "exams": "በቀጣዮቹ 7 ቀናት ያሉ ፈተናዎች",
+    "examText": "ፈተናዎ ({exam}) በ{date} ነው። መታወቂያዎን ይዘው ቀደም ብለው ይምጡ። መልካም ዕድል!",
+    "examTextPlace": "ፈተናዎ ({exam}) በ{date} በ{place} ነው። መታወቂያዎን ይዘው ቀደም ብለው ይምጡ። መልካም ዕድል!",
+    "idle": "ትምህርት የቀራቸው፣ ቀጠሮ የሌላቸው",
+    "idleLeft": "{count, plural, one {# ትምህርት ቀርቷል} other {# ትምህርቶች ቀርተዋል}}",
+    "idleText": "ከኮርስዎ {count, plural, one {# ትምህርት ቀርቶዎታል} other {# ትምህርቶች ቀርተዎታል}}። ይደውሉልን፤ የሚመችዎን ሰዓት እንይዝልዎታለን።",
+    "fromPhone": "ወይም ያለ ኤስኤምኤስ አገልግሎት ከዚህ ስልክ ማስታወሻ ይላኩ"
   }
 }
