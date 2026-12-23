@@ -100,11 +100,12 @@
     "note_required": "Write the reason.",
     "bad_requirement": "Choose how this item is checked.",
     "phone_taken": "Another student already has this phone number.",
-    "offline": "No connection, so nothing was saved. Try again when it is back.",
+    "offline": "No internet. Nothing was sent, and what you typed is still here. Try again when the connection is back.",
     "locked": "Read-only: the subscription is not paid, so nothing new can be recorded. The owner or a manager can pay on the Subscription page.",
     "reason_required": "Say why.",
     "payment_not_found": "That payment was not found.",
-    "bad_lessons": "Enter between 1 and 100 lessons."
+    "bad_lessons": "Enter between 1 and 100 lessons.",
+    "unsure": "The connection broke before an answer came. What you typed is still here, but it may already be saved: look at the list before you send it again."
   },
   "board": {
     "search": "Search name or phone",

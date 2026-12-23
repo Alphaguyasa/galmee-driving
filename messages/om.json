@@ -100,11 +100,12 @@
     "note_required": "Sababa barreessi.",
     "bad_requirement": "Akkamitti akka mirkanaa'u filadhu.",
     "phone_taken": "Lakkoofsi bilbilaa kun kan barataa biraati.",
-    "offline": "Walqunnamtiin waan hin jirreef wanti olkaa'ame hin jiru. Yeroo deebi'u irra deebi'aa yaalaa.",
+    "offline": "Interneetiin hin jiru. Wanti ergame hin jiru; kan barreessitan asuma jira. Yeroo walitti hidhamni deebi'u irra deebi'aa yaalaa.",
     "locked": "Ilaaluuf qofa: kaffaltiin waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u. Abbaan qabeenyaa ykn hoggansi fuula kaffaltii irratti kaffaluu danda'a.",
     "reason_required": "Sababa filadhu ykn barreessi.",
     "payment_not_found": "Kaffaltiin sun hin argamne.",
-    "bad_lessons": "Barnoota 1 hanga 100 galchi."
+    "bad_lessons": "Barnoota 1 hanga 100 galchi.",
+    "unsure": "Deebiin osoo hin dhufin walitti hidhamni cite. Kan barreessitan asuma jira, garuu olkaa'amee ta'uu danda'a: osoo irra deebitanii hin ergin tarree ilaalaa."
   },
   "board": {
     "search": "Maqaa ykn bilbila barbaadi",
