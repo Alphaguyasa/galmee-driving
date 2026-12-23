@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { CheckCircle2, CircleAlert, CircleSlash } from "lucide-react";
 import { documentAction, type ActionState } from "@/actions/driving";
 import { examCheckAction } from "@/actions/exam-readiness";
+import { KeptForm } from "@/components/galmee/kept-form";
 import { Sheet } from "@/components/galmee/sheet";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -75,12 +76,12 @@ function SheetForm({ action, onDone, submit, variant, fields, children }: {
     if (state?.done) onDone();
   }, [state, onDone]);
   return (
-    <form action={formAction} className="grid gap-2">
+    <KeptForm action={formAction} className="grid gap-2">
       {Object.entries(fields).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
       {children}
       {state?.error ? <p role="alert" className="text-sm text-destructive">{tErrors(state.error)}</p> : null}
       <Button type="submit" size="lg" variant={variant} disabled={pending} aria-busy={pending}>{submit}</Button>
-    </form>
+    </KeptForm>
   );
 }
 
