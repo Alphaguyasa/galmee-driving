@@ -1,5 +1,6 @@
 "use client";
 
+import { typedNumber } from "@/lib/galmee/typed-number";
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { selectClass } from "@/components/driving/fields";
@@ -30,7 +31,7 @@ export function PayFields({ due, balance, methods, birr }: { due: number; balanc
     return () => form?.removeEventListener("reset", empty);
   }, []);
 
-  const amount = /^\d{1,9}(\.\d{1,2})?$/.test(text.trim()) ? Number(text) : 0;
+  const amount = typedNumber(text) ?? 0;
   const quick = [
     { amount: due, label: t("payDue", { amount: formatBirr(due, locale) }) },
     { amount: balance, label: t("payAll", { amount: formatBirr(balance, locale) }) },
@@ -40,7 +41,7 @@ export function PayFields({ due, balance, methods, birr }: { due: number; balanc
     <div ref={box} className="grid gap-3">
       <div className="grid gap-2">
         <Label htmlFor="amount">{t("amount")}</Label>
-        <BirrInput id="amount" name="amount" required unitLabel={birr} value={text} onChange={(e) => setText(e.target.value.replace(/,/g, ""))} />
+        <BirrInput id="amount" name="amount" required unitLabel={birr} value={text} onChange={(e) => setText(e.target.value)} />
         <div className="flex flex-wrap gap-2">
           {quick.map((q) => (
             <Button key={q.amount} type="button" variant="outline" aria-pressed={amount === q.amount} className="h-auto min-h-11 whitespace-normal aria-pressed:border-primary aria-pressed:bg-accent" onClick={() => setText(String(q.amount))}>

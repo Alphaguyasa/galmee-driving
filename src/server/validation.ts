@@ -1,5 +1,9 @@
 import { z } from "zod";
 import { MAX_SERIES, REPEATS } from "@/lib/lesson-series";
+import { plainTyped } from "@/lib/galmee/typed-number";
+
+/** Numbers as people type them: "1,250.50" and "12,5". */
+const typed = <T extends z.ZodType>(number: T) => z.preprocess(plainTyped, number);
 
 export const MIN_PASSWORD = 10;
 
@@ -58,7 +62,7 @@ export const enrollSchema = z.object({
   nationalId: optionalText(40),
   course: uuid,
   start: day,
-  down: z.union([z.literal(""), z.coerce.number().min(0).max(100_000_000)]).transform((v) => (v === "" ? 0 : v)),
+  down: z.union([z.literal(""), typed(z.coerce.number().min(0).max(100_000_000))]).transform((v) => (v === "" ? 0 : v)),
   method: z.enum(PAY_METHODS),
   installments: z.coerce.number().int().min(0).max(24),
   firstDue: optionalDay,
@@ -89,7 +93,7 @@ export const resumeStudentSchema = z.object({ enrollment: uuid });
 export const addLessonsSchema = z.object({
   enrollment: uuid,
   lessons: z.coerce.number().int().min(1).max(100),
-  amount: z.union([z.literal(""), z.coerce.number().min(0).max(1_000_000)]).transform((v) => (v === "" ? 0 : v)),
+  amount: z.union([z.literal(""), typed(z.coerce.number().min(0).max(1_000_000))]).transform((v) => (v === "" ? 0 : v)),
   due: day,
   clientRef: uuid,
 });
@@ -122,7 +126,7 @@ export const courseSchema = z.object({
   licenceClass: optionalText(40),
   lessonsTotal: z.coerce.number().int().min(1).max(500),
   lessonMinutes: z.coerce.number().int().min(15).max(240),
-  fee: z.coerce.number().min(0).max(100_000_000),
+  fee: typed(z.coerce.number().min(0).max(100_000_000)),
 });
 
 export const instructorSchema = z.object({ name: z.string().trim().min(2).max(120), phone: optionalPhone });
@@ -148,5 +152,5 @@ export const requirementSchema = z.object({
         ? { kind: "computed" as const, documentKind: null, computedRule: c }
         : { kind: "document" as const, documentKind: c, computedRule: null },
   ),
-  sort: z.union([z.literal(""), z.coerce.number().int().min(0).max(10_000)]).transform((v) => (v === "" ? 1000 : v)),
+  sort: z.union([z.literal(""), typed(z.coerce.number().int().min(0).max(10_000))]).transform((v) => (v === "" ? 1000 : v)),
 });
