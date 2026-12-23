@@ -739,5 +739,43 @@
     "rulesHint": "Untick a rule your school does not hold to: it is left off the paper. The lines are for your own.",
     "lessons": "Lessons",
     "atRegistration": "At registration"
+  },
+  "theory": {
+    "title": "Theory practice",
+    "link": "Theory practice",
+    "back": "Exam dates",
+    "intro": "Ten questions a round. After each answer you see what is right and why.",
+    "start": "Start",
+    "again": "Another round",
+    "at": "Question {at} of {of} · {score} right",
+    "signPicture": "Picture of a road sign",
+    "isRight": "Right answer",
+    "isWrong": "Your answer",
+    "right": "Right.",
+    "wrong": "Not right.",
+    "next": "Next question",
+    "result": "See the result",
+    "score": "{score} of {of} right",
+    "good": "Very good. Do another round tomorrow so that it stays.",
+    "more": "Do another round: what went wrong comes up again.",
+    "weak": "Practise more: {topics}",
+    "oneTopic": "Only one topic",
+    "lastRounds": "Last rounds",
+    "onlyPhone": "Your results stay on this phone. The school does not see them.",
+    "notExam": "Practice questions written for learning. They are not the questions of the official exam; ask your teacher about local limits and fines.",
+    "topics": {
+      "signs": "Road signs",
+      "rules": "Who goes first and how to drive",
+      "safety": "Safety and accidents",
+      "vehicle": "The car"
+    },
+    "teacherIntro": "Every question with its answer and the reason. Read them once before the students use them.",
+    "allQuestions": "All questions",
+    "tryIt": "Try it",
+    "isOpen": "Students can practise on their own phone, without an account.",
+    "notOpen": "Students cannot open this yet. It is switched on after a teacher has read the questions.",
+    "shareLink": "Send the link to students",
+    "shareText": "{school}: practise for the theory exam on your phone: {link}",
+    "rightAnswer": "✓ {answer}"
   }
 }

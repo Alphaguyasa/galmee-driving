@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ClipboardList, GraduationCap } from "lucide-react";
+import { ClipboardList, GraduationCap, Signpost } from "lucide-react";
 import { ReadinessBadge } from "@/components/driving/readiness-badge";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
@@ -15,13 +15,19 @@ import { listRequirements, readReadiness } from "@/server/dal/exam-readiness";
 
 /** Exams still waiting, by the day, kind and place the students go to together. */
 export default async function ExamsPage() {
-  const [t, tReady, locale, exams] = await Promise.all([getTranslations("exams"), getTranslations("readiness"), getLocale() as Promise<Locale>, listUpcomingExams()]);
+  const [t, tReady, tTheory, locale, exams] = await Promise.all([getTranslations("exams"), getTranslations("readiness"), getTranslations("theory"), getLocale() as Promise<Locale>, listUpcomingExams()]);
   const [cells, all] = exams.length ? await Promise.all([readReadiness(exams.map((x) => x.id)), listRequirements()]) : [new Map(), []];
   const requirements = all.filter((r) => r.active);
   const today = addisDay();
   return (
     <div className="grid max-w-2xl gap-6">
-      <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
+      <div className="grid gap-2">
+        <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
+        <Link href="/theory" className="inline-flex min-h-11 items-center gap-2 justify-self-start font-medium text-primary underline-offset-4 hover:underline">
+          <Signpost className="size-5 shrink-0" aria-hidden />
+          {tTheory("link")}
+        </Link>
+      </div>
       {exams.length === 0 ? <EmptyState icon={GraduationCap} message={t("empty")} /> : null}
       {batchExams(exams).map((b) => {
         const days = daysBetween(b.examOn, today);

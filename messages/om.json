@@ -739,5 +739,43 @@
     "rulesHint": "Seera manni barumsaa keessan hin hordofne mallattoo irraa kaasaa: waraqaa irratti hin maxxanfamu. Sararoonni kan mataa keessaniif.",
     "lessons": "Barumsa",
     "atRegistration": "Yeroo galmee"
+  },
+  "theory": {
+    "title": "Shaakala tiyoorii",
+    "link": "Shaakala tiyoorii",
+    "back": "Guyyaalee qormaataa",
+    "intro": "Marsaa tokkotti gaaffii kudhan. Deebii tokkoon tokkoo booda sirriin maal akka ta'ee fi maaliif akka ta'e ni argita.",
+    "start": "Jalqabi",
+    "again": "Marsaa biraa",
+    "at": "Gaaffii {at} / {of} · {score} sirrii",
+    "signPicture": "Fakkii mallattoo karaa",
+    "isRight": "Deebii sirrii",
+    "isWrong": "Deebii kee",
+    "right": "Sirriidha.",
+    "wrong": "Sirrii miti.",
+    "next": "Gaaffii itti aanu",
+    "result": "Bu'aa agarsiisi",
+    "score": "{of} keessaa {score} sirrii",
+    "good": "Baay'ee gaariidha. Akka sitti hafuuf boris marsaa tokko hojjedhu.",
+    "more": "Marsaa biraa hojjedhu: kan dogoggorte irra deebi'ee dhufa.",
+    "weak": "Caalaatti shaakali: {topics}",
+    "oneTopic": "Mata duree tokko qofa",
+    "lastRounds": "Marsaalee dhumaa",
+    "onlyPhone": "Bu'aan kee bilbila kana irra qofa hafa. Manni barumsaa hin argu.",
+    "notExam": "Gaaffiilee shaakalaa barachuuf barreeffamani; gaaffiilee qormaata mootummaa miti. Waa'ee daangaa saffisaa fi adabbii leenjisaa kee gaafadhu.",
+    "topics": {
+      "signs": "Mallattoolee karaa",
+      "rules": "Dursaa fi akkaataa oofuu",
+      "safety": "Nageenyaa fi balaa",
+      "vehicle": "Konkolaataa"
+    },
+    "teacherIntro": "Gaaffii hunda deebii fi sababa isaa waliin. Osoo barattoonni hin fayyadamin dura al tokko dubbisi.",
+    "allQuestions": "Gaaffiilee hunda",
+    "tryIt": "Yaali",
+    "isOpen": "Barattoonni herrega malee bilbila isaaniitiin shaakaluu danda'u.",
+    "notOpen": "Barattoonni ammaaf banuu hin danda'an. Leenjisaan gaaffiilee erga dubbisee booda ni banama.",
+    "shareLink": "Geessituu barattootaaf ergi",
+    "shareText": "{school}: qormaata tiyooriif bilbila keessaniin shaakalaa: {link}",
+    "rightAnswer": "✓ {answer}"
   }
 }

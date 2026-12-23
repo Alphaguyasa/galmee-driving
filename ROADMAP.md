@@ -155,3 +155,9 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 - [x] An agreement to sign at registration: the course, the fee, the dates of the parts, the rules of the school with room to add some, and both signatures
 - [x] The booked lessons as a list for the student's phone
 - [x] When the connection breaks while a form is being saved, the screen no longer claims that nothing was saved
+
+## M-theory: practise for the theory exam
+
+- [x] Theory questions of our own in Amharic, Afaan Oromo and English: road signs drawn here, who goes first, safety, the car; each with the answer and the reason, listed for the teacher and to print
+- [x] Practice rounds of ten: answers mixed, the reason after each, weak topics and missed questions come back more often, results kept on the phone
+- [ ] Open to students at `/practice` without an account, with a link to send (ready; it is switched on after a teacher has read the questions)
