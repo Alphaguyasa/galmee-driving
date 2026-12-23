@@ -777,5 +777,32 @@
     "shareLink": "Send the link to students",
     "shareText": "{school}: practise for the theory exam on your phone: {link}",
     "rightAnswer": "✓ {answer}"
+  },
+  "instructorPay": {
+    "title": "Pay of the instructors",
+    "intro": "Lessons marked as attended in the month. Type the rate and print the sheet to sign.",
+    "month": "Month",
+    "earlier": "Earlier month",
+    "later": "Later month",
+    "empty": "No instructors yet. Add them in Setup.",
+    "way": "How they are paid",
+    "perLesson": "By lesson",
+    "perHour": "By hour",
+    "taught": "{lessons, plural, one {# lesson} other {# lessons}} · {hours} hours · {days, plural, one {# day} other {# days}}",
+    "missed": "{count, plural, one {# student did not come} other {# students did not come}}",
+    "rateLesson": "Birr a lesson",
+    "rateHour": "Birr an hour",
+    "other": "Other, + or − (birr)",
+    "birr": "birr",
+    "hint": "Rates are remembered on this phone. The other amounts (a bonus, or an advance to take off) are for this month only. Nothing is written in the books.",
+    "print": "Print the pay sheet",
+    "name": "Instructor",
+    "lessons": "Lessons",
+    "hours": "Hours",
+    "otherShort": "Other",
+    "pay": "Pay (birr)",
+    "signature": "Signature",
+    "total": "Total",
+    "approved": "Approved by: name, signature, date"
   }
 }

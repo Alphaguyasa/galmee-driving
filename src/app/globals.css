@@ -271,7 +271,8 @@
   .galmee-exam-pack .exam-manifest {
     page: galmee-a4-landscape;
   }
-  .galmee-exam-pack .exam-cover {
+  .galmee-exam-pack .exam-cover,
+  .galmee-pay-sheet {
     page: galmee-a4;
   }
 }

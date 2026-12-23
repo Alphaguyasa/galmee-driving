@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Download, Wallet } from "lucide-react";
+import { Download, HandCoins, Wallet } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ReportsView } from "@/components/reports-view";
 import { buttonVariants } from "@/components/ui/button";
@@ -28,7 +28,7 @@ async function ExportAll() {
 
 /** Money reports are for owners and managers, like Setup. */
 export default async function ReportsPage() {
-  const [t, locale, { profile, tenant }] = await Promise.all([getTranslations("reports"), getLocale(), getSession()]);
+  const [t, tPay, locale, { profile, tenant }] = await Promise.all([getTranslations("reports"), getTranslations("instructorPay"), getLocale(), getSession()]);
   if (profile.role === "staff") redirect("/");
   return (
     <div className="grid max-w-5xl grid-cols-[minmax(0,1fr)] gap-4">
@@ -36,10 +36,16 @@ export default async function ReportsPage() {
         <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
         <p className="text-muted-foreground print:hidden">{t("intro")}</p>
       </div>
-      <Link href="/reports/cash" prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "w-fit print:hidden")}>
-        <Wallet aria-hidden />
-        {cashDayStrings(locale).link}
-      </Link>
+      <div className="flex flex-wrap gap-2 print:hidden">
+        <Link href="/reports/cash" prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-11 whitespace-normal")}>
+          <Wallet aria-hidden />
+          {cashDayStrings(locale).link}
+        </Link>
+        <Link href="/reports/pay" prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-11 whitespace-normal")}>
+          <HandCoins aria-hidden />
+          {tPay("title")}
+        </Link>
+      </div>
       <ReportsView lang={locale} today={addisDay()} tenantName={tenant.name} />
       {profile.role === "owner" ? <ExportAll /> : null}
     </div>

@@ -161,3 +161,7 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 - [x] Theory questions of our own in Amharic, Afaan Oromo and English: road signs drawn here, who goes first, safety, the car; each with the answer and the reason, listed for the teacher and to print
 - [x] Practice rounds of ten: answers mixed, the reason after each, weak topics and missed questions come back more often, results kept on the phone
 - [ ] Open to students at `/practice` without an account, with a link to send (ready; it is switched on after a teacher has read the questions)
+
+## M-pay: the people who teach
+
+- [x] Pay of the instructors for any month: lessons and hours taught, a rate per lesson or per hour remembered on the phone, a bonus or an advance to take off, and a sheet to sign

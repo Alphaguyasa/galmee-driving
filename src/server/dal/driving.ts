@@ -8,6 +8,7 @@ import { skillsGained, withSkills } from "@/lib/lesson-skills";
 import { balanceAfterPayment, type PaymentReceipt } from "@/lib/driving-receipt";
 import { phoneForms, phoneSearch } from "@/lib/phone";
 import { longestWaiting } from "@/lib/idle-students";
+import type { TaughtLesson } from "@/lib/instructor-pay";
 import { readByIds, readPages } from "@/lib/read-pages";
 import { getCorrections } from "./corrections";
 import { SCAN_BUCKET } from "@/lib/document-scan";
@@ -257,6 +258,18 @@ export async function listWeekLessons(monday: string): Promise<{ instructor_id: 
     10_000,
   );
   return rows;
+}
+
+/** Every lesson that starts in `from <= t < to` (UTC), for the pay of the instructors. */
+export async function listTaughtLessons(from: string, to: string): Promise<TaughtLesson[]> {
+  const supabase = await createClient();
+  const { rows, capped } = await readPages(
+    (a, b) => supabase.from("dr_lessons").select("id, instructor_id, starts_at, ends_at, status").gte("starts_at", from).lt("starts_at", to).order("starts_at").order("id").range(a, b),
+    20_000,
+  );
+  // Pay worked out from half of the lessons would be a wrong number shown as a right one.
+  if (capped) throw new Error("instructor_pay_too_many_lessons");
+  return rows.map((l) => ({ instructorId: l.instructor_id, startsAt: l.starts_at, endsAt: l.ends_at, status: l.status, day: addisDay(l.starts_at) }));
 }
 
 export type ExamRow = {

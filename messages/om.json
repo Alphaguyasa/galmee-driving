@@ -777,5 +777,32 @@
     "shareLink": "Geessituu barattootaaf ergi",
     "shareText": "{school}: qormaata tiyooriif bilbila keessaniin shaakalaa: {link}",
     "rightAnswer": "✓ {answer}"
+  },
+  "instructorPay": {
+    "title": "Kaffaltii leenjistootaa",
+    "intro": "Barnoota ji'a kana keessa argaman jedhaman. Gatii barreessi, waraqaa itti mallatteeffamu maxxansi.",
+    "month": "Ji'a",
+    "earlier": "Ji'a darbe",
+    "later": "Ji'a itti aanu",
+    "empty": "Leenjisaan hin jiru. Qindaa'ina keessatti dabali.",
+    "way": "Akkaataa kaffaltii",
+    "perLesson": "Barnootaan",
+    "perHour": "Sa'aatiin",
+    "taught": "Barnoota {lessons} · sa'aatii {hours} · guyyaa {days}",
+    "missed": "barataan {count} hin dhufne",
+    "rateLesson": "Birrii barnoota tokkotti",
+    "rateHour": "Birrii sa'aatii tokkotti",
+    "other": "Kan biraa, + ykn − (birrii)",
+    "birr": "birrii",
+    "hint": "Gatiin bilbila kana irratti ni yaadatama. Hangi biraa (badhaasa ykn liqii hir'atu) ji'a kana qofaaf. Galmee keessatti homtuu hin barreeffamu.",
+    "print": "Waraqaa kaffaltii maxxansi",
+    "name": "Leenjisaa",
+    "lessons": "Barnoota",
+    "hours": "Sa'aatii",
+    "otherShort": "Kan biraa",
+    "pay": "Kaffaltii (birrii)",
+    "signature": "Mallattoo",
+    "total": "Ida'ama",
+    "approved": "Kan mirkaneesse: maqaa, mallattoo, guyyaa"
   }
 }
