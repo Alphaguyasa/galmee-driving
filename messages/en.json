@@ -256,7 +256,10 @@
     "freeLoading": "Looking for free times…",
     "freeUnknown": "Free times cannot be shown without a connection",
     "payDue": "Due now: {amount}",
-    "payAll": "All: {amount}"
+    "payAll": "All: {amount}",
+    "agreement": "Agreement to sign at registration",
+    "sendLessons": "{count, plural, one {Send the booked lesson to the student} other {Send the # booked lessons to the student}}",
+    "lessonsText": "{school}: Hello {name}, your driving lessons:"
   },
   "lessons": {
     "status": {
@@ -712,5 +715,25 @@
     "idleLeft": "{count, plural, one {# lesson left} other {# lessons left}}",
     "idleText": "You still have {count, plural, one {# lesson} other {# lessons}} in your course. Call us and we will find you a time.",
     "fromPhone": "Or send reminders from this phone, without the SMS service"
+  },
+  "agreement": {
+    "title": "Agreement on driving lessons",
+    "student": "Student",
+    "phone": "Phone",
+    "lessonsValue": "{count, plural, one {# lesson} other {# lessons}} of {minutes} minutes",
+    "fee": "Course fee",
+    "parts": "When it is paid",
+    "rules": "What we agree on",
+    "rule": {
+      "time": "The student comes on time. A lesson starts at the time that was booked.",
+      "tell": "A lesson that cannot be kept is cancelled the day before. A lesson missed without a word counts as taken.",
+      "papers": "The student brings the papers the transport office asks for before the exam.",
+      "pay": "The fee is paid on the dates above. A receipt is given for every payment.",
+      "licence": "The course prepares for the exam. The licence is given by the transport office, not by the school."
+    },
+    "signStudent": "Signature of the student",
+    "signSchool": "Signature and stamp of the school",
+    "print": "Print",
+    "rulesHint": "Untick a rule your school does not hold to: it is left off the paper. The lines are for your own."
   }
 }

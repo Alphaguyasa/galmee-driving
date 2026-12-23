@@ -256,7 +256,10 @@
     "freeLoading": "Sa'aatii bilisaa barbaadaa jira…",
     "freeUnknown": "Walqunnamtii malee sa'aatii bilisaa agarsiisuun hin danda'amu",
     "payDue": "Amma kan kaffalamu: {amount}",
-    "payAll": "Hunda: {amount}"
+    "payAll": "Hunda: {amount}",
+    "agreement": "Waliigaltee yeroo galmee mallatteeffamu",
+    "sendLessons": "{count, plural, one {Barumsa qabame barataaf ergi} other {Barumsa qabaman # barataaf ergi}}",
+    "lessonsText": "{school}: Akkam {name}, beellamni barumsa konkolaachisuu keessanii:"
   },
   "lessons": {
     "status": {
@@ -712,5 +715,25 @@
     "idleLeft": "barumsa {count} hafe",
     "idleText": "Koorsii keessan keessaa barumsi {count} isiniif hafeera. Nuuf bilbilaa, yeroo isiniif mijatu ni qabna.",
     "fromPhone": "Yookaan tajaajila SMS malee bilbila kana irraa yaadachiisa ergaa"
+  },
+  "agreement": {
+    "title": "Waliigaltee barumsa konkolaachisuu",
+    "student": "Barataa",
+    "phone": "Bilbila",
+    "lessonsValue": "Barumsa {count}, tokkoon daqiiqaa {minutes}",
+    "fee": "Kaffaltii koorsii",
+    "parts": "Guyyoota kaffaltii",
+    "rules": "Kan irratti waliigalle",
+    "rule": {
+      "time": "Barataan yeroon dhufa. Barumsi sa'aatii qabame irratti jalqaba.",
+      "tell": "Barumsi itti dhufuun hin danda'amne guyyaa tokko dura haqama. Barumsi osoo hin beeksisin hafame akka fudhatametti lakkaa'ama.",
+      "papers": "Barataan waraqaa biiroon geejjibaa gaafatu qormaataan dura fida.",
+      "pay": "Kaffaltiin guyyoota armaan olii irratti kaffalama. Kaffaltii hundaaf nagaheen kennama.",
+      "licence": "Koorsiin qormaataaf qopheessa. Hayyama konkolaachisummaa kan kennu biiroo geejjibaati malee mana barumsaa miti."
+    },
+    "signStudent": "Mallattoo barataa",
+    "signSchool": "Mallattoo fi chaappaa mana barumsaa",
+    "print": "Maxxansi",
+    "rulesHint": "Seera manni barumsaa keessan hin hordofne mallattoo irraa kaasaa: waraqaa irratti hin maxxanfamu. Sararoonni kan mataa keessaniif."
   }
 }

@@ -151,3 +151,6 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 - [x] Messages to send today: tomorrow's lessons with the time, payments that are late or nearly due, exams of the coming week, students with lessons left and none booked; each opens in the SMS app of the office phone with the number and the words filled in, and the list remembers which were opened
 - [x] The receipt of a payment as an SMS or through any app that shares text
 - [x] Taking a payment: what is due now or the whole rest in one tap, and the change to give back for cash
+- [x] An agreement to sign at registration: the course, the fee, the dates of the parts, the rules of the school with room to add some, and both signatures
+- [x] The booked lessons as a list for the student's phone
+- [x] When the connection breaks while a form is being saved, the screen no longer claims that nothing was saved

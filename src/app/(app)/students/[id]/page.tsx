@@ -23,7 +23,7 @@ import { BirrInput } from "@/components/galmee/birr-input";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
-import { addDays, addisDay } from "@/lib/addis-time";
+import { addDays, addisDay, addisTime } from "@/lib/addis-time";
 import { STOP_REASONS } from "@/lib/corrections";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
@@ -36,6 +36,8 @@ import { getCorrections } from "@/server/dal/corrections";
 import { getStudent, listInstructors, listVehicles } from "@/server/dal/driving";
 import { listStudentReminders } from "@/server/dal/reminders";
 import { getSession } from "@/server/dal/session";
+import { SendText } from "@/components/galmee/send-text";
+import { saidTime } from "@/lib/galmee/phone-messages";
 import { ShareTextButton } from "@/components/galmee/share-text-button";
 import { balanceShareText } from "@/lib/galmee/balance-share";
 import { DOCUMENT_KINDS, EXAM_KINDS, PAY_METHODS, uuidParam } from "@/server/validation";
@@ -91,6 +93,9 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
   const active = s.status === "active";
   // eslint-disable-next-line react-hooks/purity -- a server component renders once per request; attendance buttons depend on the current time
   const now = Date.now();
+  // The booked lessons as a list the student can keep on the phone.
+  const coming = lessons.filter((l) => l.status === "scheduled" && Date.parse(l.starts_at) > now).sort((a, b) => a.starts_at.localeCompare(b.starts_at));
+  const comingText = [t("lessonsText", { school: session.tenant.name, name: s.student_name }), ...coming.map((l) => `${date(addisDay(l.starts_at))}, ${saidTime(addisTime(l.starts_at), locale)}, ${l.instructor_name}`)].join("\n");
 
   return (
     <div className="grid max-w-2xl gap-6">
@@ -133,6 +138,10 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
             ) : null}
           </div>
         ) : null}
+        <Link href={`/students/${s.id}/agreement`} prefetch={false} className="inline-flex min-h-12 w-fit items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4">
+          <FileText className="size-4" aria-hidden />
+          {t("agreement")}
+        </Link>
         {canManage && s.lessons_attended > 0 ? (
           <Link href={`/students/${s.id}/certificate`} prefetch={false} className="inline-flex min-h-12 w-fit items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4">
             <FileText className="size-4" aria-hidden />
@@ -255,6 +264,13 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
               </div>
               <DateField name="due" label={tFix("extraDue")} defaultValue={today} />
             </ActionForm>
+          </details>
+        ) : null}
+        {coming.length > 0 ? (
+          <details className="rounded-md border bg-card px-3">
+            <summary className="flex min-h-12 cursor-pointer items-center font-semibold">{t("sendLessons", { count: coming.length })}</summary>
+            <p className="border-t pt-3 text-sm break-words whitespace-pre-line text-muted-foreground">{comingText}</p>
+            <SendText phone={s.student_phone} text={comingText} lang={locale} />
           </details>
         ) : null}
         {lessons.length === 0 ? (
