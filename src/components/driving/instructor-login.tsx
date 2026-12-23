@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { linkInstructorAction } from "@/actions/instructor-accounts";
 import type { MemberChoice } from "@/server/dal/instructor-accounts";
+import { steadily } from "@/lib/galmee/steady";
 
 /** Which staff login belongs to this instructor, so they can open "my lessons". Saves on change. */
 export function InstructorLogin({ instructorId, instructorName, userId, members }: { instructorId: string; instructorName: string; userId: string | null; members: MemberChoice[] }) {
@@ -28,14 +29,14 @@ export function InstructorLogin({ instructorId, instructorName, userId, members 
           const before = value;
           setValue(next);
           setMsg(null);
-          start(async () => {
+          start(steadily(async () => {
             const r = await linkInstructorAction({ instructorId, userId: next || null });
             if (r.ok) setMsg({ ok: true, text: t("instructorLoginSaved") });
             else {
               setValue(before);
               setMsg({ ok: false, text: t(`instructorLoginError.${r.code}`) });
             }
-          });
+          }));
         }}
       >
         <option value="">{t("instructorLoginNone")}</option>

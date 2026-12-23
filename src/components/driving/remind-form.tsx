@@ -5,12 +5,13 @@ import { useTranslations } from "next-intl";
 import { MessageSquareText } from "lucide-react";
 import { remindExamAction } from "@/actions/exam-readiness";
 import { Button } from "@/components/ui/button";
+import { steady } from "@/lib/galmee/steady";
 
 /** Sends one SMS to every student of the exam who still has to bring something. */
 export function RemindForm({ exams }: { exams: string[] }) {
   const t = useTranslations("readiness");
   const tErrors = useTranslations("errors");
-  const [state, action, pending] = useActionState(remindExamAction, undefined);
+  const [state, action, pending] = useActionState(steady(remindExamAction), undefined);
   if (state?.sent !== undefined) return <p role="status" className="font-semibold">{t("reminded", { count: state.sent })}</p>;
   if (exams.length === 0) return null;
   return (

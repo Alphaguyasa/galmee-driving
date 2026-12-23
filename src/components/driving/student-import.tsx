@@ -19,6 +19,7 @@ import {
   type ImportCourse,
   type MissingColumn,
 } from "@/lib/student-import";
+import { steadily } from "@/lib/galmee/steady";
 
 type Loaded =
   | { kind: "none" }
@@ -66,11 +67,11 @@ export function StudentImport({ courses, today }: { courses: ImportCourse[]; tod
 
   function onImport() {
     const students = good.flatMap((r) => (r.student ? [r.student] : []));
-    startTransition(async () => {
+    startTransition(steadily(async () => {
       const res = await importStudentsAction(students);
       setResult(res);
       if (res.ok && res.failed === 0) setLoaded({ kind: "none" });
-    });
+    }));
   }
 
   return (

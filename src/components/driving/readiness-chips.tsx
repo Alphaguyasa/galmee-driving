@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { ReadinessCell, RequirementKind } from "@/lib/exam-readiness";
 import { cn } from "@/lib/utils";
+import { steady } from "@/lib/galmee/steady";
 
 export type ChipItem = {
   requirement: string;
@@ -69,7 +70,7 @@ function SheetForm({ action, onDone, submit, variant, fields, children }: {
   children?: React.ReactNode;
 }) {
   const tErrors = useTranslations("errors");
-  const [state, formAction, pending] = useActionState(action, undefined);
+  const [state, formAction, pending] = useActionState(steady(action), undefined);
   useEffect(() => {
     if (state?.done) onDone();
   }, [state, onDone]);
