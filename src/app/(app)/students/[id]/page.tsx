@@ -265,7 +265,7 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
         ) : (
           <ul>
             {lessons.map((l) => (
-              <LessonRow key={l.id} lesson={l} showDate now={now} />
+              <LessonRow canManage={canManage} key={l.id} lesson={l} showDate now={now} />
             ))}
           </ul>
         )}

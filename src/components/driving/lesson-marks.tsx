@@ -15,7 +15,7 @@ import { waitingMark, type LessonMark } from "@/lib/offline-pay";
  * Attended, missed or cancelled, also in the car park with no network: the mark waits on this phone.
  * Whether the lesson has started is asked of the phone's clock, because the saved page can be hours old.
  */
-export function LessonMarks({ lesson, student, startsAt, renderedAt }: { lesson: string; student: string; startsAt: string; renderedAt: number }) {
+export function LessonMarks({ lesson, student, startsAt, renderedAt, marked }: { lesson: string; student: string; startsAt: string; renderedAt: number; /** What it says now, when a mark is put right. */ marked?: string }) {
   const t = useTranslations("lessons");
   const tErr = useTranslations("errors");
   const router = useRouter();
@@ -73,8 +73,8 @@ export function LessonMarks({ lesson, student, startsAt, renderedAt }: { lesson:
       <div className="flex flex-wrap gap-2">
         {started ? (
           <>
-            <Button type="button" size="sm" variant="secondary" className="h-11 min-w-16" disabled={pending} onClick={() => mark("attended")}>{t("attended")}</Button>
-            <Button type="button" size="sm" variant="outline" className="h-11 min-w-16" disabled={pending} onClick={() => mark("missed")}>{t("missed")}</Button>
+            {marked === "attended" ? null : <Button type="button" size="sm" variant="secondary" className="h-11 min-w-16" disabled={pending} onClick={() => mark("attended")}>{t("attended")}</Button>}
+            {marked === "missed" ? null : <Button type="button" size="sm" variant="outline" className="h-11 min-w-16" disabled={pending} onClick={() => mark("missed")}>{t("missed")}</Button>}
           </>
         ) : null}
         <Button type="button" size="sm" variant="outline" className="h-11 min-w-16" disabled={pending} onClick={() => mark("cancelled")}>{t("cancel")}</Button>

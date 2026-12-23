@@ -8,7 +8,7 @@ import { addisDay, addisTime } from "@/lib/addis-time";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import type { LessonRow as Lesson } from "@/server/dal/driving";
 
-export async function LessonRow({ lesson, showStudent, showDate, now }: { lesson: Lesson; showStudent?: boolean; showDate?: boolean; now: number }) {
+export async function LessonRow({ lesson, showStudent, showDate, now, canManage = false }: { lesson: Lesson; showStudent?: boolean; showDate?: boolean; now: number; /** Owner and managers may put a wrong mark right. */ canManage?: boolean }) {
   const [t, locale] = await Promise.all([getTranslations("lessons"), getLocale() as Promise<Locale>]);
   const open = lesson.status === "scheduled";
   return (
@@ -39,6 +39,12 @@ export async function LessonRow({ lesson, showStudent, showDate, now }: { lesson
       </div>
       {open ? <LessonMarks lesson={lesson.id} student={lesson.student_name} startsAt={lesson.starts_at} renderedAt={now} /> : null}
       {lesson.status === "attended" ? <div className="print:hidden"><SkillPicker lesson={lesson.id} student={lesson.student_name} skills={lesson.skills} /></div> : null}
+      {canManage && (lesson.status === "attended" || lesson.status === "missed") ? (
+        <details className="print:hidden">
+          <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm text-muted-foreground underline underline-offset-4">{t("wrongMark")}</summary>
+          <LessonMarks lesson={lesson.id} student={lesson.student_name} startsAt={lesson.starts_at} renderedAt={now} marked={lesson.status} />
+        </details>
+      ) : null}
     </li>
   );
 }

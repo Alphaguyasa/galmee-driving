@@ -265,7 +265,8 @@
     "attended": "ተገኝቷል",
     "missed": "አልተገኘም",
     "cancel": "ሰርዝ",
-    "waiting": "{status}፦ በዚህ ስልክ እየጠበቀ ነው፤ ኔትወርክ ሲመለስ ይላካል"
+    "waiting": "{status}፦ በዚህ ስልክ እየጠበቀ ነው፤ ኔትወርክ ሲመለስ ይላካል",
+    "wrongMark": "በስህተት ተመዝግቧል?"
   },
   "schedule": {
     "title": "መርሐ ግብር",
@@ -282,7 +283,22 @@
     "print": "የቀኑን ዝርዝር አትም",
     "time": "ሰዓት",
     "student": "ተማሪ",
-    "signature": "የተማሪው ፊርማ"
+    "signature": "የተማሪው ፊርማ",
+    "backToDay": "ወደ ቀኑ ተመለስ",
+    "weekTitle": "የአሰልጣኞች ሳምንት",
+    "weekLink": "ሙሉ ሳምንቱ",
+    "previousWeek": "ያለፈው ሳምንት",
+    "nextWeek": "የሚቀጥለው ሳምንት",
+    "weekTotal": "ሳምንት",
+    "dayTotal": "ሁሉም",
+    "weekHint": "የአሰልጣኙን የዚያ ቀን ትምህርቶች ለማየት ቁጥሩን ይንኩ።",
+    "printWeek": "ሳምንቱን አትም",
+    "noInstructors": "ገና አሰልጣኝ የለም። በማዋቀሪያ ውስጥ ያስገቡ።",
+    "cell": "{name}፣ {date}፦ {count, plural, =0 {ትምህርት የለም} other {# ትምህርት}}",
+    "unmarkedTitle": "ገና ያልተመዘገቡ ትምህርቶች",
+    "unmarkedHint": "ለእያንዳንዱ ተማሪው መገኘት አለመገኘቱን ይመዝግቡ። እስከዚያ እንደተገኘም እንዳልተገኘም አይቆጠርም።",
+    "unmarkedNone": "የቀደሙት ቀናት ትምህርቶች ሁሉ ተመዝግበዋል።",
+    "unmarkedLink": "{count} የቀደሙ ትምህርቶች አልተመዘገቡም"
   },
   "exams": {
     "title": "የፈተና ቀኖች",

@@ -135,4 +135,7 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 - [x] The day's lessons on paper with room for the student's signature
 - [x] Free times of an instructor and a car to tap while booking
 - [x] Skills ticked without a connection, also for a lesson whose "attended" still waits on the phone
+- [x] The week of all instructors in one table (lessons per day, today marked, tap for the day), also on paper
+- [x] Lessons of earlier days that nobody marked: counted on the schedule, with a list to put them right
+- [x] A lesson marked attended or missed by mistake can be put right by the owner or a manager
 - [x] Students with lessons left and none booked: a list of its own, whoever has waited longest first, with the last lesson and the phone number

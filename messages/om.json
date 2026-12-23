@@ -265,7 +265,8 @@
     "attended": "Argameera",
     "missed": "Hin argamne",
     "cancel": "Haqi",
-    "waiting": "{status}: bilbila kana irratti eeggachaa jira; yeroo neetworkiin deebi'u ni ergama"
+    "waiting": "{status}: bilbila kana irratti eeggachaa jira; yeroo neetworkiin deebi'u ni ergama",
+    "wrongMark": "Dogoggoraan galmaa'ee?"
   },
   "schedule": {
     "title": "Sagantaa",
@@ -282,7 +283,22 @@
     "print": "Tarree guyyaa maxxansi",
     "time": "Sa'aatii",
     "student": "Barataa",
-    "signature": "Mallattoo barataa"
+    "signature": "Mallattoo barataa",
+    "backToDay": "Gara guyyaatti deebi'i",
+    "weekTitle": "Torban leenjistootaa",
+    "weekLink": "Torban guutuu",
+    "previousWeek": "Torban darbe",
+    "nextWeek": "Torban itti aanu",
+    "weekTotal": "Torban",
+    "dayTotal": "Hunda",
+    "weekHint": "Barnoota leenjisaa guyyaa sanaa ilaaluuf lakkoofsa tuqi.",
+    "printWeek": "Torban maxxansi",
+    "noInstructors": "Leenjisaan hin jiru. Qindaa'ina keessatti dabali.",
+    "cell": "{name}, {date}: {count, plural, =0 {barnoonni hin jiru} other {barnoota #}}",
+    "unmarkedTitle": "Barnoota ammallee hin galmoofne",
+    "unmarkedHint": "Tokkoon tokkoon isaaniif barataan argamuu isaa galmeessi. Hanga sanaatti akka argametti ykn akka hin argamnetti hin lakkaa'amu.",
+    "unmarkedNone": "Barnoonni guyyoota darbanii hundi galmaa'eera.",
+    "unmarkedLink": "Barnoota duraanii {count} hin galmoofne"
   },
   "exams": {
     "title": "Guyyaalee qormaataa",

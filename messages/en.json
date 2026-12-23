@@ -265,7 +265,8 @@
     "attended": "Attended",
     "missed": "Missed",
     "cancel": "Cancel",
-    "waiting": "{status}: waiting on this phone, sent when the network is back"
+    "waiting": "{status}: waiting on this phone, sent when the network is back",
+    "wrongMark": "Marked by mistake?"
   },
   "schedule": {
     "title": "Schedule",
@@ -282,7 +283,22 @@
     "print": "Print the day's list",
     "time": "Time",
     "student": "Student",
-    "signature": "Student's signature"
+    "signature": "Student's signature",
+    "backToDay": "Back to the day",
+    "weekTitle": "The week of the instructors",
+    "weekLink": "Whole week",
+    "previousWeek": "Previous week",
+    "nextWeek": "Next week",
+    "weekTotal": "Week",
+    "dayTotal": "All",
+    "weekHint": "Tap a number to see the lessons of that instructor on that day.",
+    "printWeek": "Print the week",
+    "noInstructors": "No instructors yet. Add them in Setup.",
+    "cell": "{name}, {date}: {count, plural, =0 {no lessons} one {# lesson} other {# lessons}}",
+    "unmarkedTitle": "Lessons not marked yet",
+    "unmarkedHint": "Say for each whether the student came. Until then it counts neither as attended nor as missed.",
+    "unmarkedNone": "Every lesson of earlier days is marked.",
+    "unmarkedLink": "{count, plural, one {# earlier lesson} other {# earlier lessons}} not marked"
   },
   "exams": {
     "title": "Exam dates",

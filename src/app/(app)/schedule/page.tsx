@@ -9,8 +9,9 @@ import type { Locale } from "@/i18n/config";
 import { addDays, addisDay, addisTime } from "@/lib/addis-time";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { cn } from "@/lib/utils";
-import { listInstructors, listLessonsForDay, listVehicles } from "@/server/dal/driving";
+import { countUnmarkedLessons, listInstructors, listLessonsForDay, listVehicles } from "@/server/dal/driving";
 import { getInstructorLinks } from "@/server/dal/instructor-accounts";
+import { getSession } from "@/server/dal/session";
 import { day as dayParam, uuidParam } from "@/server/validation";
 
 export default async function SchedulePage({ searchParams }: { searchParams: Promise<{ day?: string; instructor?: string; vehicle?: string }> }) {
@@ -19,13 +20,15 @@ export default async function SchedulePage({ searchParams }: { searchParams: Pro
   const day = dayParam.safeParse(sp.day).success ? sp.day! : today;
   const instructor = uuidParam.safeParse(sp.instructor).success ? sp.instructor : undefined;
   const vehicle = uuidParam.safeParse(sp.vehicle).success ? sp.vehicle : undefined;
-  const [t, locale, lessons, instructors, vehicles, links] = await Promise.all([
+  const [t, locale, lessons, instructors, vehicles, links, unmarked, { profile }] = await Promise.all([
     getTranslations("schedule"),
     getLocale() as Promise<Locale>,
     listLessonsForDay(day, instructor, vehicle),
     listInstructors(),
     listVehicles(),
     getInstructorLinks(),
+    countUnmarkedLessons(today),
+    getSession(),
   ]);
   // eslint-disable-next-line react-hooks/purity -- a server component renders once per request; attendance buttons depend on the current time
   const now = Date.now();
@@ -51,6 +54,10 @@ export default async function SchedulePage({ searchParams }: { searchParams: Pro
           </Link>
         )
       ) : null}
+      <div className="flex flex-wrap gap-x-5 print:hidden">
+        <Link href={`/schedule/week?day=${day}`} prefetch={false} className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">{t("weekLink")}</Link>
+        {unmarked > 0 ? <Link href="/schedule/unmarked" prefetch={false} className="inline-flex min-h-11 items-center text-sm font-semibold text-owed underline underline-offset-4">{t("unmarkedLink", { count: unmarked })}</Link> : null}
+      </div>
       <div className="flex items-center justify-between gap-2">
         <Link href={link(addDays(day, -1))} aria-label={t("previous")} className={cn(buttonVariants({ variant: "outline", size: "icon" }), "print:hidden")}>
           <ChevronLeft aria-hidden />
@@ -88,7 +95,7 @@ export default async function SchedulePage({ searchParams }: { searchParams: Pro
           </div>
           <ul className="print:hidden">
             {lessons.map((l) => (
-              <LessonRow key={l.id} lesson={l} showStudent now={now} />
+              <LessonRow key={l.id} lesson={l} showStudent now={now} canManage={profile.role !== "staff"} />
             ))}
           </ul>
           {/* On paper: a list for the car park, with room to sign. */}

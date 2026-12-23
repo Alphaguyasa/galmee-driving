@@ -227,6 +227,38 @@ export async function listLessonsForDay(day: string, instructor?: string, vehicl
   return withSkills(rows, skills);
 }
 
+/** Lessons of days before `today` that nobody marked, the newest day first. */
+export async function listUnmarkedLessons(today: string): Promise<LessonRow[]> {
+  const supabase = await createClient();
+  const { rows } = await readPages(
+    (from, to) =>
+      supabase.from("dr_lesson_board").select(LESSON_COLUMNS).eq("status", "scheduled").lt("starts_at", addisInstant(today, "00:00"))
+        .order("starts_at", { ascending: false }).order("id").range(from, to),
+    5000,
+  );
+  return withSkills(rows as Omit<LessonRow, "skills">[], []);
+}
+
+export async function countUnmarkedLessons(today: string): Promise<number> {
+  const supabase = await createClient();
+  const { count, error } = await supabase.from("dr_lessons").select("id", { count: "exact", head: true }).eq("status", "scheduled").lt("starts_at", addisInstant(today, "00:00"));
+  if (error) throw error;
+  return count ?? 0;
+}
+
+/** Instructor, start and status of every lesson in the seven days from `monday`. */
+export async function listWeekLessons(monday: string): Promise<{ instructor_id: string; starts_at: string; status: string }[]> {
+  const supabase = await createClient();
+  const { rows } = await readPages(
+    (from, to) =>
+      supabase.from("dr_lessons").select("id, instructor_id, starts_at, status")
+        .gte("starts_at", addisInstant(monday, "00:00")).lt("starts_at", addisInstant(addDays(monday, 7), "00:00"))
+        .order("starts_at").order("id").range(from, to),
+    10_000,
+  );
+  return rows;
+}
+
 export type ExamRow = {
   id: string; kind: string; examOn: string; place: string | null; enrollmentId: string; studentName: string;
 };
