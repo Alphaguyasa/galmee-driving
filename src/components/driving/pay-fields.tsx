@@ -34,7 +34,7 @@ export function PayFields({ due, balance, methods, birr }: { due: number; balanc
   const quick = [
     { amount: due, label: t("payDue", { amount: formatBirr(due, locale) }) },
     { amount: balance, label: t("payAll", { amount: formatBirr(balance, locale) }) },
-  ].filter((q, i, all) => q.amount > 0 && q.amount <= balance && all.findIndex((x) => x.amount === q.amount) === i);
+  ].filter((q, i) => q.amount > 0 && (i === 1 || q.amount < balance));
 
   return (
     <div ref={box} className="grid gap-3">
