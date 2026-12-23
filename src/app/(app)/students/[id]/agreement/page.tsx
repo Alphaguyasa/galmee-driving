@@ -27,6 +27,8 @@ export default async function AgreementPage({ params }: { params: Promise<{ id: 
   const s = card.student;
   const date = (d: string) => formatEthiopianDate(d, locale);
   const birr = (n: number) => formatBirr(n, locale);
+  // What was paid down at registration is the part of the fee that is in none of the dated parts.
+  const down = Math.round(s.fee * 100 - card.installments.reduce((n, i) => n + i.amount * 100, 0)) / 100;
   const facts: [string, string][] = [
     [t("student"), s.student_name],
     ...(s.student_phone ? [[t("phone"), s.student_phone] as [string, string]] : []),
@@ -34,7 +36,7 @@ export default async function AgreementPage({ params }: { params: Promise<{ id: 
     [tTraining("course"), s.course_name],
     ...(course.licenceClass ? [[tTraining("licenceClass"), course.licenceClass] as [string, string]] : []),
     [tTraining("started"), date(s.start_on)],
-    [tTraining("lessons"), course.lessonMinutes ? t("lessonsValue", { count: s.lessons_total, minutes: course.lessonMinutes }) : String(s.lessons_total)],
+    [t("lessons"), course.lessonMinutes ? t("lessonsValue", { count: s.lessons_total, minutes: course.lessonMinutes }) : String(s.lessons_total)],
     [t("fee"), birr(s.fee)],
   ];
 
@@ -58,10 +60,16 @@ export default async function AgreementPage({ params }: { params: Promise<{ id: 
             </div>
           ))}
         </dl>
-        {card.installments.length > 0 ? (
+        {card.installments.length > 0 || down > 0 ? (
           <section className="grid gap-2" aria-labelledby="parts">
             <h2 id="parts" className="font-bold">{t("parts")}</h2>
             <ul className="num divide-y border-y">
+              {down > 0 ? (
+                <li className="flex justify-between gap-3 py-2">
+                  <span>{t("atRegistration")}</span>
+                  <span className="font-semibold whitespace-nowrap">{birr(down)}</span>
+                </li>
+              ) : null}
               {card.installments.map((i) => (
                 <li key={i.id} className="flex justify-between gap-3 py-2">
                   <span>

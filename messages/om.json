@@ -714,7 +714,9 @@
     "idle": "Barumsi hafeera, beellamni hin jiru",
     "idleLeft": "barumsa {count} hafe",
     "idleText": "Koorsii keessan keessaa barumsi {count} isiniif hafeera. Nuuf bilbilaa, yeroo isiniif mijatu ni qabna.",
-    "fromPhone": "Yookaan tajaajila SMS malee bilbila kana irraa yaadachiisa ergaa"
+    "fromPhone": "Yookaan tajaajila SMS malee bilbila kana irraa yaadachiisa ergaa",
+    "instructors": "Karoora leenjistootaa, {date}",
+    "lessonCount": "barumsa {count}"
   },
   "agreement": {
     "title": "Waliigaltee barumsa konkolaachisuu",
@@ -734,6 +736,8 @@
     "signStudent": "Mallattoo barataa",
     "signSchool": "Mallattoo fi chaappaa mana barumsaa",
     "print": "Maxxansi",
-    "rulesHint": "Seera manni barumsaa keessan hin hordofne mallattoo irraa kaasaa: waraqaa irratti hin maxxanfamu. Sararoonni kan mataa keessaniif."
+    "rulesHint": "Seera manni barumsaa keessan hin hordofne mallattoo irraa kaasaa: waraqaa irratti hin maxxanfamu. Sararoonni kan mataa keessaniif.",
+    "lessons": "Barumsa",
+    "atRegistration": "Yeroo galmee"
   }
 }

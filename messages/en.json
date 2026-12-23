@@ -714,7 +714,9 @@
     "idle": "Lessons left, none booked",
     "idleLeft": "{count, plural, one {# lesson left} other {# lessons left}}",
     "idleText": "You still have {count, plural, one {# lesson} other {# lessons}} in your course. Call us and we will find you a time.",
-    "fromPhone": "Or send reminders from this phone, without the SMS service"
+    "fromPhone": "Or send reminders from this phone, without the SMS service",
+    "instructors": "Plan for the instructors, {date}",
+    "lessonCount": "{count, plural, one {# lesson} other {# lessons}}"
   },
   "agreement": {
     "title": "Agreement on driving lessons",
@@ -734,6 +736,8 @@
     "signStudent": "Signature of the student",
     "signSchool": "Signature and stamp of the school",
     "print": "Print",
-    "rulesHint": "Untick a rule your school does not hold to: it is left off the paper. The lines are for your own."
+    "rulesHint": "Untick a rule your school does not hold to: it is left off the paper. The lines are for your own.",
+    "lessons": "Lessons",
+    "atRegistration": "At registration"
   }
 }

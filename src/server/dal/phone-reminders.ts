@@ -2,14 +2,15 @@ import "server-only";
 import { addDays, addisDay, addisInstant, addisTime } from "@/lib/addis-time";
 import { readByIds, readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
-import { listStudents, listUpcomingExams } from "./driving";
+import { listInstructors, listStudents, listUpcomingExams } from "./driving";
 
 export type Reminded = { id: string; name: string; phone: string | null };
 export type LessonReminder = Reminded & { times: string[]; instructor: string };
 export type MoneyReminder = Reminded & { amount: number; dueOn: string; late: boolean; key: string };
 export type ExamReminder = Reminded & { examId: string; kind: string; examOn: string; place: string | null };
 export type IdleReminder = Reminded & { left: number };
-export type PhoneRemindersDTO = { lessonDay: string | null; lessons: LessonReminder[]; money: MoneyReminder[]; exams: ExamReminder[]; idle: IdleReminder[] };
+export type InstructorPlan = Reminded & { lessons: { time: string; student: string; plate: string | null }[] };
+export type PhoneRemindersDTO = { lessonDay: string | null; instructors: InstructorPlan[]; lessons: LessonReminder[]; money: MoneyReminder[]; exams: ExamReminder[]; idle: IdleReminder[] };
 
 /** How far ahead each kind of reminder looks. */
 const LESSON_DAYS = 3;
@@ -20,12 +21,12 @@ const IDLE_SHOWN = 50;
 /** Whom to write to today: the next lesson day, money that is late or nearly due, exams of the coming week, and students with no next lesson. */
 export async function listPhoneReminders(today: string): Promise<PhoneRemindersDTO> {
   const supabase = await createClient();
-  const [lessons, installments, exams, idle] = await Promise.all([
+  const [lessons, installments, exams, idle, instructors] = await Promise.all([
     readPages(
       (a, b) =>
         supabase
           .from("dr_lesson_board")
-          .select("id, enrollment_id, instructor_name, starts_at")
+          .select("id, enrollment_id, student_name, instructor_id, instructor_name, vehicle_plate, starts_at")
           .eq("status", "scheduled")
           .gte("starts_at", addisInstant(addDays(today, 1), "00:00"))
           .lt("starts_at", addisInstant(addDays(today, 1 + LESSON_DAYS), "00:00"))
@@ -37,6 +38,7 @@ export async function listPhoneReminders(today: string): Promise<PhoneRemindersD
     readPages((a, b) => supabase.from("dr_installments").select("id, enrollment_id, due_on, amount, paid").lte("due_on", addDays(today, MONEY_DAYS)).order("due_on").order("id").range(a, b), 20_000),
     listUpcomingExams(),
     listStudents("", "idle"),
+    listInstructors(),
   ]);
   const lessonDay = lessons.rows[0]?.starts_at ? addisDay(lessons.rows[0].starts_at) : null;
   const dayLessons = lessons.rows.flatMap((l) => (l.starts_at && l.enrollment_id && addisDay(l.starts_at) === lessonDay ? [{ student: l.enrollment_id, at: l.starts_at, instructor: l.instructor_name ?? "" }] : []));
@@ -55,6 +57,13 @@ export async function listPhoneReminders(today: string): Promise<PhoneRemindersD
     row.times.push(addisTime(l.at));
     byStudent.set(l.student, row);
   }
+  const plans = new Map<string, InstructorPlan>();
+  for (const l of lessons.rows) {
+    if (!l.starts_at || !l.instructor_id || addisDay(l.starts_at) !== lessonDay) continue;
+    const plan = plans.get(l.instructor_id) ?? { id: l.instructor_id, name: l.instructor_name ?? "", phone: instructors.find((i) => i.id === l.instructor_id)?.phone ?? null, lessons: [] };
+    plan.lessons.push({ time: addisTime(l.starts_at), student: l.student_name ?? "", plate: l.vehicle_plate });
+    plans.set(l.instructor_id, plan);
+  }
   const money = new Map<string, MoneyReminder>();
   for (const i of open) {
     const who = students.get(i.enrollment_id);
@@ -65,6 +74,7 @@ export async function listPhoneReminders(today: string): Promise<PhoneRemindersD
   }
   return {
     lessonDay,
+    instructors: [...plans.values()],
     lessons: [...byStudent.values()],
     money: [...money.values()],
     exams: soon.flatMap((x) => {

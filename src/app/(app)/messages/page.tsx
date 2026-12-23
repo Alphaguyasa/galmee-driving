@@ -28,6 +28,17 @@ export default async function MessagesPage() {
       }),
     },
     {
+      title: r.lessonDay ? t("instructors", { date: day(r.lessonDay) }) : "",
+      rows: r.instructors.map((i) => ({
+        // Booked or moved since it was sent: the plan is another one and shows as not sent.
+        key: `plan:${i.id}:${r.lessonDay}:${i.lessons.map((l) => `${l.time}${l.student}`).join(",")}`,
+        name: i.name,
+        detail: t("lessonCount", { count: i.lessons.length }),
+        phone: i.phone,
+        text: [`${tenant.name}: ${i.name}, ${day(r.lessonDay!)}`, ...i.lessons.map((l) => [saidTime(l.time, locale), l.student, l.plate].filter(Boolean).join(" · "))].join("\n"),
+      })),
+    },
+    {
       title: t("money"),
       rows: r.money.map((m) => ({
         // A new week, a new reminder: someone who is late for a month is asked more than once.
