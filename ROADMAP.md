@@ -85,7 +85,7 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 
 - [x] Demo tenant "Galmee Driving School Demo" with data: 3 course packages, 5 instructors, 4 vehicles, 60 students
 - [ ] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
-- [ ] 5-minute demo path works on a phone in airplane mode for the main action
+- [x] The main action works in airplane mode: the screen opens cold from its kept copy, a course payment waits on the phone and is recorded once when the internet is back (checked in a real browser at phone size with the network cut)
 - [ ] Amharic and Afaan Oromo text reviewed list in the decision log for Alpha (native speaker)
 
 ## M5: Client ready
@@ -139,3 +139,8 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 - [x] Lessons of earlier days that nobody marked: counted on the schedule, with a list to put them right
 - [x] A lesson marked attended or missed by mistake can be put right by the owner or a manager
 - [x] Students with lessons left and none booked: a list of its own, whoever has waited longest first, with the last lesson and the phone number
+
+## M-offline: a phone that opens anywhere, and a phone that is shared
+
+- [x] Every screen a person opened by tapping also opens without a network, with its scripts, and so do the cards of the students on the schedule, even if nobody opened them; until now only a screen loaded whole was kept, so a tapped one could answer "no internet" during a power cut
+- [x] Log out removes the kept screens from the phone, also those of anyone who was logged in there before, and waits until everything recorded without a network is sent, so it never goes out under the next person's name
