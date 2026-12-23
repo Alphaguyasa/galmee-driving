@@ -11,7 +11,6 @@ import type { Locale } from "@/i18n/config";
 import { CANCEL_REASONS } from "@/lib/corrections";
 import { feeReceiptData, paymentRef } from "@/lib/driving-receipt";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
-import { canCorrect } from "@/server/dal/corrections";
 import { getPaymentReceipt } from "@/server/dal/driving";
 import { formatBirr } from "@/lib/money";
 import { getSession } from "@/server/dal/session";
@@ -38,7 +37,7 @@ export default async function PaymentReceiptPage({
     getPaymentReceipt(paymentId, id),
   ]);
   if (!payment) notFound();
-  const mayCancel = profile.role !== "staff" && !payment.cancelled && (await canCorrect());
+  const mayCancel = profile.role !== "staff" && !payment.cancelled;
 
   const data = feeReceiptData(payment, {
     tenant: { name: tenant.name },

@@ -12,7 +12,7 @@ import { DateField, SelectField } from "@/components/driving/fields";
 import { ScanUpload, ScanView } from "@/components/driving/document-scan";
 import { LessonRow } from "@/components/driving/lesson-row";
 import { PayForm } from "@/components/driving/pay-form";
-import { SkillProgress } from "@/components/driving/skill-picker";
+import { SkillProgress } from "@/components/driving/skill-progress";
 import { ReadinessBadge } from "@/components/driving/readiness-badge";
 import { ReadinessChips } from "@/components/driving/readiness-chips";
 import { ReasonForm } from "@/components/driving/reason-form";
@@ -114,14 +114,14 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
             business: session.tenant.name,
             name: s.student_name ?? "",
             balance: s.balance ?? 0,
-            entries: payments.filter((p) => !fixes?.cancelled.has(p.id)).map((p) => ({ at: p.createdAt, kind: "paid" as const, amount: p.amount })),
+            entries: payments.filter((p) => !fixes.cancelled.has(p.id)).map((p) => ({ at: p.createdAt, kind: "paid" as const, amount: p.amount })),
           })}
         />
         {s.status === "completed" ? <p className="font-medium">{t("completed")}</p> : null}
         {s.status === "withdrawn" ? (
           <div className="grid gap-3 rounded-md border border-destructive p-3">
-            <p className="font-semibold">{fixes?.stopped ? tFix("stoppedOn", { date: date(addisDay(fixes.stopped.at)), reason: fixes.stopped.reason }) : tFix("stopped")}</p>
-            {canManage && fixes ? (
+            <p className="font-semibold">{fixes.stopped ? tFix("stoppedOn", { date: date(addisDay(fixes.stopped.at)), reason: fixes.stopped.reason }) : tFix("stopped")}</p>
+            {canManage ? (
               <ActionForm action={resumeStudentAction} submitLabel={tFix("resume")} variant="outline">
                 <input type="hidden" name="enrollment" value={s.id} />
               </ActionForm>
@@ -185,17 +185,17 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
         {payments.length > 0 ? (
           <ul>
             {payments.map((p) => (
-              <li key={p.id} className={cn("border-b text-sm", fixes?.cancelled.has(p.id) && "text-muted-foreground")}>
+              <li key={p.id} className={cn("border-b text-sm", fixes.cancelled.has(p.id) && "text-muted-foreground")}>
                 <Link
                   href={`/students/${s.id}/payments/${p.id}`}
                   className="flex min-h-12 items-center justify-between gap-3 py-2 hover:bg-accent/40"
                 >
                   <span className="text-muted-foreground">
                     {date(addisDay(p.createdAt))} · {tMethods(p.method)}
-                    {fixes?.cancelled.has(p.id) ? <span className="font-semibold text-destructive"> · {tFix("cancelled")}</span> : null}
+                    {fixes.cancelled.has(p.id) ? <span className="font-semibold text-destructive"> · {tFix("cancelled")}</span> : null}
                   </span>
                   <span className="flex items-center gap-2">
-                    <span className={cn("num font-medium", fixes?.cancelled.has(p.id) && "line-through")}>{money(p.amount)}</span>
+                    <span className={cn("num font-medium", fixes.cancelled.has(p.id) && "line-through")}>{money(p.amount)}</span>
                     <span className="inline-flex items-center gap-1 text-primary underline underline-offset-4">
                       <ReceiptText className="size-4" aria-hidden />
                       {tReceipt("reprint")}
@@ -236,14 +236,14 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
             <p className="text-sm text-muted-foreground">{t("noInstructors")}</p>
           )
         ) : null}
-        {fixes?.extras.length ? (
+        {fixes.extras.length ? (
           <ul className="grid gap-1 text-sm">
             {fixes.extras.map((x) => (
               <li key={x.id} className="num">{tFix("extraLine", { count: x.lessons, amount: money(x.amount), date: date(addisDay(x.at)) })}</li>
             ))}
           </ul>
         ) : null}
-        {active && canManage && fixes ? (
+        {active && canManage ? (
           <details className="rounded-md border bg-card p-3" open={s.lessons_attended + s.lessons_booked >= s.lessons_total}>
             <summary className="cursor-pointer font-semibold">{tFix("extraOpen")}</summary>
             <ActionForm key={fixes.extras.length} action={addLessonsAction} submitLabel={tFix("extraSave")} className="mt-3 grid gap-3">
@@ -294,7 +294,7 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
                   ))}
                 </div>
               ) : null}
-              {x.result === "pending" && fixes ? (
+              {x.result === "pending" ? (
                 <details>
                   <summary className="cursor-pointer py-1 text-sm font-semibold text-primary">{tFix("examOpen")}</summary>
                   <div className="mt-2 grid gap-4 rounded-md border bg-card p-3">
@@ -402,7 +402,7 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
         </ul>
       </Section>
 
-      {active && canManage && fixes ? (
+      {active && canManage ? (
         <details className="rounded-md border bg-card p-3">
           <summary className="cursor-pointer font-semibold">{tFix("stopOpen")}</summary>
           <p className="my-3 text-sm">{tFix("stopExplain")}</p>

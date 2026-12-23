@@ -38,7 +38,7 @@ export async function LessonRow({ lesson, showStudent, showDate, now }: { lesson
         ) : null}
       </div>
       {open ? <LessonMarks lesson={lesson.id} student={lesson.student_name} startsAt={lesson.starts_at} renderedAt={now} /> : null}
-      {lesson.status === "attended" ? <div className="print:hidden"><SkillPicker lesson={lesson.id} enrollment={lesson.enrollment_id} skills={lesson.skills} /></div> : null}
+      {lesson.status === "attended" ? <div className="print:hidden"><SkillPicker lesson={lesson.id} student={lesson.student_name} skills={lesson.skills} /></div> : null}
     </li>
   );
 }

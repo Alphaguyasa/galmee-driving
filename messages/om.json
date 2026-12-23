@@ -115,14 +115,16 @@
       "owes": "Kan qaban",
       "exam": "Qormaata",
       "finished": "Xumuree kan irraa hafe",
-      "stopped": "Kan dhaaban"
+      "stopped": "Kan dhaaban",
+      "idle": "Barnoota itti aanu hin qaban"
     },
     "empty": {
       "all": "Barataan hin jiru. Barataa jalqabaa galmeessi.",
       "owes": "Namni maallaqa qabu hin jiru.",
       "exam": "Qormaanni qabame hin jiru.",
       "finished": "Barataan barnoota xumuree kaffaltiin irraa hafe hin jiru.",
-      "stopped": "Barataan dhaabe hin jiru."
+      "stopped": "Barataan dhaabe hin jiru.",
+      "idle": "Barattoonni barnoonni hafeef hundi kan itti aanu qabameefii jira."
     },
     "noMatch": "Barataan wal fakkaatu hin argamne.",
     "lessonsDone": "Barnoota {total} keessaa {done} xumurameera",
@@ -136,7 +138,9 @@
     "loadDemo": "Barattoota agarsiisaa fe'i",
     "showAll": "Barattoota {count} hunda agarsiisi",
     "myCash": "Maallaqa har'a ani fuudhe",
-    "stopped": "Dhaabeera"
+    "stopped": "Dhaabeera",
+    "lastLesson": "Barnoota dhumaa {date}",
+    "noLessonYet": "Ammallee hin jalqabne, kan galmaa'e {date}"
   },
   "newStudent": {
     "title": "Barataa galmeessi",
@@ -356,7 +360,8 @@
       "hill_start": "Gaara irratti ka'uu",
       "parking": "Dhaabuu",
       "traffic": "Tiraafika keessa oofuu"
-    }
+    },
+    "waiting": "Bilbila kana irra eeggata, yeroo neetworkiin deebi'u ni ergama."
   },
   "receipt": {
     "title": "Nagahee kaffaltii {ref}",

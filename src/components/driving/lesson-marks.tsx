@@ -3,6 +3,7 @@
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { SkillPicker } from "@/components/driving/skill-picker";
 import { Button } from "@/components/ui/button";
 import { drivingErrorKey } from "@/lib/driving-errors";
 import { QueueClosedError } from "@/lib/galmee/offline-sync";
@@ -59,7 +60,13 @@ export function LessonMarks({ lesson, student, startsAt, renderedAt }: { lesson:
       }
     });
 
-  if (waiting) return <p role="status" className="text-sm font-medium">{t("waiting", { status: t(`status.${waiting}`) })}</p>;
+  if (waiting)
+    return (
+      <div className="grid gap-2 print:hidden">
+        <p role="status" className="text-sm font-medium">{t("waiting", { status: t(`status.${waiting}`) })}</p>
+        {waiting === "attended" ? <SkillPicker lesson={lesson} student={student} skills={[]} /> : null}
+      </div>
+    );
   const started = Date.parse(startsAt) <= now;
   return (
     <div className="grid gap-2 print:hidden">

@@ -94,7 +94,6 @@ export const addLessonsSchema = z.object({
   clientRef: uuid,
 });
 
-export const lessonSkillsSchema = z.object({ lesson: uuid, skills: z.array(z.enum(SKILLS)).max(SKILLS.length) });
 
 export const addExamSchema = z.object({
   enrollment: uuid,

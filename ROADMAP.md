@@ -83,7 +83,7 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 
 ## M4: Demo ready
 
-- [ ] Demo tenant "Galmee Driving School Demo" with data: 3 course packages, 5 instructors, 4 vehicles, 60 students
+- [x] Demo tenant "Galmee Driving School Demo" with data: 3 course packages, 5 instructors, 4 vehicles, 60 students
 - [ ] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
 - [ ] 5-minute demo path works on a phone in airplane mode for the main action
 - [ ] Amharic and Afaan Oromo text reviewed list in the decision log for Alpha (native speaker)
@@ -123,10 +123,10 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 - [x] Student list: the first 100 with "Show all", and a phone found whether it was typed with 0 or +251
 - [x] Read-only when the subscription is not paid: payments wait on the phone instead of being lost, and the form says why
 - [x] Forms keep what was typed when something is refused or the connection drops; a missing record keeps the navigation
-- [ ] Take back a wrong payment, with the reason
-- [ ] Move or cancel an exam date
-- [ ] A student who stops the course, and who comes back
-- [ ] Extra lessons sold after the course is used up
+- [x] Take back a wrong payment, with the reason
+- [x] Move or cancel an exam date
+- [x] A student who stops the course, and who comes back
+- [x] Extra lessons sold after the course is used up
 
 ## M-yard: planning and the car park
 
@@ -134,4 +134,5 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 - [x] Attended, missed or cancelled marked without a connection; the mark waits on the phone and is sent once
 - [x] The day's lessons on paper with room for the student's signature
 - [x] Free times of an instructor and a car to tap while booking
-- [ ] Skills ticked without a connection
+- [x] Skills ticked without a connection, also for a lesson whose "attended" still waits on the phone
+- [x] Students with lessons left and none booked: a list of its own, whoever has waited longest first, with the last lesson and the phone number

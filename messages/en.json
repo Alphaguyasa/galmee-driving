@@ -115,14 +115,16 @@
       "owes": "Owes",
       "exam": "Exam",
       "finished": "Finished, owes",
-      "stopped": "Stopped"
+      "stopped": "Stopped",
+      "idle": "No next lesson"
     },
     "empty": {
       "all": "No students yet. Register your first student.",
       "owes": "Nobody owes money.",
       "exam": "No exams are booked.",
       "finished": "Nobody has finished the lessons and still owes money.",
-      "stopped": "Nobody has stopped the course."
+      "stopped": "Nobody has stopped the course.",
+      "idle": "Every student with lessons left has a next one booked."
     },
     "noMatch": "No student matches that search.",
     "lessonsDone": "{done} of {total} lessons done",
@@ -136,7 +138,9 @@
     "loadDemo": "Load demo students",
     "showAll": "Show all {count} students",
     "myCash": "Money I took today",
-    "stopped": "Stopped"
+    "stopped": "Stopped",
+    "lastLesson": "Last lesson {date}",
+    "noLessonYet": "No lesson yet, registered {date}"
   },
   "newStudent": {
     "title": "Register student",
@@ -356,7 +360,8 @@
       "hill_start": "Hill start",
       "parking": "Parking",
       "traffic": "Traffic"
-    }
+    },
+    "waiting": "Waiting on this phone, sent when the network is back."
   },
   "receipt": {
     "title": "Fee receipt {ref}",

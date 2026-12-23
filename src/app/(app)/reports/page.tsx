@@ -7,7 +7,6 @@ import { buttonVariants } from "@/components/ui/button";
 import { addisDay } from "@/lib/addis-time";
 import { cashDayStrings } from "@/lib/galmee/cash-day";
 import { cn } from "@/lib/utils";
-import { canCorrect } from "@/server/dal/corrections";
 import { getSession } from "@/server/dal/session";
 
 /** The owner's one-file copy of every record (served by /reports/export-all). */
@@ -41,7 +40,7 @@ export default async function ReportsPage() {
         <Wallet aria-hidden />
         {cashDayStrings(locale).link}
       </Link>
-      <ReportsView lang={locale} today={addisDay()} tenantName={tenant.name} hasCancellations={await canCorrect()} />
+      <ReportsView lang={locale} today={addisDay()} tenantName={tenant.name} />
       {profile.role === "owner" ? <ExportAll /> : null}
     </div>
   );

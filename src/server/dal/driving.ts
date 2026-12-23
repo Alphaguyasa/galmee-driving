@@ -7,6 +7,7 @@ import type { DocumentKind, Skill } from "@/server/validation";
 import { skillsGained, withSkills } from "@/lib/lesson-skills";
 import { balanceAfterPayment, type PaymentReceipt } from "@/lib/driving-receipt";
 import { phoneForms, phoneSearch } from "@/lib/phone";
+import { longestWaiting } from "@/lib/idle-students";
 import { readByIds, readPages } from "@/lib/read-pages";
 import { getCorrections } from "./corrections";
 import { SCAN_BUCKET } from "@/lib/document-scan";
@@ -43,9 +44,11 @@ export type StudentRow = {
   next_exam_kind: string | null;
   next_due_on: string | null;
   overdue: number;
+  /** Only in the list of students without a next lesson: the last one they came to. */
+  last_lesson_at?: string | null;
 };
 
-export type BoardFilter = "all" | "owes" | "finished" | "exam" | "stopped";
+export type BoardFilter = "all" | "idle" | "owes" | "finished" | "exam" | "stopped";
 const BOARD_LIMIT = 100;
 const MAX_STUDENTS = 10_000;
 
@@ -65,16 +68,25 @@ export async function listStudents(q: string, filter: BoardFilter, all = false):
     if (term) query = query.or(`student_name.ilike.%${term}%,student_phone.ilike.%${phone ?? term}%`);
     if (filter === "owes") query = query.gt("balance", 0).order("overdue", { ascending: false }).order("balance", { ascending: false });
     else if (filter === "finished") query = query.gt("balance", 0).order("balance", { ascending: false });
+    else if (filter === "idle") query = query.eq("status", "active").is("next_lesson_at", null).order("start_on");
     else if (filter === "exam") query = query.not("next_exam_on", "is", null).order("next_exam_on");
     else query = query.order("status").order("student_name");
     // The id last keeps pages from repeating or skipping students with the same name or balance.
     return query.order("id").range(from, to);
   };
   // "Finished, owes" compares two columns, which the API cannot do: every student who owes is read and sifted here.
-  if (all || filter === "finished") {
+  if (filter !== "idle" && (all || filter === "finished")) {
     const { rows } = await readPages(page, MAX_STUDENTS);
     const found = (rows as StudentRow[]).filter((s) => filter !== "finished" || s.status === "completed" || s.lessons_attended >= s.lessons_total);
     return { rows: all ? found : found.slice(0, BOARD_LIMIT), total: found.length };
+  }
+  if (filter === "idle") {
+    const { rows } = await readPages(page, MAX_STUDENTS);
+    const waiting = (rows as StudentRow[]).filter((s) => s.lessons_attended < s.lessons_total);
+    const lessons = await readByIds(waiting.map((s) => s.id), (some, from, to) =>
+      supabase.from("dr_lessons").select("id, enrollment_id, starts_at").in("enrollment_id", some).eq("status", "attended").order("id").range(from, to),
+    );
+    return { rows: longestWaiting(waiting, lessons), total: waiting.length };
   }
   const { data, error, count } = await page(0, BOARD_LIMIT - 1);
   if (error) throw error;
@@ -189,38 +201,30 @@ export async function getPaymentReceipt(paymentId: string, enrollmentId: string)
       Number(b.balance),
       { id: p.id, createdAt: p.created_at },
       (all.data ?? []).map((x) => ({ id: x.id, amount: Number(x.amount), createdAt: x.created_at })),
-      [...(corrections?.cancelled.values() ?? []), ...(corrections?.extras ?? [])],
+      [...corrections.cancelled.values(), ...corrections.extras],
     ),
-    cancelled: corrections?.cancelled.get(p.id) ?? null,
+    cancelled: corrections.cancelled.get(p.id) ?? null,
   };
 }
 
 export async function listLessonsForDay(day: string, instructor?: string, vehicle?: string): Promise<LessonRow[]> {
   const supabase = await createClient();
-  let q = supabase
-    .from("dr_lesson_board")
-    .select(LESSON_COLUMNS)
-    .gte("starts_at", addisInstant(day, "00:00"))
-    .lt("starts_at", addisInstant(addDays(day, 1), "00:00"))
-    .neq("status", "cancelled")
-    .order("starts_at")
-    .limit(200);
-  if (instructor) q = q.eq("instructor_id", instructor);
-  if (vehicle) q = q.eq("vehicle_id", vehicle);
-  const { data, error } = await q;
-  if (error) throw error;
-  const rows = data as Omit<LessonRow, "skills">[];
+  const { rows: found } = await readPages((from, to) => {
+    let q = supabase
+      .from("dr_lesson_board")
+      .select(LESSON_COLUMNS)
+      .gte("starts_at", addisInstant(day, "00:00"))
+      .lt("starts_at", addisInstant(addDays(day, 1), "00:00"))
+      .neq("status", "cancelled");
+    if (instructor) q = q.eq("instructor_id", instructor);
+    if (vehicle) q = q.eq("vehicle_id", vehicle);
+    return q.order("starts_at").order("id").range(from, to);
+  }, 5000);
+  const rows = found as Omit<LessonRow, "skills">[];
   const attended = rows.filter((l) => l.status === "attended").map((l) => l.id);
   if (attended.length === 0) return withSkills(rows, []);
-  const skills = await supabase.from("dr_lesson_skills").select("lesson_id, skill").in("lesson_id", attended);
-  if (skills.error) throw skills.error;
-  return withSkills(rows, skills.data);
-}
-
-export async function setLessonSkills(lesson: string, skills: Skill[]): Promise<Result<Skill[]>> {
-  const supabase = await createClient();
-  const { data, error } = await supabase.rpc("dr_set_lesson_skills", { p_lesson: lesson, p_skills: skills });
-  return error ? fail(error) : { ok: true, data: (data ?? []) as Skill[] };
+  const skills = await readByIds(attended, (some, from, to) => supabase.from("dr_lesson_skills").select("lesson_id, skill").in("lesson_id", some).order("id").range(from, to));
+  return withSkills(rows, skills);
 }
 
 export type ExamRow = {

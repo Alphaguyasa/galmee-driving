@@ -21,7 +21,6 @@ import {
   examResultSchema,
   formToObject,
   instructorSchema,
-  lessonSkillsSchema,
   toggleSchema,
   updateStudentSchema,
   vehicleSchema,
@@ -112,17 +111,6 @@ export async function bookLessonAction(_prev: ActionState, formData: FormData): 
   if (booked === 0) return { error: last ?? "generic" };
   refreshStudent(lesson.enrollment);
   return { done: true, lines: [t("seriesBooked", { count: booked }), ...refused] };
-}
-
-export async function lessonSkillsAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  await requireLogin();
-  const parsed = lessonSkillsSchema.safeParse({ lesson: formData.get("lesson"), skills: formData.getAll("skill") });
-  if (!parsed.success) return { error: "form" };
-  const result = await driving.setLessonSkills(parsed.data.lesson, parsed.data.skills);
-  if (!result.ok) return { error: result.error };
-  const enrollment = formData.get("enrollment");
-  if (typeof enrollment === "string") refreshStudent(enrollment);
-  return { done: true };
 }
 
 export async function addExamAction(_prev: ActionState, formData: FormData): Promise<ActionState> {

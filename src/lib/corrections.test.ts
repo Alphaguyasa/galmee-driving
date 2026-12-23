@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cancelledAsMoney, isMissing } from "./corrections";
+import { cancelledAsMoney } from "./corrections";
 import { balanceAfterPayment } from "./driving-receipt";
 import { cashDay } from "./galmee/cash-day";
 
@@ -30,13 +30,5 @@ describe("balance on a reprinted receipt", () => {
     const raised = [{ amount: 700, at: "2026-12-03T08:00:00Z" }, { amount: 800, at: "2026-12-04T08:00:00Z" }];
     expect(balanceAfterPayment(4100, { id: "a", createdAt: payments[0].createdAt }, payments, raised)).toBe(4000);
     expect(balanceAfterPayment(4100, { id: "c", createdAt: payments[2].createdAt }, payments, raised)).toBe(2600);
-  });
-});
-
-describe("isMissing", () => {
-  it("knows a database without the tables from a real failure", () => {
-    expect(isMissing({ code: "PGRST205" })).toBe(true);
-    expect(isMissing({ code: "42501" })).toBe(false);
-    expect(isMissing(null)).toBe(false);
   });
 });

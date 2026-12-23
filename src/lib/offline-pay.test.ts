@@ -2,7 +2,7 @@ import "fake-indexeddb/auto";
 import { describe, expect, it } from "vitest";
 import { createOfflineQueue } from "@/lib/galmee/offline-queue";
 import { createSyncEngine } from "@/lib/galmee/offline-sync";
-import { payRpcArgs, queuedAmount, QUEUEABLE_RPCS, toRpcArgs, waitingMark } from "./offline-pay";
+import { payRpcArgs, queuedAmount, QUEUEABLE_RPCS, toRpcArgs, waitingMark, waitingSkills } from "./offline-pay";
 
 const ENROLLMENT = "7c9e6679-7425-40de-944b-e07fc1f90ae7";
 const REF = "1b4e28ba-2fa1-41d2-883f-0016d3cca427";
@@ -64,5 +64,12 @@ describe("lesson marks", () => {
   it("shows the last mark that still waits for this lesson", () => {
     expect(waitingMark([entry("missed"), entry("attended"), entry("cancelled", "pending", "l2"), entry("cancelled", "dead")], "l1")).toBe("attended");
     expect(waitingMark([entry("attended", "dead")], "l1")).toBeNull();
+  });
+  it("keeps the skills last saved for a lesson, in teaching order", () => {
+    const skills = (p_skills: string[], state = "pending") => ({ rpc: "dr_set_lesson_skills", state, args: { p_lesson: "l1", p_skills, p_label: "Liya", p_client_ref: REF } });
+    expect(waitingSkills([skills(["gears"]), entry("attended"), skills(["parking", "mirrors", "flying"])], "l1")).toEqual(["mirrors", "parking"]);
+    expect(waitingSkills([skills([])], "l1")).toEqual([]);
+    expect(waitingSkills([skills(["gears"], "dead"), entry("attended")], "l1")).toBeNull();
+    expect(toRpcArgs("dr_set_lesson_skills", skills(["gears"]).args)).toEqual({ p_lesson: "l1", p_skills: ["gears"] });
   });
 });

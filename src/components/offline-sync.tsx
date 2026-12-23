@@ -24,6 +24,7 @@ export function OfflineSync({ role, className, replays = true }: { role: string;
   const t = useTranslations("sync");
   const tErr = useTranslations("errors");
   const tLessons = useTranslations("lessons");
+  const tSkills = useTranslations("skills");
   const router = useRouter();
   const [{ queue, engine }] = useState(getOffline);
   const [open, setOpen] = useState(false);
@@ -49,6 +50,8 @@ export function OfflineSync({ role, className, replays = true }: { role: string;
   const summarize = (e: QueueEntry) =>
     e.rpc === "dr_mark_lesson"
       ? t("queuedMark", { name: String(e.args.p_label ?? ""), status: tLessons(`status.${String(e.args.p_status)}`) })
+      : e.rpc === "dr_set_lesson_skills"
+      ? t("queuedMark", { name: String(e.args.p_label ?? ""), status: tSkills("title") })
       : t("queuedPayment", { amount: formatBirr(queuedAmount(e.args), locale) });
   const describeError = (message: string) => {
     const key = drivingErrorKey(message);

@@ -2,7 +2,6 @@
 
 import { useMemo } from "react";
 import { useTranslations } from "next-intl";
-import type { SupabaseClient } from "@supabase/supabase-js";
 import { ExportCsvButton } from "@/components/galmee/export-csv-button";
 import { ReportScreen } from "@/components/galmee/report-screen";
 import { SummaryPrintButton } from "@/components/galmee/summary-print-button";
@@ -27,7 +26,6 @@ import { createClient } from "@/lib/supabase/client";
 
 const fail = (message: string) => ({ data: null, error: { message } });
 
-type CancelRow = { id: string; enrollment_id: string; created_at: string; amount: number | string; method: string; reason: string };
 type Client = ReturnType<typeof createClient>;
 type Student = StudentName & { status: string };
 
@@ -60,7 +58,7 @@ function guarded(run: (range: Range, limit: number) => Promise<ReportRow[]>): So
  * session (RLS keeps them to this school); offline, the last loaded copy shows with a
  * "saved copy" badge.
  */
-export function ReportsView({ lang, today, tenantName, hasCancellations }: { lang: string; today: string; tenantName: string; /** Whether this database can cancel a payment. */ hasCancellations: boolean }) {
+export function ReportsView({ lang, today, tenantName }: { lang: string; today: string; tenantName: string }) {
   const tFix = useTranslations("corrections");
   const tm = useTranslations("methods");
   const fetcher = useMemo(() => {
@@ -87,16 +85,15 @@ export function ReportsView({ lang, today, tenantName, hasCancellations }: { lan
           limit,
         );
         // A cancelled payment is taken out again on the day it was cancelled, on a line of its own.
-        const { rows: cancelled } = hasCancellations
-          ? await readPages<CancelRow>(async (a, b) => {
-              const { data, error } = await (supabase as unknown as SupabaseClient)
-                .from("dr_payment_cancellations")
-                .select("id, enrollment_id, created_at, amount, method, reason")
-                .gte("created_at", range.from).lt("created_at", range.to)
-                .order("created_at").order("id").range(a, b);
-              return { data: data as CancelRow[] | null, error };
-            }, limit)
-          : { rows: [] };
+        const { rows: cancelled } = await readPages(
+          (a, b) =>
+            supabase
+              .from("dr_payment_cancellations")
+              .select("id, enrollment_id, created_at, amount, method, reason")
+              .gte("created_at", range.from).lt("created_at", range.to)
+              .order("created_at").order("id").range(a, b),
+          limit,
+        );
         const all = [...rows, ...cancelled.map((c) => ({ ...c, amount: -Number(c.amount), reference: `${tFix("cancelled")}: ${c.reason}` }))].sort((a, b) => a.created_at.localeCompare(b.created_at));
         const names = await studentNames(supabase, all.map((r) => r.enrollment_id));
         return all.map((r) => collectionRow(r, names, (m) => (tm.has(m) ? tm(m) : m)));
@@ -148,7 +145,7 @@ export function ReportsView({ lang, today, tenantName, hasCancellations }: { lan
       }),
     };
     return createReportFetcher(runnerClient(runners));
-  }, [tm, tFix, hasCancellations]);
+  }, [tm, tFix]);
 
   return (
     <ReportScreen

@@ -1,25 +1,14 @@
 import "server-only";
-import { cache } from "react";
-import type { SupabaseClient } from "@supabase/supabase-js";
 import { drivingErrorKey } from "@/lib/driving-errors";
-import { isMissing, type Cancellation } from "@/lib/corrections";
+import { type Cancellation } from "@/lib/corrections";
 import { readByIds, readPages } from "@/lib/read-pages";
+import type { Database } from "@/lib/database.types";
 import { createClient } from "@/lib/supabase/server";
 import type { Result } from "./driving";
 
-// Not in the generated types until the tables are on the live database.
-const untyped = async () => (await createClient()) as unknown as SupabaseClient;
-
 const CANCEL_COLUMNS = "payment_id, enrollment_id, amount, method, reason, created_at";
-type CancelRow = { payment_id: string; enrollment_id: string; amount: number | string; method: string; reason: string; created_at: string };
+type CancelRow = { payment_id: string; enrollment_id: string; amount: number; method: string; reason: string; created_at: string };
 const toCancellation = (r: CancelRow): Cancellation => ({ paymentId: r.payment_id, enrollmentId: r.enrollment_id, amount: Number(r.amount), method: r.method, reason: r.reason, at: r.created_at });
-
-/** Whether this database can cancel payments, move exams, stop students and sell extra lessons. */
-export const canCorrect = cache(async (): Promise<boolean> => {
-  const { error } = await (await untyped()).from("dr_payment_cancellations").select("id").limit(1);
-  if (error && !isMissing(error)) throw new Error(error.message);
-  return !error;
-});
 
 export type StudentCorrections = {
   cancelled: Map<string, Cancellation>;
@@ -27,10 +16,9 @@ export type StudentCorrections = {
   stopped: { at: string; reason: string } | null;
 };
 
-/** What was corrected on this student; null while the database cannot do it yet. */
-export async function getCorrections(enrollment: string): Promise<StudentCorrections | null> {
-  if (!(await canCorrect())) return null;
-  const db = await untyped();
+/** What was corrected on this student. */
+export async function getCorrections(enrollment: string): Promise<StudentCorrections> {
+  const db = await createClient();
   const [cancelled, extras, state] = await Promise.all([
     db.from("dr_payment_cancellations").select(CANCEL_COLUMNS).eq("enrollment_id", enrollment),
     db.from("dr_extra_lessons").select("id, lessons, amount, created_at").eq("enrollment_id", enrollment).order("created_at"),
@@ -38,30 +26,28 @@ export async function getCorrections(enrollment: string): Promise<StudentCorrect
   ]);
   for (const r of [cancelled, extras, state]) if (r.error) throw new Error(r.error.message);
   return {
-    cancelled: new Map(((cancelled.data ?? []) as CancelRow[]).map((r) => [r.payment_id, toCancellation(r)])),
-    extras: ((extras.data ?? []) as { id: string; lessons: number; amount: number | string; created_at: string }[]).map((x) => ({ id: x.id, lessons: x.lessons, amount: Number(x.amount), at: x.created_at })),
-    stopped: state.data?.stopped_at ? { at: state.data.stopped_at as string, reason: (state.data.stop_reason as string | null) ?? "" } : null,
+    cancelled: new Map((cancelled.data ?? []).map((r) => [r.payment_id, toCancellation(r)])),
+    extras: (extras.data ?? []).map((x) => ({ id: x.id, lessons: x.lessons, amount: Number(x.amount), at: x.created_at })),
+    stopped: state.data?.stopped_at ? { at: state.data.stopped_at, reason: state.data.stop_reason ?? "" } : null,
   };
 }
 
-/** Cancellations made in [from, to), with who had recorded each payment. Empty while the database cannot cancel yet. */
+/** Cancellations made in [from, to), with who had recorded each payment. */
 export async function listCancellations(from: string, to: string): Promise<{ rows: Cancellation[]; recordedBy: Map<string, string | null> }> {
-  if (!(await canCorrect())) return { rows: [], recordedBy: new Map() };
-  const db = await untyped();
-  const { rows } = await readPages<CancelRow>(
-    async (a, b) => {
-      const { data, error } = await db.from("dr_payment_cancellations").select(CANCEL_COLUMNS).gte("created_at", from).lt("created_at", to).order("created_at").order("payment_id").range(a, b);
-      return { data: data as CancelRow[] | null, error };
-    },
+  const supabase = await createClient();
+  const { rows } = await readPages(
+    (a, b) => supabase.from("dr_payment_cancellations").select(CANCEL_COLUMNS).gte("created_at", from).lt("created_at", to).order("created_at").order("payment_id").range(a, b),
     20_000,
   );
-  const supabase = await createClient();
   const payments = await readByIds(rows.map((r) => r.payment_id), (some, a, b) => supabase.from("dr_payments").select("id, created_by").in("id", some).order("id").range(a, b));
   return { rows: rows.map(toCancellation), recordedBy: new Map(payments.map((p) => [p.id, p.created_by])) };
 }
 
-async function call(fn: string, args: Record<string, unknown>): Promise<Result> {
-  const { error } = await (await untyped()).rpc(fn, args);
+type Fns = Database["public"]["Functions"];
+
+/** `fn` is checked against the database's functions; arguments stay loose because SQL nulls are typed as optional. */
+async function call(fn: keyof Fns, args: Record<string, unknown>): Promise<Result> {
+  const { error } = await (await createClient()).rpc(fn, args as never);
   return error ? { ok: false, error: drivingErrorKey(error.message) } : { ok: true, data: undefined };
 }
 
