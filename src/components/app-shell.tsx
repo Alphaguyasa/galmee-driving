@@ -1,13 +1,10 @@
 import { getTranslations } from "next-intl/server";
-import { LogOut } from "lucide-react";
 import { AppNav } from "@/components/app-nav";
 import { OfflineBanner } from "@/components/galmee/offline-banner";
 import { OfflineSync } from "@/components/offline-sync";
 import { LanguageSwitcher } from "@/components/language-switcher";
-import { LogoutForm } from "@/components/logout-form";
-import { PageWarmup } from "@/components/page-warmup";
+import { LogoutButton } from "@/components/logout-button";
 import { Logo } from "@/components/logo";
-import { Button } from "@/components/ui/button";
 import { ThemeSetting } from "@/components/galmee/theme-setting";
 
 type ShellProps = {
@@ -41,7 +38,7 @@ function TenantBadge({
 }
 
 export async function AppShell({ tenantName, logoUrl, userName, roleLabel, role, canManage, notice, children }: ShellProps) {
-  const [t, tCommon] = await Promise.all([getTranslations("auth"), getTranslations("common")]);
+  const tCommon = await getTranslations("common");
   return (
     <div className="min-h-dvh md:grid md:grid-cols-[17rem_1fr] print:block">
       <a
@@ -61,12 +58,7 @@ export async function AppShell({ tenantName, logoUrl, userName, roleLabel, role,
           </div>
           <LanguageSwitcher />
           <ThemeSetting />
-          <LogoutForm>
-            <Button variant="outline" size="sm" className="w-full">
-              <LogOut aria-hidden />
-              {t("logout")}
-            </Button>
-          </LogoutForm>
+          <LogoutButton variant="side" />
         </div>
       </aside>
 
@@ -76,21 +68,11 @@ export async function AppShell({ tenantName, logoUrl, userName, roleLabel, role,
           <div className="flex items-center gap-1">
             <OfflineSync role={role} className="bg-card text-foreground data-[sync=synced]:hidden" />
             <LanguageSwitcher inverse />
-            <LogoutForm>
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label={t("logout")}
-                className="text-primary-foreground hover:bg-white/15 hover:text-primary-foreground"
-              >
-                <LogOut aria-hidden />
-              </Button>
-            </LogoutForm>
+            <LogoutButton variant="header" />
           </div>
         </header>
         <OfflineBanner label={tCommon("offline")} className="print:hidden" />
         <div className="print:hidden">{notice}</div>
-        <PageWarmup />
         <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 pt-4 pb-24 md:p-8 print:m-0 print:p-0">{children}</main>
       </div>
 
