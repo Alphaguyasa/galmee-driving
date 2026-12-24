@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { ChevronLeft } from "lucide-react";
+import { PaperLang } from "@/components/driving/paper-lang";
 import { PrintButton } from "@/components/driving/print-button";
-import type { Locale } from "@/i18n/config";
 import { addisDay } from "@/lib/addis-time";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
+import { getPaperLocale } from "@/lib/paper-locale";
 import { getCourseOf, getStudent } from "@/server/dal/driving";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
@@ -15,13 +16,14 @@ import { uuidParam } from "@/server/validation";
 export default async function AgreementPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!uuidParam.safeParse(id).success) notFound();
-  const [{ tenant }, card, course, t, tTraining, locale] = await Promise.all([
+  const locale = await getPaperLocale();
+  const [{ tenant }, card, course, screen, t, tTraining] = await Promise.all([
     getSession(),
     getStudent(id),
     getCourseOf(id),
     getTranslations("agreement"),
-    getTranslations("training"),
-    getLocale() as Promise<Locale>,
+    getTranslations({ locale, namespace: "agreement" }),
+    getTranslations({ locale, namespace: "training" }),
   ]);
   if (!card) notFound();
   const s = card.student;
@@ -46,7 +48,8 @@ export default async function AgreementPage({ params }: { params: Promise<{ id: 
         <ChevronLeft className="size-4" aria-hidden />
         {s.student_name}
       </Link>
-      <article className="grid gap-5 rounded-md border bg-card p-4 md:p-8 print:border-0 print:p-10">
+      <PaperLang lang={locale} />
+      <article lang={locale} className="grid gap-5 rounded-md border bg-card p-4 md:p-8 print:border-0 print:p-10">
         <header className="flex flex-wrap items-baseline justify-between gap-2 border-b pb-3">
           <p className="text-xl font-bold break-words">{tenant.name}</p>
           <p className="num text-sm">{date(addisDay())}</p>
@@ -83,7 +86,7 @@ export default async function AgreementPage({ params }: { params: Promise<{ id: 
         ) : null}
         <section className="grid gap-2" aria-labelledby="rules">
           <h2 id="rules" className="font-bold">{t("rules")}</h2>
-          <p className="text-sm text-muted-foreground print:hidden">{t("rulesHint")}</p>
+          <p className="text-sm text-muted-foreground print:hidden">{screen("rulesHint")}</p>
           <ol className="ms-5 grid list-decimal gap-1.5 text-sm">
             {(["time", "tell", "papers", "pay", "licence"] as const).map((k) => (
               <li key={k} className="has-[input:not(:checked)]:text-muted-foreground has-[input:not(:checked)]:print:hidden">
@@ -105,7 +108,7 @@ export default async function AgreementPage({ params }: { params: Promise<{ id: 
           <p className="border-t border-foreground pt-1 text-sm">{t("signSchool")}</p>
         </div>
       </article>
-      <PrintButton label={t("print")} />
+      <PrintButton label={screen("print")} />
     </div>
   );
 }

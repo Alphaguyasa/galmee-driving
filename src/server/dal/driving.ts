@@ -423,6 +423,34 @@ export async function addVehicle(plate: string, label?: string): Promise<Result>
   return error ? fail(error) : { ok: true, data: undefined };
 }
 
+/** RLS hides the row from staff: no error, nothing updated. */
+const edited = (res: { data: unknown[] | null; error: Parameters<typeof fail>[0] | null }, taken: string): Result => {
+  if (res.error) return (res.error as { code?: string }).code === "23505" ? { ok: false, error: taken } : fail(res.error);
+  return res.data?.length === 1 ? { ok: true, data: undefined } : { ok: false, error: "not_allowed" };
+};
+
+export async function editCourse(id: string, input: { name: string; licenceClass?: string; lessonsTotal: number; lessonMinutes: number; fee: number }): Promise<Result> {
+  const supabase = await createClient();
+  return edited(
+    await supabase
+      .from("dr_courses")
+      .update({ name: input.name, licence_class: input.licenceClass ?? null, lessons_total: input.lessonsTotal, lesson_minutes: input.lessonMinutes, fee: input.fee })
+      .eq("id", id)
+      .select("id"),
+    "name_taken",
+  );
+}
+
+export async function editInstructor(id: string, name: string, phone?: string): Promise<Result> {
+  const supabase = await createClient();
+  return edited(await supabase.from("dr_instructors").update({ name, phone: phone ?? null }).eq("id", id).select("id"), "name_taken");
+}
+
+export async function editVehicle(id: string, plate: string, label?: string): Promise<Result> {
+  const supabase = await createClient();
+  return edited(await supabase.from("dr_vehicles").update({ plate: plate.toUpperCase(), label: label ?? null }).eq("id", id).select("id"), "plate_taken");
+}
+
 export async function setActive(table: "dr_courses" | "dr_instructors" | "dr_vehicles", id: string, active: boolean): Promise<Result> {
   const supabase = await createClient();
   const { data, error } = await supabase.from(table).update({ active }).eq("id", id).select("id");

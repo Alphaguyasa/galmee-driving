@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { ChevronLeft } from "lucide-react";
+import { PaperLang } from "@/components/driving/paper-lang";
 import { PrintButton } from "@/components/driving/print-button";
-import type { Locale } from "@/i18n/config";
 import { addisDay } from "@/lib/addis-time";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
+import { getPaperLocale } from "@/lib/paper-locale";
 import { getCourseOf, getStudent } from "@/server/dal/driving";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
@@ -16,12 +17,13 @@ export default async function TrainingLetterPage({ params }: { params: Promise<{
   if (!uuidParam.safeParse(id).success) notFound();
   const { profile, tenant } = await getSession();
   if (profile.role === "staff") redirect(`/students/${id}`);
-  const [card, course, t, tExams, locale] = await Promise.all([
+  const locale = await getPaperLocale();
+  const [card, course, screen, t, tExams] = await Promise.all([
     getStudent(id),
     getCourseOf(id),
     getTranslations("training"),
-    getTranslations("exams"),
-    getLocale() as Promise<Locale>,
+    getTranslations({ locale, namespace: "training" }),
+    getTranslations({ locale, namespace: "exams" }),
   ]);
   // Nothing to confirm before the first lesson.
   if (!card || card.student.lessons_attended === 0) notFound();
@@ -47,7 +49,8 @@ export default async function TrainingLetterPage({ params }: { params: Promise<{
         <ChevronLeft className="size-4" aria-hidden />
         {s.student_name}
       </Link>
-      <article className="grid gap-6 rounded-md border bg-card p-4 md:p-8 print:border-0 print:p-14">
+      <PaperLang lang={locale} />
+      <article lang={locale} className="grid gap-6 rounded-md border bg-card p-4 md:p-8 print:border-0 print:p-14">
         <header className="flex flex-wrap items-baseline justify-between gap-2 border-b pb-3">
           <p className="text-xl font-bold break-words">{tenant.name}</p>
           <p className="num text-sm">{date(addisDay())}</p>
@@ -68,7 +71,7 @@ export default async function TrainingLetterPage({ params }: { params: Promise<{
           <p className="border-t border-foreground pt-1 text-sm">{t("stamp")}</p>
         </div>
       </article>
-      <PrintButton label={t("print")} />
+      <PrintButton label={screen("print")} />
     </div>
   );
 }

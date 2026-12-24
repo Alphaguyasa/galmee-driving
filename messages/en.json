@@ -22,7 +22,8 @@
     "retry": "Try again",
     "today": "Today",
     "skipToContent": "Skip to content",
-    "dayFrom": "Pick {date} or later."
+    "dayFrom": "Pick {date} or later.",
+    "studentLanguage": "Language of the student"
   },
   "auth": {
     "loginTitle": "Log in",
@@ -363,7 +364,11 @@
       "generic": "Could not save. Try again."
     },
     "examListLink": "What the office asks for before an exam",
-    "remindersLink": "SMS reminders for students"
+    "remindersLink": "SMS reminders for students",
+    "change": "Change",
+    "saveChange": "Save the change",
+    "changed": "Changed.",
+    "courseChangeHint": "Students who are already enrolled keep the fee and the lessons they signed for."
   },
   "skills": {
     "title": "Skills shown",

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { CheckCircle2 } from "lucide-react";
 import { cancelPaymentAction } from "@/actions/corrections";
+import { PaperLang } from "@/components/driving/paper-lang";
 import { ReasonForm } from "@/components/driving/reason-form";
 import { ReceiptWidthToggle, receiptWidthParam } from "@/components/driving/receipt-width-toggle";
 import { PrintReceiptButton } from "@/components/galmee/print-receipt-button";
@@ -12,6 +13,7 @@ import type { Locale } from "@/i18n/config";
 import { CANCEL_REASONS } from "@/lib/corrections";
 import { feeReceiptData, paymentRef } from "@/lib/driving-receipt";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
+import { getPaperLocale } from "@/lib/paper-locale";
 import { getPaymentReceipt } from "@/server/dal/driving";
 import { formatBirr } from "@/lib/money";
 import { getSession } from "@/server/dal/session";
@@ -30,10 +32,9 @@ export default async function PaymentReceiptPage({
   if (!uuidParam.safeParse(id).success || !uuidParam.safeParse(paymentId).success) notFound();
   const width = receiptWidthParam(sp.w);
 
-  const [{ tenant, profile }, t, tStudent, tFix, locale, payment] = await Promise.all([
+  const [{ tenant, profile }, t, tFix, locale, payment] = await Promise.all([
     getSession(),
     getTranslations("receipt"),
-    getTranslations("student"),
     getTranslations("corrections"),
     getLocale() as Promise<Locale>,
     getPaymentReceipt(paymentId, id),
@@ -41,19 +42,23 @@ export default async function PaymentReceiptPage({
   if (!payment) notFound();
   const mayCancel = profile.role !== "staff" && !payment.cancelled;
 
+  const paperLang = await getPaperLocale();
+  const [p, pStudent, pFix] = await Promise.all([
+    getTranslations({ locale: paperLang, namespace: "receipt" }), getTranslations({ locale: paperLang, namespace: "student" }), getTranslations({ locale: paperLang, namespace: "corrections" }),
+  ]);
   const data = feeReceiptData(payment, {
     tenant: { name: tenant.name },
-    lang: locale,
-    ethDate: formatEthiopianDate(payment.createdAt, locale),
-    lineLabel: t("lineLabel"),
-    footer: payment.cancelled ? tFix("cancelled") : payment.balanceAfter <= 0 ? t("settled") : undefined,
+    lang: paperLang,
+    ethDate: formatEthiopianDate(payment.createdAt, paperLang),
+    lineLabel: p("lineLabel"),
+    footer: payment.cancelled ? pFix("cancelled") : payment.balanceAfter <= 0 ? p("settled") : undefined,
   });
   const text = [
-    `${tenant.name}, ${formatEthiopianDate(payment.createdAt, locale)}`,
+    `${tenant.name}, ${formatEthiopianDate(payment.createdAt, paperLang)}`,
     payment.studentName,
-    `${t("lineLabel")}: ${payment.courseName}`,
-    `${tStudent("paid")}: ${formatBirr(payment.amount, locale)}`,
-    payment.balanceAfter > 0 ? `${tStudent("balance")}: ${formatBirr(payment.balanceAfter, locale)}` : t("settled"),
+    `${p("lineLabel")}: ${payment.courseName}`,
+    `${pStudent("paid")}: ${formatBirr(payment.amount, paperLang)}`,
+    payment.balanceAfter > 0 ? `${pStudent("balance")}: ${formatBirr(payment.balanceAfter, paperLang)}` : p("settled"),
     paymentRef(payment.id),
   ].join("\n");
   const href = `/students/${payment.enrollmentId}/payments/${payment.id}`;
@@ -82,7 +87,8 @@ export default async function PaymentReceiptPage({
       ) : null}
       <h1 className="sr-only">{t("title", { ref: paymentRef(payment.id) })}</h1>
       <ReceiptWidthToggle href={href} width={width} label={t("widthLabel")} labels={{ 58: t("width58"), 80: t("width80") }} />
-      <div className="overflow-x-auto print:overflow-visible">
+      <PaperLang lang={paperLang} />
+      <div lang={paperLang} className="overflow-x-auto print:overflow-visible">
         <Receipt data={data} width={width} id={RECEIPT_ID} className="mx-0" />
       </div>
       {payment.reference ? (

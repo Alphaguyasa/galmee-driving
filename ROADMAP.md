@@ -171,3 +171,8 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 - [x] Expenses, what the owner took, what went to the bank and change put in are written down when they happen; a wrong one is struck out with a reason; expenses of the month by kind for owner and manager
 - [x] The cash of the day takes them off in one figure and says how it was worked out, per person too, also on the printed closing sheet; everybody who only sees their own money sees their own moves
 - [x] In the Excel export
+
+## M-desk2: put right what was typed wrong, and moving lessons
+
+- [x] A course, an instructor or a car typed wrong can be corrected (name, class, lessons, minutes, fee, phone, plate); students who are enrolled keep what they signed for
+- [x] Receipt, agreement, training letter and the list of lessons in the student's language, whatever the screen is in; the phone remembers the choice

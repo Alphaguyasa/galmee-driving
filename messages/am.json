@@ -22,7 +22,8 @@
     "retry": "እንደገና ይሞክሩ",
     "today": "ዛሬ",
     "skipToContent": "ወደ ይዘቱ ይዝለሉ",
-    "dayFrom": "{date} ወይም ከዚያ በኋላ ይምረጡ።"
+    "dayFrom": "{date} ወይም ከዚያ በኋላ ይምረጡ።",
+    "studentLanguage": "የተማሪው ቋንቋ"
   },
   "auth": {
     "loginTitle": "ይግቡ",
@@ -363,7 +364,11 @@
       "generic": "ማስቀመጥ አልተቻለም። እንደገና ይሞክሩ።"
     },
     "examListLink": "ከፈተና በፊት ቢሮው የሚጠይቀው",
-    "remindersLink": "ለተማሪዎች የSMS ማስታወሻ"
+    "remindersLink": "ለተማሪዎች የSMS ማስታወሻ",
+    "change": "ቀይር",
+    "saveChange": "ለውጡን አስቀምጥ",
+    "changed": "ተቀይሯል።",
+    "courseChangeHint": "አስቀድመው የተመዘገቡ ተማሪዎች የተስማሙበት ክፍያና የትምህርት ብዛት አይቀየርም።"
   },
   "skills": {
     "title": "የታዩ ችሎታዎች",

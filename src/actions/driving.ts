@@ -23,6 +23,7 @@ import {
   instructorSchema,
   toggleSchema,
   updateStudentSchema,
+  uuidParam,
   vehicleSchema,
 } from "@/server/validation";
 
@@ -189,6 +190,43 @@ export async function addVehicleAction(_prev: ActionState, formData: FormData): 
   const result = await driving.addVehicle(parsed.data.plate, parsed.data.label);
   if (!result.ok) return { error: result.error };
   revalidatePath("/settings");
+  return { done: true };
+}
+
+/** Something typed wrong when it was added, or a new price. Students who are enrolled keep the fee and lessons they signed for. */
+export async function editCourseAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  await requireLogin();
+  if (!(await requireManager())) return { error: "not_allowed" };
+  const id = uuidParam.safeParse(formData.get("id"));
+  const parsed = courseSchema.safeParse(formToObject(formData, ["name", "licenceClass", "lessonsTotal", "lessonMinutes", "fee"]));
+  if (!id.success || !parsed.success) return { error: "form" };
+  const result = await driving.editCourse(id.data, parsed.data);
+  if (!result.ok) return { error: result.error };
+  revalidatePath("/", "layout");
+  return { done: true };
+}
+
+export async function editInstructorAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  await requireLogin();
+  if (!(await requireManager())) return { error: "not_allowed" };
+  const id = uuidParam.safeParse(formData.get("id"));
+  const parsed = instructorSchema.safeParse(formToObject(formData, ["name", "phone"]));
+  if (!id.success || !parsed.success) return { error: parsed.error?.issues[0]?.path[0] === "phone" ? "phone" : "form" };
+  const result = await driving.editInstructor(id.data, parsed.data.name, parsed.data.phone);
+  if (!result.ok) return { error: result.error };
+  revalidatePath("/", "layout");
+  return { done: true };
+}
+
+export async function editVehicleAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  await requireLogin();
+  if (!(await requireManager())) return { error: "not_allowed" };
+  const id = uuidParam.safeParse(formData.get("id"));
+  const parsed = vehicleSchema.safeParse(formToObject(formData, ["plate", "label"]));
+  if (!id.success || !parsed.success) return { error: "form" };
+  const result = await driving.editVehicle(id.data, parsed.data.plate, parsed.data.label);
+  if (!result.ok) return { error: result.error };
+  revalidatePath("/", "layout");
   return { done: true };
 }
 

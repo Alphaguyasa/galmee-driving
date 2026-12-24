@@ -25,6 +25,7 @@ import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
 import { addDays, addisDay, addisTime } from "@/lib/addis-time";
 import { STOP_REASONS } from "@/lib/corrections";
+import { getPaperLocale } from "@/lib/paper-locale";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
 import { cn } from "@/lib/utils";
@@ -36,6 +37,7 @@ import { getCorrections } from "@/server/dal/corrections";
 import { getStudent, listInstructors, listVehicles } from "@/server/dal/driving";
 import { listStudentReminders } from "@/server/dal/reminders";
 import { getSession } from "@/server/dal/session";
+import { PaperLang } from "@/components/driving/paper-lang";
 import { SendText } from "@/components/galmee/send-text";
 import { saidTime } from "@/lib/galmee/phone-messages";
 import { ShareTextButton } from "@/components/galmee/share-text-button";
@@ -95,7 +97,9 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
   const now = Date.now();
   // The booked lessons as a list the student can keep on the phone.
   const coming = lessons.filter((l) => l.status === "scheduled" && Date.parse(l.starts_at) > now).sort((a, b) => a.starts_at.localeCompare(b.starts_at));
-  const comingText = [t("lessonsText", { school: session.tenant.name, name: s.student_name }), ...coming.map((l) => `${date(addisDay(l.starts_at))}, ${saidTime(addisTime(l.starts_at), locale)}, ${l.instructor_name}`)].join("\n");
+  const paperLang = await getPaperLocale();
+  const p = await getTranslations({ locale: paperLang, namespace: "student" });
+  const comingText = [p("lessonsText", { school: session.tenant.name, name: s.student_name }), ...coming.map((l) => `${formatEthiopianDate(addisDay(l.starts_at), paperLang)}, ${saidTime(addisTime(l.starts_at), paperLang)}, ${l.instructor_name}`)].join("\n");
 
   return (
     <div className="grid max-w-2xl gap-6">
@@ -270,6 +274,7 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
           <details className="rounded-md border bg-card px-3">
             <summary className="flex min-h-12 cursor-pointer items-center font-semibold">{t("sendLessons", { count: coming.length })}</summary>
             <p className="border-t pt-3 text-sm break-words whitespace-pre-line text-muted-foreground">{comingText}</p>
+            <PaperLang lang={paperLang} />
             <SendText phone={s.student_phone} text={comingText} lang={locale} />
           </details>
         ) : null}

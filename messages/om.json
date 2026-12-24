@@ -22,7 +22,8 @@
     "retry": "Irra deebi'ii yaali",
     "today": "Har'a",
     "skipToContent": "Gara qabiyyeetti darbi",
-    "dayFrom": "{date} ykn sana booda filadhu."
+    "dayFrom": "{date} ykn sana booda filadhu.",
+    "studentLanguage": "Afaan barataa"
   },
   "auth": {
     "loginTitle": "Seeni",
@@ -363,7 +364,11 @@
       "generic": "Olkaa'uun hin danda'amne. Irra deebi'aa yaalaa."
     },
     "examListLink": "Qormaata dura waan waajjirri gaafatu",
-    "remindersLink": "Yaadachiisa SMS barattootaaf"
+    "remindersLink": "Yaadachiisa SMS barattootaaf",
+    "change": "Jijjiiri",
+    "saveChange": "Jijjiirama olkaa'i",
+    "changed": "Jijjiirameera.",
+    "courseChangeHint": "Barattoonni duraan galmaa'an kaffaltii fi baay'ina barnootaa irratti walii galan sana qabatu."
   },
   "skills": {
     "title": "Dandeettii mul'atan",
