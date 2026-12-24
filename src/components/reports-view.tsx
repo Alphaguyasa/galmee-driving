@@ -149,6 +149,7 @@ export function ReportsView({ lang, today, tenantName }: { lang: string; today: 
 
   return (
     <ReportScreen
+      business={tenantName}
       defs={DRIVING_REPORTS}
       lang={lang}
       today={today}

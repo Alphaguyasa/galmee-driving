@@ -32,9 +32,9 @@ export default async function ReportsPage() {
   if (profile.role === "staff") redirect("/");
   return (
     <div className="grid max-w-5xl grid-cols-[minmax(0,1fr)] gap-4">
-      <div className="grid gap-1">
+      <div className="grid gap-1 print:hidden">
         <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
-        <p className="text-muted-foreground print:hidden">{t("intro")}</p>
+        <p className="text-muted-foreground">{t("intro")}</p>
       </div>
       <div className="flex flex-wrap gap-2 print:hidden">
         <Link href="/reports/cash" prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-11 whitespace-normal")}>
