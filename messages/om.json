@@ -446,7 +446,10 @@
       "instructors": "Leenjistoota",
       "vehicles": "Konkolaataawwan",
       "examChecks": "Mirkaneessa qormaataa",
-      "requirements": "Tarree qormaataa"
+      "requirements": "Tarree qormaataa",
+      "extraLessons": "Barnoota dabalataa",
+      "replans": "Irra deebiin waliigalame",
+      "lessonMoves": "Barnoota jijjiirame"
     },
     "col": {
       "id": "Eenyummaa",
@@ -495,7 +498,19 @@
       "nameOm": "Maqaa (Afaan Oromoo)",
       "checkedAgainst": "Kan ittiin mirkanaa'u",
       "cancelledAt": "Kan haqame",
-      "cancelReason": "Sababa haquu"
+      "cancelReason": "Sababa haquu",
+      "stoppedAt": "Guyyaa dhaabe",
+      "stopReason": "Sababa dhaabe",
+      "oldParts": "Kutaalee duraanii",
+      "newParts": "Kutaalee haaraa",
+      "discount": "Hir'ina gatii (birrii)",
+      "discountReason": "Sababa hir'ina gatii",
+      "oldStart": "Yeroo duraanii",
+      "newStart": "Yeroo haaraa",
+      "oldInstructor": "Leenjisaa duraanii",
+      "newInstructor": "Leenjisaa haaraa",
+      "oldVehicle": "Konkolaataa duraanii",
+      "newVehicle": "Konkolaataa haaraa"
     },
     "about": {
       "field": "Wanta",

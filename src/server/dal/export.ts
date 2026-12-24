@@ -21,11 +21,14 @@ type Table =
   | "dr_exams"
   | "dr_documents"
   | "dr_exam_requirements"
-  | "dr_exam_checks";
+  | "dr_exam_checks"
+  | "dr_extra_lessons"
+  | "dr_lesson_moves"
+  | "dr_replans";
 
 type Query = {
   order(column: string): Query;
-  range(from: number, to: number): PromiseLike<{ data: unknown[] | null; error: { message: string } | null }>;
+  range(from: number, to: number): PromiseLike<{ data: unknown[] | null; error: { message: string; code?: string } | null }>;
 };
 
 export type ExportTable = { rows: Record<string, unknown>[]; truncated: boolean };
@@ -46,6 +49,10 @@ export type TenantExportDTO = {
   documents: ExportTable;
   requirements: ExportTable;
   examChecks: ExportTable;
+  extraLessons: ExportTable;
+  /** Null while the database does not have them yet. */
+  lessonMoves: ExportTable | null;
+  replans: ExportTable | null;
 };
 
 export type ExportResult = { ok: true; data: TenantExportDTO } | { ok: false; code: "forbidden" | "generic" };
@@ -60,6 +67,13 @@ export async function exportTenantData(): Promise<ExportResult> {
   if (session.profile.role !== "owner") return { ok: false, code: "forbidden" };
   // Read-only, column lists fixed in this file; a loose builder type covers every table alike.
   const db = (await createClient()) as unknown as { from(table: Table): { select(columns: string): Query } };
+
+  /** For tables that are newer than some databases: null when the table is unknown there. */
+  async function readNewer(table: Table, columns: string, order: string): Promise<ExportTable | null> {
+    const { error } = await db.from(table).select("id").order("id").range(0, 0);
+    if (error?.code === "PGRST205" || error?.code === "42P01") return null;
+    return readAll(table, columns, order);
+  }
 
   async function readAll(table: Table, columns: string, order: string): Promise<ExportTable> {
     // A unique last sort key keeps pages from repeating or skipping rows.
@@ -81,7 +95,7 @@ export async function exportTenantData(): Promise<ExportResult> {
   }
 
   try {
-    const [staff, customers, courses, instructors, vehicles, enrollments, payments, installments, lessons, skills, exams, documents, requirements, examChecks] =
+    const [staff, customers, courses, instructors, vehicles, enrollments, payments, installments, lessons, skills, exams, documents, requirements, examChecks, extraLessons, lessonMoves, replans] =
       await Promise.all([
         readAll("profiles", "user_id, full_name", "user_id"),
         readAll("customers", "id, name, phone", "id"),
@@ -90,7 +104,7 @@ export async function exportTenantData(): Promise<ExportResult> {
         readAll("dr_vehicles", "id, plate, label, active, created_at", "created_at"),
         readAll(
           "dr_enrollments",
-          "id, customer_id, course_id, national_id, birth_on, start_on, fee, lessons_total, paid_total, balance, status, created_by, created_at",
+          "id, customer_id, course_id, national_id, birth_on, start_on, fee, lessons_total, paid_total, balance, status, stopped_at, stop_reason, created_by, created_at",
           "created_at",
         ),
         readAll("dr_payments", "id, enrollment_id, amount, method, reference, created_by, created_at, client_ref", "created_at"),
@@ -101,6 +115,9 @@ export async function exportTenantData(): Promise<ExportResult> {
         readAll("dr_documents", "id, enrollment_id, kind, received_at, received_by", "received_at"),
         readAll("dr_exam_requirements", "id, name, name_am, name_om, kind, document_kind, computed_rule, sort, active, created_at", "sort"),
         readAll("dr_exam_checks", "id, exam_id, requirement_id, state, note, checked_by, updated_at", "updated_at"),
+        readAll("dr_extra_lessons", "id, enrollment_id, lessons, amount, created_by, created_at", "created_at"),
+        readNewer("dr_lesson_moves", "id, lesson_id, old_starts_at, new_starts_at, old_instructor_id, new_instructor_id, old_vehicle_id, new_vehicle_id, moved_by_name, moved_at", "moved_at"),
+        readNewer("dr_replans", "id, enrollment_id, old_parts, new_parts, discount, reason, created_by_name, created_at", "created_at"),
       ]);
     // The reason a payment was cancelled is written beside it.
     const cancelled = new Map((await listCancellations("2000-01-01T00:00:00Z", new Date(Date.now() + 86_400_000).toISOString())).rows.map((c) => [c.paymentId, c]));
@@ -110,7 +127,7 @@ export async function exportTenantData(): Promise<ExportResult> {
     }
     return {
       ok: true,
-      data: { tenantName: session.tenant.name, staff, customers, courses, instructors, vehicles, enrollments, payments, installments, lessons, skills, exams, documents, requirements, examChecks },
+      data: { tenantName: session.tenant.name, staff, customers, courses, instructors, vehicles, enrollments, payments, installments, lessons, skills, exams, documents, requirements, examChecks, extraLessons, lessonMoves, replans },
     };
   } catch {
     return { ok: false, code: "generic" };

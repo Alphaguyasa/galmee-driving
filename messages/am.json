@@ -446,7 +446,10 @@
       "instructors": "አሰልጣኞች",
       "vehicles": "ተሽከርካሪዎች",
       "examChecks": "የፈተና ማረጋገጫ",
-      "requirements": "የፈተና ዝርዝር"
+      "requirements": "የፈተና ዝርዝር",
+      "extraLessons": "ተጨማሪ ትምህርቶች",
+      "replans": "እንደገና የተስማሙ",
+      "lessonMoves": "የተዛወሩ ትምህርቶች"
     },
     "col": {
       "id": "መለያ",
@@ -495,7 +498,19 @@
       "nameOm": "ስም (አፋን ኦሮሞ)",
       "checkedAgainst": "የሚረጋገጥበት",
       "cancelledAt": "የተሰረዘበት",
-      "cancelReason": "የተሰረዘበት ምክንያት"
+      "cancelReason": "የተሰረዘበት ምክንያት",
+      "stoppedAt": "ያቋረጠበት ቀን",
+      "stopReason": "ያቋረጠበት ምክንያት",
+      "oldParts": "የቀድሞ ክፍያዎች",
+      "newParts": "አዲስ ክፍያዎች",
+      "discount": "የዋጋ ቅናሽ (ብር)",
+      "discountReason": "የቅናሹ ምክንያት",
+      "oldStart": "የቀድሞ ሰዓት",
+      "newStart": "አዲስ ሰዓት",
+      "oldInstructor": "የቀድሞ አሰልጣኝ",
+      "newInstructor": "አዲስ አሰልጣኝ",
+      "oldVehicle": "የቀድሞ መኪና",
+      "newVehicle": "አዲስ መኪና"
     },
     "about": {
       "field": "ዝርዝር",

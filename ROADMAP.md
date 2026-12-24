@@ -181,3 +181,4 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 - [x] Failed and no new date, or all lessons done and never sent to the exam: both lists stand under the exams, and in the messages with the words filled in
 - [x] Proforma for a company or an office that sends people, from the school's own courses
 - [ ] What a student still owes agreed again: other days, other parts or a lower price with the reason, so nobody is called late who was given more time. The screen is ready and appears once the change is in the database
+- [x] The Excel file with everything also holds the extra lessons sold, when and why a student stopped, and (once they exist) moved lessons and new payment plans

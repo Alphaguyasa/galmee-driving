@@ -446,7 +446,10 @@
       "instructors": "Instructors",
       "vehicles": "Vehicles",
       "examChecks": "Exam checks",
-      "requirements": "Exam list"
+      "requirements": "Exam list",
+      "extraLessons": "Extra lessons",
+      "replans": "Agreed again",
+      "lessonMoves": "Moved lessons"
     },
     "col": {
       "id": "ID",
@@ -495,7 +498,19 @@
       "nameOm": "Name (Afaan Oromo)",
       "checkedAgainst": "Checked against",
       "cancelledAt": "Cancelled at",
-      "cancelReason": "Reason for cancelling"
+      "cancelReason": "Reason for cancelling",
+      "stoppedAt": "Stopped at",
+      "stopReason": "Reason for stopping",
+      "oldParts": "Parts before",
+      "newParts": "Parts after",
+      "discount": "Price cut (birr)",
+      "discountReason": "Reason for the price cut",
+      "oldStart": "Start before",
+      "newStart": "Start after",
+      "oldInstructor": "Instructor before",
+      "newInstructor": "Instructor after",
+      "oldVehicle": "Vehicle before",
+      "newVehicle": "Vehicle after"
     },
     "about": {
       "field": "Item",

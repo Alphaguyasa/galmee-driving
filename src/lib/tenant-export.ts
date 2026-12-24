@@ -19,6 +19,9 @@ export type TenantExportInput = {
   documents: Table;
   requirements: Table;
   examChecks: Table;
+  extraLessons: Table;
+  lessonMoves: Table | null;
+  replans: Table | null;
 };
 
 /** Translator for keys under `export` (sheet.*, col.*, about.*, yes, no). */
@@ -53,6 +56,8 @@ export function tenantExportSheets(data: TenantExportInput, t: ExportT, exported
   const exams = index(data.exams.rows, "id");
   const requirements = index(data.requirements.rows, "id");
 
+  /** A plan of payment as text: "2027-01-23 1500; 2027-02-22 1834". */
+  const plan = (v: unknown): XlsxCell => (Array.isArray(v) ? text(v.map((p: { due_on?: string; amount?: number }) => `${p.due_on} ${p.amount}`).join("; ")) : null);
   const student = (enrollmentId: unknown): XlsxCell => {
     const e = enrollmentId ? enrollments.get(String(enrollmentId)) : undefined;
     return e ? text(customers.get(String(e.customer_id))?.name) : null;
@@ -65,12 +70,12 @@ export function tenantExportSheets(data: TenantExportInput, t: ExportT, exported
       key: "students",
       table: data.enrollments,
       rows: [
-        head("student", "phone", "nationalId", "birthOn", "course", "startOn", "fee", "paid", "balance", "lessons", "status", "recordedBy", "created", "id"),
+        head("student", "phone", "nationalId", "birthOn", "course", "startOn", "fee", "paid", "balance", "lessons", "status", "stoppedAt", "stopReason", "recordedBy", "created", "id"),
         ...data.enrollments.rows.map((r) => {
           const c = customers.get(String(r.customer_id));
           return [
             text(c?.name), text(c?.phone), text(r.national_id), text(r.birth_on), text(courses.get(String(r.course_id))?.name), text(r.start_on), money(r.fee),
-            money(r.paid_total), money(r.balance), num(r.lessons_total), text(r.status), person(r.created_by), text(r.created_at), text(r.id),
+            money(r.paid_total), money(r.balance), num(r.lessons_total), text(r.status), text(r.stopped_at), text(r.stop_reason), person(r.created_by), text(r.created_at), text(r.id),
           ];
         }),
       ],
@@ -104,6 +109,44 @@ export function tenantExportSheets(data: TenantExportInput, t: ExportT, exported
         ]),
       ],
     },
+    {
+      key: "extraLessons",
+      table: data.extraLessons,
+      rows: [
+        head("created", "student", "lessons", "amount", "recordedBy", "id"),
+        ...data.extraLessons.rows.map((r) => [text(r.created_at), student(r.enrollment_id), num(r.lessons), money(r.amount), person(r.created_by), text(r.id)]),
+      ],
+    },
+    ...(data.replans
+      ? [
+          {
+            key: "replans",
+            table: data.replans,
+            rows: [
+              head("created", "student", "oldParts", "newParts", "discount", "discountReason", "recordedBy", "id"),
+              ...data.replans.rows.map((r) => [
+                text(r.created_at), student(r.enrollment_id), plan(r.old_parts), plan(r.new_parts), money(r.discount), text(r.reason), text(r.created_by_name), text(r.id),
+              ]),
+            ],
+          },
+        ]
+      : []),
+    ...(data.lessonMoves
+      ? [
+          {
+            key: "lessonMoves",
+            table: data.lessonMoves,
+            rows: [
+              head("created", "student", "oldStart", "newStart", "oldInstructor", "newInstructor", "oldVehicle", "newVehicle", "recordedBy", "id"),
+              ...data.lessonMoves.rows.map((r) => [
+                text(r.moved_at), student(lessons.get(String(r.lesson_id))?.enrollment_id), text(r.old_starts_at), text(r.new_starts_at),
+                text(instructors.get(String(r.old_instructor_id))?.name), text(instructors.get(String(r.new_instructor_id))?.name),
+                text(vehicles.get(String(r.old_vehicle_id))?.plate), text(vehicles.get(String(r.new_vehicle_id))?.plate), text(r.moved_by_name), text(r.id),
+              ]),
+            ],
+          },
+        ]
+      : []),
     {
       key: "skills",
       table: data.skills,
