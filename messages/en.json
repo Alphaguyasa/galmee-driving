@@ -163,7 +163,9 @@
     "installmentsHint": "One payment each month from the first due date.",
     "firstDue": "First installment due",
     "submit": "Register student",
-    "importLink": "Have a list in Excel? Import it"
+    "importLink": "Have a list in Excel? Import it",
+    "proformaLink": "Proforma for a company or an office",
+    "proformaLine": "{course}, {lessons} lessons, per person"
   },
   "documents": {
     "id_card": "ID card",
@@ -329,7 +331,13 @@
     "mark": {
       "passed": "Passed",
       "failed": "Failed"
-    }
+    },
+    "retakes": "Failed, no new date ({count})",
+    "retakesHint": "They have paid and learned, and nobody has booked them again. Open the card to add a date.",
+    "failedOn": "failed on {date}",
+    "times": "{count} times",
+    "unsent": "Lessons done, never sent to the exam ({count})",
+    "unsentHint": "All lessons are attended and no practical exam has a date."
   },
   "settings": {
     "title": "Setup",
@@ -725,7 +733,12 @@
     "idleText": "You still have {count, plural, one {# lesson} other {# lessons}} in your course. Call us and we will find you a time.",
     "fromPhone": "Or send reminders from this phone, without the SMS service",
     "instructors": "Plan for the instructors, {date}",
-    "lessonCount": "{count, plural, one {# lesson} other {# lessons}}"
+    "lessonCount": "{count, plural, one {# lesson} other {# lessons}}",
+    "retakes": "Failed, no new exam date",
+    "retakeText": "There is a new chance for your exam ({exam}). Call us or come by and we will book a date and practise what was difficult.",
+    "unsent": "Lessons done, no exam date",
+    "unsentDetail": "All lessons attended",
+    "unsentText": "You have finished your lessons. Come by with your ID and we will book your driving exam."
   },
   "agreement": {
     "title": "Agreement on driving lessons",

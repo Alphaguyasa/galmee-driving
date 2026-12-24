@@ -163,7 +163,9 @@
     "installmentsHint": "ከመጀመሪያው ቀን ጀምሮ በየወሩ አንድ ክፍያ።",
     "firstDue": "የመጀመሪያ ክፍያ ቀን",
     "submit": "ተማሪ መዝግብ",
-    "importLink": "ዝርዝሩ በኤክሴል አለዎት? ያስገቡት"
+    "importLink": "ዝርዝሩ በኤክሴል አለዎት? ያስገቡት",
+    "proformaLink": "ለድርጅት ወይም ለመሥሪያ ቤት ፕሮፎርማ",
+    "proformaLine": "{course}፣ {lessons} ትምህርት፣ ለአንድ ሰው"
   },
   "documents": {
     "id_card": "መታወቂያ",
@@ -329,7 +331,13 @@
     "mark": {
       "passed": "አልፏል",
       "failed": "ወድቋል"
-    }
+    },
+    "retakes": "የወደቁ፣ አዲስ ቀን የሌላቸው ({count})",
+    "retakesHint": "ከፍለውና ተምረው እንደገና ያልተመዘገቡ። ቀን ለመጨመር ካርዱን ይክፈቱ።",
+    "failedOn": "በ{date} ወድቋል",
+    "times": "{count} ጊዜ",
+    "unsent": "ትምህርት የጨረሱ፣ ለፈተና ያልተላኩ ({count})",
+    "unsentHint": "ትምህርቱን ሁሉ ተከታትለዋል፤ የተግባር ፈተና ቀን ግን የላቸውም።"
   },
   "settings": {
     "title": "ቅንብር",
@@ -725,7 +733,12 @@
     "idleText": "ከኮርስዎ {count, plural, one {# ትምህርት ቀርቶዎታል} other {# ትምህርቶች ቀርተዎታል}}። ይደውሉልን፤ የሚመችዎን ሰዓት እንይዝልዎታለን።",
     "fromPhone": "ወይም ያለ ኤስኤምኤስ አገልግሎት ከዚህ ስልክ ማስታወሻ ይላኩ",
     "instructors": "የአሰልጣኞች ዕቅድ፣ {date}",
-    "lessonCount": "{count, plural, one {# ትምህርት} other {# ትምህርቶች}}"
+    "lessonCount": "{count, plural, one {# ትምህርት} other {# ትምህርቶች}}",
+    "retakes": "የወደቁ፣ አዲስ የፈተና ቀን የሌላቸው",
+    "retakeText": "ፈተናዎን ({exam}) እንደገና መውሰድ ይችላሉ። ይደውሉልን ወይም ይምጡ፤ ቀን እንይዝልዎታለን፣ የከበደዎትንም እንለማመዳለን።",
+    "unsent": "ትምህርት የጨረሱ፣ የፈተና ቀን የሌላቸው",
+    "unsentDetail": "ትምህርቱን ሁሉ ጨርሷል",
+    "unsentText": "ትምህርትዎን ጨርሰዋል። መታወቂያዎን ይዘው ይምጡ፤ የመንዳት ፈተና ቀን እንይዝልዎታለን።"
   },
   "agreement": {
     "title": "የመንዳት ትምህርት ስምምነት",

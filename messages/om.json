@@ -163,7 +163,9 @@
     "installmentsHint": "Guyyaa jalqabaa irraa ji'a ji'aan kaffaltii tokko.",
     "firstDue": "Guyyaa kaffaltii jalqabaa",
     "submit": "Barataa galmeessi",
-    "importLink": "Tarreen Excel keessa qabduu? Galchi"
+    "importLink": "Tarreen Excel keessa qabduu? Galchi",
+    "proformaLink": "Dhaabbata ykn waajjiraaf proforma",
+    "proformaLine": "{course}, barumsa {lessons}, nama tokkoof"
   },
   "documents": {
     "id_card": "Eenyummeessa",
@@ -329,7 +331,13 @@
     "mark": {
       "passed": "Darbeera",
       "failed": "Kufeera"
-    }
+    },
+    "retakes": "Kan kufan, guyyaa haaraa hin qaban ({count})",
+    "retakesHint": "Kaffalaniiru, barataniiru, garuu ammas hin galmoofne. Guyyaa dabaluuf kaardii bani.",
+    "failedOn": "guyyaa {date} kufe",
+    "times": "yeroo {count}",
+    "unsent": "Barumsa xumuran, qormaataaf hin ergamne ({count})",
+    "unsentHint": "Barumsa hunda hordofaniiru, guyyaan qormaata gochaa garuu hin jiru."
   },
   "settings": {
     "title": "Qindaa'ina",
@@ -725,7 +733,12 @@
     "idleText": "Koorsii keessan keessaa barumsi {count} isiniif hafeera. Nuuf bilbilaa, yeroo isiniif mijatu ni qabna.",
     "fromPhone": "Yookaan tajaajila SMS malee bilbila kana irraa yaadachiisa ergaa",
     "instructors": "Karoora leenjistootaa, {date}",
-    "lessonCount": "barumsa {count}"
+    "lessonCount": "barumsa {count}",
+    "retakes": "Kan kufan, guyyaa qormaataa haaraa hin qaban",
+    "retakeText": "Qormaata keessan ({exam}) irra deebitanii fudhachuu dandeessu. Nuuf bilbilaa ykn kottaa; guyyaa isiniif qabna, kan isinitti ulfaates ni shaakalla.",
+    "unsent": "Barumsa xumuran, guyyaan qormaataa hin jiru",
+    "unsentDetail": "Barumsa hunda xumure",
+    "unsentText": "Barumsa keessan xumurtaniittu. Waraqaa eenyummaa qabadhaatii kottaa; guyyaa qormaata konkolaachisuu isiniif qabna."
   },
   "agreement": {
     "title": "Waliigaltee barumsa konkolaachisuu",

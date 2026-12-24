@@ -2,6 +2,7 @@ import "server-only";
 import { addDays, addisDay, addisInstant, addisTime } from "@/lib/addis-time";
 import { readByIds, readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
+import { listExamGaps, type ExamGapsDTO } from "./exam-gaps";
 import { listInstructors, listStudents, listUpcomingExams } from "./driving";
 
 export type Reminded = { id: string; name: string; phone: string | null };
@@ -10,7 +11,7 @@ export type MoneyReminder = Reminded & { amount: number; dueOn: string; late: bo
 export type ExamReminder = Reminded & { examId: string; kind: string; examOn: string; place: string | null };
 export type IdleReminder = Reminded & { left: number };
 export type InstructorPlan = Reminded & { lessons: { time: string; student: string; plate: string | null }[] };
-export type PhoneRemindersDTO = { lessonDay: string | null; instructors: InstructorPlan[]; lessons: LessonReminder[]; money: MoneyReminder[]; exams: ExamReminder[]; idle: IdleReminder[] };
+export type PhoneRemindersDTO = { lessonDay: string | null; instructors: InstructorPlan[]; lessons: LessonReminder[]; money: MoneyReminder[]; exams: ExamReminder[]; idle: IdleReminder[]; retakes: ExamGapsDTO["retakes"]; unsent: ExamGapsDTO["unsent"] };
 
 /** How far ahead each kind of reminder looks. */
 const LESSON_DAYS = 3;
@@ -21,7 +22,7 @@ const IDLE_SHOWN = 50;
 /** Whom to write to today: the next lesson day, money that is late or nearly due, exams of the coming week, and students with no next lesson. */
 export async function listPhoneReminders(today: string): Promise<PhoneRemindersDTO> {
   const supabase = await createClient();
-  const [lessons, installments, exams, idle, instructors] = await Promise.all([
+  const [lessons, installments, exams, idle, instructors, gaps] = await Promise.all([
     readPages(
       (a, b) =>
         supabase
@@ -39,6 +40,7 @@ export async function listPhoneReminders(today: string): Promise<PhoneRemindersD
     listUpcomingExams(),
     listStudents("", "idle"),
     listInstructors(),
+    listExamGaps(today),
   ]);
   const lessonDay = lessons.rows[0]?.starts_at ? addisDay(lessons.rows[0].starts_at) : null;
   const dayLessons = lessons.rows.flatMap((l) => (l.starts_at && l.enrollment_id && addisDay(l.starts_at) === lessonDay ? [{ student: l.enrollment_id, at: l.starts_at, instructor: l.instructor_name ?? "" }] : []));
@@ -81,6 +83,8 @@ export async function listPhoneReminders(today: string): Promise<PhoneRemindersD
       const who = students.get(x.enrollmentId);
       return who ? [{ ...who, examId: x.id, kind: x.kind, examOn: x.examOn, place: x.place }] : [];
     }),
+    retakes: gaps.retakes.slice(0, IDLE_SHOWN),
+    unsent: gaps.unsent.slice(0, IDLE_SHOWN),
     idle: idle.rows.slice(0, IDLE_SHOWN).map((s) => ({ id: s.id, name: s.student_name, phone: s.student_phone, left: s.lessons_total - s.lessons_attended })),
   };
 }

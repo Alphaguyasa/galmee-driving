@@ -60,6 +60,20 @@ export default async function MessagesPage() {
       })),
     },
     {
+      title: t("retakes"),
+      rows: r.retakes.map((x) => ({
+        key: `retake:${x.id}:${x.kind}:${today.slice(0, 7)}`,
+        name: x.name,
+        detail: `${tExams(`kinds.${x.kind}`)} · ${tExams("failedOn", { date: day(x.failedOn) })}`,
+        phone: x.phone,
+        text: wrap(x.name, t("retakeText", { exam: tExams(`kinds.${x.kind}`) })),
+      })),
+    },
+    {
+      title: t("unsent"),
+      rows: r.unsent.map((s) => ({ key: `unsent:${s.id}:${today.slice(0, 7)}`, name: s.name, detail: t("unsentDetail"), phone: s.phone, text: wrap(s.name, t("unsentText")) })),
+    },
+    {
       title: t("idle"),
       rows: r.idle.map((s) => ({ key: `idle:${s.id}:${today.slice(0, 7)}`, name: s.name, detail: t("idleLeft", { count: s.left }), phone: s.phone, text: wrap(s.name, t("idleText", { count: s.left })) })),
     },

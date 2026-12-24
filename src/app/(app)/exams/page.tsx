@@ -11,11 +11,14 @@ import { daysBetween, formatEthiopianDate } from "@/lib/ethiopian-date";
 import { batchExams, missingCount } from "@/lib/exam-readiness";
 import { cn } from "@/lib/utils";
 import { listUpcomingExams } from "@/server/dal/driving";
+import { listExamGaps } from "@/server/dal/exam-gaps";
 import { listRequirements, readReadiness } from "@/server/dal/exam-readiness";
+
+const GAPS_SHOWN = 50;
 
 /** Exams still waiting, by the day, kind and place the students go to together. */
 export default async function ExamsPage() {
-  const [t, tReady, tTheory, locale, exams] = await Promise.all([getTranslations("exams"), getTranslations("readiness"), getTranslations("theory"), getLocale() as Promise<Locale>, listUpcomingExams()]);
+  const [t, tReady, tTheory, locale, exams, gaps] = await Promise.all([getTranslations("exams"), getTranslations("readiness"), getTranslations("theory"), getLocale() as Promise<Locale>, listUpcomingExams(), listExamGaps(addisDay())]);
   const [cells, all] = exams.length ? await Promise.all([readReadiness(exams.map((x) => x.id)), listRequirements()]) : [new Map(), []];
   const requirements = all.filter((r) => r.active);
   const today = addisDay();
@@ -56,6 +59,34 @@ export default async function ExamsPage() {
           </section>
         );
       })}
+      {gaps.retakes.length > 0 ? (
+        <section aria-labelledby="retakes" className="grid gap-2">
+          <h2 id="retakes" className="text-lg font-semibold">{t("retakes", { count: gaps.retakes.length })}</h2>
+          <p className="text-sm text-muted-foreground">{t("retakesHint")}</p>
+          <ListSheet>
+            {gaps.retakes.slice(0, GAPS_SHOWN).map((r) => (
+              <ListRow
+                key={`${r.id}${r.kind}`}
+                href={`/students/${r.id}#exams`}
+                prefetch={false}
+                title={r.name}
+                sub={[t(`kinds.${r.kind}`), t("failedOn", { date: formatEthiopianDate(r.failedOn, locale, { withEra: false }) }), r.times > 1 ? t("times", { count: r.times }) : null].filter(Boolean).join(" · ")}
+              />
+            ))}
+          </ListSheet>
+        </section>
+      ) : null}
+      {gaps.unsent.length > 0 ? (
+        <section aria-labelledby="unsent" className="grid gap-2">
+          <h2 id="unsent" className="text-lg font-semibold">{t("unsent", { count: gaps.unsent.length })}</h2>
+          <p className="text-sm text-muted-foreground">{t("unsentHint")}</p>
+          <ListSheet>
+            {gaps.unsent.slice(0, GAPS_SHOWN).map((s) => (
+              <ListRow key={s.id} href={`/students/${s.id}#exams`} prefetch={false} title={s.name} sub={s.phone ?? undefined} />
+            ))}
+          </ListSheet>
+        </section>
+      ) : null}
     </div>
   );
 }

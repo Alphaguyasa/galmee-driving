@@ -178,3 +178,5 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 - [x] Receipt, agreement, training letter and the list of lessons in the student's language, whatever the screen is in; the phone remembers the choice
 - [ ] A lesson moved in one step to another time, instructor or car, also when the course is fully booked. The screens are ready and appear once the change is in the database
 - [ ] An instructor who is not coming: the lessons of the day handed out to who is free, with a proposal filled in. The screens are ready and appear once the change is in the database
+- [x] Failed and no new date, or all lessons done and never sent to the exam: both lists stand under the exams, and in the messages with the words filled in
+- [x] Proforma for a company or an office that sends people, from the school's own courses

@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/config";
 import { addDays, addisDay } from "@/lib/addis-time";
 import { formatBirr } from "@/lib/money";
-import { FileSpreadsheet } from "lucide-react";
+import { FileSpreadsheet, FileText } from "lucide-react";
 import { listCourses } from "@/server/dal/driving";
 import { getSession } from "@/server/dal/session";
 import { DOCUMENT_KINDS, PAY_METHODS } from "@/server/validation";
@@ -51,6 +51,10 @@ export default async function NewStudentPage() {
           {t("importLink")}
         </Link>
       ) : null}
+      <Link href="/students/proforma" prefetch={false} className="flex min-h-12 items-center gap-2 justify-self-start text-sm font-semibold text-primary underline underline-offset-4">
+        <FileText className="size-4 shrink-0" aria-hidden />
+        {t("proformaLink")}
+      </Link>
       <ActionForm action={enrollAction} submitLabel={t("submit")} className="grid gap-4">
         <div className="grid gap-2">
           <Label htmlFor="name">{t("name")}</Label>

@@ -45,9 +45,9 @@ import { ShareTextButton } from "@/components/galmee/share-text-button";
 import { balanceShareText } from "@/lib/galmee/balance-share";
 import { DOCUMENT_KINDS, EXAM_KINDS, PAY_METHODS, uuidParam } from "@/server/validation";
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ id, title, children }: { id?: string; title: string; children: React.ReactNode }) {
   return (
-    <section className="grid gap-2">
+    <section id={id} className="grid scroll-mt-20 gap-2">
       <h2 className="text-lg font-semibold">{title}</h2>
       {children}
     </section>
@@ -291,7 +291,7 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
         )}
       </Section>
 
-      <Section title={t("exams")}>
+      <Section id="exams" title={t("exams")}>
         {exams.length === 0 ? <p className="text-sm text-muted-foreground">{t("noExams")}</p> : null}
         <ul>
           {exams.map((x) => (
