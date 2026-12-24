@@ -87,6 +87,22 @@ export const bookLessonSchema = z.object({
 export const moveLessonSchema = bookLessonSchema.pick({ instructor: true, vehicle: true, date: true, time: true }).extend({ lesson: uuid });
 
 const reason = z.string().trim().min(3).max(200);
+const parts = z.array(z.object({ due_on: day, amount: z.number().positive().max(1_000_000) })).max(24);
+export const replanSchema = z.object({
+  enrollment: uuid,
+  discount: z.union([z.literal(""), typed(z.coerce.number().min(0).max(1_000_000))]).transform((v) => (v === "" ? 0 : v)),
+  reason: z.union([z.literal(""), reason]).optional().transform((v) => v || undefined),
+  // The form writes them as JSON; an empty text means that they do not add up yet.
+  parts: z.string().max(4000).transform((text, ctx) => {
+    try {
+      const read = parts.safeParse(JSON.parse(text));
+      if (read.success) return read.data;
+    } catch {}
+    ctx.addIssue({ code: "custom", message: "parts" });
+    return z.NEVER;
+  }),
+  clientRef: uuid,
+});
 export const cancelPaymentSchema = z.object({ enrollment: uuid, payment: uuid, reason });
 export const moveExamSchema = z.object({ enrollment: uuid, exam: uuid, examOn: day, place: optionalText(120) });
 export const cancelExamSchema = z.object({ enrollment: uuid, exam: uuid });

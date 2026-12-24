@@ -108,7 +108,8 @@
     "bad_lessons": "Enter between 1 and 100 lessons.",
     "unsure": "The connection broke before an answer came. What you typed is still here, but it may already be saved: look at the list before you send it again.",
     "lesson_marked": "This lesson is already marked. Refresh to see it.",
-    "lesson_past": "That time has passed. Pick a later one."
+    "lesson_past": "That time has passed. Pick a later one.",
+    "plan_mismatch": "What is owed has changed or the parts do not add up. Refresh and look again."
   },
   "board": {
     "search": "Search name or phone",
@@ -842,5 +843,19 @@
     "save": "{count, plural, =0 {Hand out the lessons} one {Hand out # lesson} other {Hand out # lessons}}",
     "moveTitle": "Move a lesson",
     "moveSave": "Move the lesson"
+  },
+  "replan": {
+    "open": "Other parts or a lower price",
+    "discount": "Price cut (empty: none)",
+    "reason": "Why the price is lower",
+    "count": "In how many parts",
+    "day": "Day of part {n}",
+    "amount": "Amount of part {n}",
+    "rest": "The last part, the rest",
+    "all": "All of it on this day",
+    "mismatch": "These parts do not add up to the {amount} still owed.",
+    "save": "Save the new plan",
+    "agreed": "Agreed again on {date}: {count, plural, =0 {nothing more to pay} one {# part} other {# parts}}",
+    "less": "{amount} less"
   }
 }

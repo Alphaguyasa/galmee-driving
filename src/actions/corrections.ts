@@ -5,8 +5,9 @@ import { redirect } from "next/navigation";
 import type { ActionState } from "@/actions/driving";
 import * as corrections from "@/server/dal/corrections";
 import type { Result } from "@/server/dal/driving";
+import { replan } from "@/server/dal/replans";
 import { getSession, getUserId } from "@/server/dal/session";
-import { addLessonsSchema, cancelExamSchema, cancelPaymentSchema, formToObject, moveExamSchema, resumeStudentSchema, stopStudentSchema } from "@/server/validation";
+import { addLessonsSchema, cancelExamSchema, cancelPaymentSchema, formToObject, moveExamSchema, replanSchema, resumeStudentSchema, stopStudentSchema } from "@/server/validation";
 
 // Server Actions are public endpoints: every one checks the login and validates; the RPCs check school and role again.
 async function requireManager(): Promise<boolean> {
@@ -58,6 +59,17 @@ export async function resumeStudentAction(_prev: ActionState, formData: FormData
   const parsed = resumeStudentSchema.safeParse(formToObject(formData, ["enrollment"]));
   if (!parsed.success) return { error: "form" };
   return answer(await corrections.resumeStudent(parsed.data.enrollment), parsed.data.enrollment);
+}
+
+/** Other days or parts for what is owed, or a lower price. */
+export async function replanAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  if (!(await requireManager())) return { error: "not_allowed" };
+  const parsed = replanSchema.safeParse(formToObject(formData, ["enrollment", "discount", "reason", "parts", "clientRef"]));
+  if (!parsed.success) {
+    const where = parsed.error.issues[0]?.path[0];
+    return { error: where === "parts" ? "plan_mismatch" : where === "discount" ? "bad_amount" : where === "reason" ? "reason_required" : "form" };
+  }
+  return answer(await replan(parsed.data), parsed.data.enrollment);
 }
 
 export async function addLessonsAction(_prev: ActionState, formData: FormData): Promise<ActionState> {

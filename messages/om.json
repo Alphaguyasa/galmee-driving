@@ -108,7 +108,8 @@
     "bad_lessons": "Barnoota 1 hanga 100 galchi.",
     "unsure": "Deebiin osoo hin dhufin walitti hidhamni cite. Kan barreessitan asuma jira, garuu olkaa'amee ta'uu danda'a: osoo irra deebitanii hin ergin tarree ilaalaa.",
     "lesson_marked": "Barnoonni kun duraan mallattaa'eera. Fuula haaromsi.",
-    "lesson_past": "Sa'aatiin sun darbeera. Kan biraa filadhu."
+    "lesson_past": "Sa'aatiin sun darbeera. Kan biraa filadhu.",
+    "plan_mismatch": "Kan kaffalamu jijjiirameera ykn kutaaleen wal hin simatan. Haaromsaatii irra deebi'aa ilaalaa."
   },
   "board": {
     "search": "Maqaa ykn bilbila barbaadi",
@@ -842,5 +843,19 @@
     "save": "{count, plural, =0 {Barnoota qoodi} other {Barnoota # qoodi}}",
     "moveTitle": "Barnoota jijjiiruu",
     "moveSave": "Barnoota kana jijjiiri"
+  },
+  "replan": {
+    "open": "Kutaa kaffaltii biraa ykn gatii gadi bu'aa",
+    "discount": "Hir'ina gatii (duwwaa: hin jiru)",
+    "reason": "Gatiin maaliif gadi bu'e",
+    "count": "Kutaa meeqatti",
+    "day": "Guyyaa kutaa {n}",
+    "amount": "Hanga kutaa {n}",
+    "rest": "Kutaa dhumaa, kan hafe",
+    "all": "Hundi isaa guyyaa kana",
+    "mismatch": "Kutaaleen kun {amount} hafe waliin wal hin simatan.",
+    "save": "Karoora haaraa olkaa'i",
+    "agreed": "Guyyaa {date} irra deebiin waliigalame: {count, plural, =0 {wanti kaffalamu hin hafne} other {kutaa #}}",
+    "less": "{amount} hir'ifame"
   }
 }

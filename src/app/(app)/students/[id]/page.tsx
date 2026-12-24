@@ -10,6 +10,7 @@ import { BookingFields } from "@/components/driving/booking-fields";
 import { BirthDateField } from "@/components/driving/birth-date-field";
 import { DateField, SelectField } from "@/components/driving/fields";
 import { ScanUpload, ScanView } from "@/components/driving/document-scan";
+import { ReplanForm } from "@/components/driving/replan-form";
 import { LessonRow } from "@/components/driving/lesson-row";
 import { PayFields } from "@/components/driving/pay-fields";
 import { PayForm } from "@/components/driving/pay-form";
@@ -37,6 +38,7 @@ import { getCorrections } from "@/server/dal/corrections";
 import { getStudent, listInstructors, listVehicles } from "@/server/dal/driving";
 import { listStudentReminders } from "@/server/dal/reminders";
 import { canMoveLessons } from "@/server/dal/lesson-moves";
+import { listReplans } from "@/server/dal/replans";
 import { getSession } from "@/server/dal/session";
 import { PaperLang } from "@/components/driving/paper-lang";
 import { SendText } from "@/components/galmee/send-text";
@@ -85,6 +87,7 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
   const canManage = session.profile.role !== "staff";
   const canRemoveDocuments = session.profile.role !== "staff";
   const { student: s, lessons, installments, payments, exams, documents, scans } = card;
+  const tPlan = await getTranslations("replan");
   const today = addisDay();
   const money = (n: number) => formatBirr(n, locale);
   const birr = (await getTranslations("common"))("birr");
@@ -98,7 +101,7 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
   const now = Date.now();
   // The booked lessons as a list the student can keep on the phone.
   const coming = lessons.filter((l) => l.status === "scheduled" && Date.parse(l.starts_at) > now).sort((a, b) => a.starts_at.localeCompare(b.starts_at));
-  const canMove = await canMoveLessons();
+  const [canMove, replans] = await Promise.all([canMoveLessons(), listReplans(s.id)]);
   const paperLang = await getPaperLocale();
   const p = await getTranslations({ locale: paperLang, namespace: "student" });
   const comingText = [p("lessonsText", { school: session.tenant.name, name: s.student_name }), ...coming.map((l) => `${formatEthiopianDate(addisDay(l.starts_at), paperLang)}, ${saidTime(addisTime(l.starts_at), paperLang)}, ${l.instructor_name}`)].join("\n");
@@ -189,10 +192,23 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
             })}
           </ul>
         ) : null}
+        {replans && replans.length > 0 ? (
+          <ul className="grid gap-1 text-sm text-muted-foreground">
+            {replans.map((r) => (
+              <li key={r.id}>{[tPlan("agreed", { date: date(addisDay(r.at)), count: r.parts }), r.discount > 0 ? tPlan("less", { amount: money(r.discount) }) : null, r.reason, r.by].filter(Boolean).join(" · ")}</li>
+            ))}
+          </ul>
+        ) : null}
         {s.balance > 0 ? (
           <PayForm enrollment={s.id} submitLabel={t("recordPayment")} className="grid gap-3 rounded-md border bg-card p-3">
             <PayFields due={dueNow} balance={s.balance} methods={PAY_METHODS.map((m) => ({ value: m, label: tMethods(m) }))} birr={birr} />
           </PayForm>
+        ) : null}
+        {replans && canManage && s.balance > 0 && s.status !== "withdrawn" ? (
+          <details className="rounded-md border bg-card p-3">
+            <summary className="cursor-pointer font-semibold">{tPlan("open")}</summary>
+            <ReplanForm key={`${s.balance}-${replans.length}`} enrollment={s.id} balance={s.balance} today={today} open={openParts.map((i) => ({ day: i.dueOn, amount: Math.round((i.amount - i.paid) * 100) / 100 }))} />
+          </details>
         ) : null}
         {payments.length > 0 ? (
           <ul>
