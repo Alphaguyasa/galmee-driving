@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
+import { MarkSeveral } from "@/components/driving/mark-several";
 import { LessonRow } from "@/components/driving/lesson-row";
 import type { Locale } from "@/i18n/config";
-import { addisDay } from "@/lib/addis-time";
+import { addisDay, addisTime } from "@/lib/addis-time";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { listUnmarkedLessons } from "@/server/dal/driving";
 import { getSession } from "@/server/dal/session";
@@ -24,6 +25,7 @@ export default async function UnmarkedPage() {
       {days.map((d) => (
         <section key={d} aria-labelledby={`d-${d}`}>
           <h2 id={`d-${d}`} className="num font-semibold">{formatEthiopianDate(d, locale)}</h2>
+          <MarkSeveral lessons={lessons.filter((l) => addisDay(l.starts_at) === d).map((l) => ({ id: l.id, student: l.student_name, when: addisTime(l.starts_at) }))} />
           <ul>
             {lessons.filter((l) => addisDay(l.starts_at) === d).map((l) => <LessonRow key={l.id} lesson={l} showStudent now={now} canManage={profile.role !== "staff"} />)}
           </ul>

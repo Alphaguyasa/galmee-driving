@@ -279,7 +279,10 @@
     "cancel": "Cancel",
     "waiting": "{status}: waiting on this phone, sent when the network is back",
     "wrongMark": "Marked by mistake?",
-    "move": "Move"
+    "move": "Move",
+    "several": "Mark {count} lessons at once",
+    "severalHint": "Everybody is ticked as having come. Untick who did not, and mark that lesson by itself below.",
+    "severalSave": "{count, plural, =0 {Nobody is ticked} one {# lesson attended} other {# lessons attended}}"
   },
   "schedule": {
     "title": "Schedule",

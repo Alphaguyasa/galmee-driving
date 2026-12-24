@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { SelectField } from "@/components/driving/fields";
+import { MarkSeveral } from "@/components/driving/mark-several";
 import { LessonRow } from "@/components/driving/lesson-row";
 import { PrintButton } from "@/components/driving/print-button";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -103,6 +104,7 @@ export default async function SchedulePage({ searchParams }: { searchParams: Pro
           <div className="print:hidden">
             <PrintButton label={t("print")} />
           </div>
+          <MarkSeveral lessons={lessons.filter((l) => l.status === "scheduled" && Date.parse(l.ends_at) <= now).map((l) => ({ id: l.id, student: l.student_name, when: addisTime(l.starts_at) }))} />
           <ul className="print:hidden">
             {lessons.map((l) => (
               <LessonRow key={l.id} lesson={l} showStudent now={now} canManage={profile.role !== "staff"} canMove={canMove} />
