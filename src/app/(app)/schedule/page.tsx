@@ -10,6 +10,7 @@ import { addDays, addisDay, addisTime } from "@/lib/addis-time";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { cn } from "@/lib/utils";
 import { countUnmarkedLessons, listInstructors, listLessonsForDay, listVehicles } from "@/server/dal/driving";
+import { canMoveLessons } from "@/server/dal/lesson-moves";
 import { getInstructorLinks } from "@/server/dal/instructor-accounts";
 import { getSession } from "@/server/dal/session";
 import { day as dayParam, uuidParam } from "@/server/validation";
@@ -20,7 +21,7 @@ export default async function SchedulePage({ searchParams }: { searchParams: Pro
   const day = dayParam.safeParse(sp.day).success ? sp.day! : today;
   const instructor = uuidParam.safeParse(sp.instructor).success ? sp.instructor : undefined;
   const vehicle = uuidParam.safeParse(sp.vehicle).success ? sp.vehicle : undefined;
-  const [t, tMsg, locale, lessons, instructors, vehicles, links, unmarked, { profile }] = await Promise.all([
+  const [t, tMsg, locale, lessons, instructors, vehicles, links, unmarked, { profile }, canMove] = await Promise.all([
     getTranslations("schedule"),
     getTranslations("phoneReminders"),
     getLocale() as Promise<Locale>,
@@ -30,6 +31,7 @@ export default async function SchedulePage({ searchParams }: { searchParams: Pro
     getInstructorLinks(),
     countUnmarkedLessons(today),
     getSession(),
+    canMoveLessons(),
   ]);
   // eslint-disable-next-line react-hooks/purity -- a server component renders once per request; attendance buttons depend on the current time
   const now = Date.now();
@@ -88,6 +90,12 @@ export default async function SchedulePage({ searchParams }: { searchParams: Pro
         </Button>
       </form>
 
+      {canMove && instructor && day >= today && lessons.some((l) => l.status === "scheduled" && Date.parse(l.ends_at) > now) ? (
+        <Link href={`/schedule/cover?day=${day}&instructor=${instructor}`} prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-11 w-fit bg-card whitespace-normal print:hidden")}>
+          {t("notComing")}
+        </Link>
+      ) : null}
+
       {lessons.length === 0 ? (
         <p className="text-muted-foreground">{t("empty")}</p>
       ) : (
@@ -97,7 +105,7 @@ export default async function SchedulePage({ searchParams }: { searchParams: Pro
           </div>
           <ul className="print:hidden">
             {lessons.map((l) => (
-              <LessonRow key={l.id} lesson={l} showStudent now={now} canManage={profile.role !== "staff"} />
+              <LessonRow key={l.id} lesson={l} showStudent now={now} canManage={profile.role !== "staff"} canMove={canMove} />
             ))}
           </ul>
           {/* On paper: a list for the car park, with room to sign. */}

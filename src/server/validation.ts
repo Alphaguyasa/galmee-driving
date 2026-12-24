@@ -84,6 +84,8 @@ export const bookLessonSchema = z.object({
   clientRef: uuid,
 });
 
+export const moveLessonSchema = bookLessonSchema.pick({ instructor: true, vehicle: true, date: true, time: true }).extend({ lesson: uuid });
+
 const reason = z.string().trim().min(3).max(200);
 export const cancelPaymentSchema = z.object({ enrollment: uuid, payment: uuid, reason });
 export const moveExamSchema = z.object({ enrollment: uuid, exam: uuid, examOn: day, place: optionalText(120) });
@@ -120,6 +122,8 @@ export const attachScanSchema = z.object({
   kind: z.enum(DOCUMENT_KINDS),
   path: z.string().max(200),
 });
+
+export const coverSchema = z.array(z.object({ lesson: uuid, instructor: uuid })).min(1).max(40);
 
 export const courseSchema = z.object({
   name: z.string().trim().min(2).max(120),

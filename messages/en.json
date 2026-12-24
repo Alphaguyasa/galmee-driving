@@ -106,7 +106,9 @@
     "reason_required": "Say why.",
     "payment_not_found": "That payment was not found.",
     "bad_lessons": "Enter between 1 and 100 lessons.",
-    "unsure": "The connection broke before an answer came. What you typed is still here, but it may already be saved: look at the list before you send it again."
+    "unsure": "The connection broke before an answer came. What you typed is still here, but it may already be saved: look at the list before you send it again.",
+    "lesson_marked": "This lesson is already marked. Refresh to see it.",
+    "lesson_past": "That time has passed. Pick a later one."
   },
   "board": {
     "search": "Search name or phone",
@@ -273,7 +275,8 @@
     "missed": "Missed",
     "cancel": "Cancel",
     "waiting": "{status}: waiting on this phone, sent when the network is back",
-    "wrongMark": "Marked by mistake?"
+    "wrongMark": "Marked by mistake?",
+    "move": "Move"
   },
   "schedule": {
     "title": "Schedule",
@@ -305,7 +308,8 @@
     "unmarkedTitle": "Lessons not marked yet",
     "unmarkedHint": "Say for each whether the student came. Until then it counts neither as attended nor as missed.",
     "unmarkedNone": "Every lesson of earlier days is marked.",
-    "unmarkedLink": "{count, plural, one {# earlier lesson} other {# earlier lessons}} not marked"
+    "unmarkedLink": "{count, plural, one {# earlier lesson} other {# earlier lessons}} not marked",
+    "notComing": "Not coming today: hand out the lessons"
   },
   "exams": {
     "title": "Exam dates",
@@ -809,5 +813,21 @@
     "signature": "Signature",
     "total": "Total",
     "approved": "Approved by: name, signature, date"
+  },
+  "cover": {
+    "title": "{name} is not coming",
+    "hint": "Each lesson keeps its time and its car. Somebody who is free is already filled in; change what does not fit.",
+    "none": "No lessons left to hand out on this day.",
+    "back": "Back to the schedule",
+    "who": "Instructor for {time}, {student}",
+    "leave": "Leave it as it is",
+    "nobody": "Nobody else is free at this time.",
+    "otherTime": "Another time for this lesson",
+    "now": "Now with {name}",
+    "saved": "{count, plural, one {# lesson} other {# lessons}} handed out.",
+    "tell": "Tell the students and instructors",
+    "save": "{count, plural, =0 {Hand out the lessons} one {Hand out # lesson} other {Hand out # lessons}}",
+    "moveTitle": "Move a lesson",
+    "moveSave": "Move the lesson"
   }
 }

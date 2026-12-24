@@ -106,7 +106,9 @@
     "reason_required": "Sababa filadhu ykn barreessi.",
     "payment_not_found": "Kaffaltiin sun hin argamne.",
     "bad_lessons": "Barnoota 1 hanga 100 galchi.",
-    "unsure": "Deebiin osoo hin dhufin walitti hidhamni cite. Kan barreessitan asuma jira, garuu olkaa'amee ta'uu danda'a: osoo irra deebitanii hin ergin tarree ilaalaa."
+    "unsure": "Deebiin osoo hin dhufin walitti hidhamni cite. Kan barreessitan asuma jira, garuu olkaa'amee ta'uu danda'a: osoo irra deebitanii hin ergin tarree ilaalaa.",
+    "lesson_marked": "Barnoonni kun duraan mallattaa'eera. Fuula haaromsi.",
+    "lesson_past": "Sa'aatiin sun darbeera. Kan biraa filadhu."
   },
   "board": {
     "search": "Maqaa ykn bilbila barbaadi",
@@ -273,7 +275,8 @@
     "missed": "Hin argamne",
     "cancel": "Haqi",
     "waiting": "{status}: bilbila kana irratti eeggachaa jira; yeroo neetworkiin deebi'u ni ergama",
-    "wrongMark": "Dogoggoraan galmaa'ee?"
+    "wrongMark": "Dogoggoraan galmaa'ee?",
+    "move": "Jijjiiri"
   },
   "schedule": {
     "title": "Sagantaa",
@@ -305,7 +308,8 @@
     "unmarkedTitle": "Barnoota ammallee hin galmoofne",
     "unmarkedHint": "Tokkoon tokkoon isaaniif barataan argamuu isaa galmeessi. Hanga sanaatti akka argametti ykn akka hin argamnetti hin lakkaa'amu.",
     "unmarkedNone": "Barnoonni guyyoota darbanii hundi galmaa'eera.",
-    "unmarkedLink": "Barnoota duraanii {count} hin galmoofne"
+    "unmarkedLink": "Barnoota duraanii {count} hin galmoofne",
+    "notComing": "Hin dhufu: barnoota isaa qoodi"
   },
   "exams": {
     "title": "Guyyaalee qormaataa",
@@ -809,5 +813,21 @@
     "signature": "Mallattoo",
     "total": "Ida'ama",
     "approved": "Kan mirkaneesse: maqaa, mallattoo, guyyaa"
+  },
+  "cover": {
+    "title": "{name} hin dhufu",
+    "hint": "Barnoonni hundi sa'aatii fi konkolaataa isaa qabata. Namni bilisa ta'e duraan filatameera; kan hin mijanne jijjiiraa.",
+    "none": "Guyyaa kana barnoonni qoodamu hin jiru.",
+    "back": "Gara sagantaatti deebi'i",
+    "who": "Leenjisaa {time}, {student}",
+    "leave": "Akkuma jirutti dhiisi",
+    "nobody": "Sa'aatii kana namni biraa bilisa hin jiru.",
+    "otherTime": "Barnoota kanaaf sa'aatii biraa",
+    "now": "Amma {name} waliin",
+    "saved": "Barnoota {count} qoodameera.",
+    "tell": "Barattootaa fi leenjistootatti himi",
+    "save": "{count, plural, =0 {Barnoota qoodi} other {Barnoota # qoodi}}",
+    "moveTitle": "Barnoota jijjiiruu",
+    "moveSave": "Barnoota kana jijjiiri"
   }
 }

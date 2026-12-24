@@ -14,12 +14,12 @@ type Option = { value: string; label: string };
 type Found = { key: string; busy: Busy[]; at: number } | { key: string; failed: true };
 
 /** Day, time, instructor and car of a lesson, with the times at which both are free to tap. */
-export function BookingFields({ booked, firstDay, minutes, instructors, vehicles }: { /** Changes when a lesson was booked, so the free times are asked again. */ booked: number; firstDay: string; minutes: number; instructors: Option[]; vehicles: Option[] }) {
+export function BookingFields({ booked, moving, firstDay, firstTime = "08:00", firstInstructor, firstVehicle = "", minutes, instructors, vehicles }: { /** A lesson that is being moved: its own hours are not in its way. */ moving?: string; firstTime?: string; firstInstructor?: string; firstVehicle?: string; /** Changes when a lesson was booked, so the free times are asked again. */ booked: number; firstDay: string; minutes: number; instructors: Option[]; vehicles: Option[] }) {
   const t = useTranslations("student");
   const [day, setDay] = useState(firstDay);
-  const [time, setTime] = useState("08:00");
-  const [instructor, setInstructor] = useState(instructors[0]?.value ?? "");
-  const [vehicle, setVehicle] = useState("");
+  const [time, setTime] = useState(firstTime);
+  const [instructor, setInstructor] = useState(firstInstructor ?? instructors[0]?.value ?? "");
+  const [vehicle, setVehicle] = useState(firstVehicle);
   const [found, setFound] = useState<Found | null>(null);
   const key = `${day}|${instructor}|${vehicle}|${booked}`;
 
@@ -29,7 +29,7 @@ export function BookingFields({ booked, firstDay, minutes, instructors, vehicles
     const who = vehicle ? `instructor_id.eq.${instructor},vehicle_id.eq.${vehicle}` : `instructor_id.eq.${instructor}`;
     createClient()
       .from("dr_lesson_board")
-      .select("starts_at, ends_at")
+      .select("id, starts_at, ends_at")
       .gte("starts_at", addisInstant(day, "00:00"))
       .lt("starts_at", addisInstant(addDays(day, 1), "00:00"))
       .neq("status", "cancelled")
@@ -37,12 +37,12 @@ export function BookingFields({ booked, firstDay, minutes, instructors, vehicles
       .limit(200)
       .then(({ data, error }) => {
         if (!live) return;
-        setFound(error || !data ? { key, failed: true } : { key, busy: data as Busy[], at: Date.now() });
+        setFound(error || !data ? { key, failed: true } : { key, busy: (data as (Busy & { id: string })[]).filter((l) => l.id !== moving), at: Date.now() });
       });
     return () => {
       live = false;
     };
-  }, [day, instructor, vehicle, key]);
+  }, [day, instructor, vehicle, key, moving]);
 
   // An answer for another day or person says nothing about this one.
   const current = found?.key === key ? found : null;

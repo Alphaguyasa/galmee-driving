@@ -36,6 +36,7 @@ import { getBirthDate, listRequirements, readReadiness } from "@/server/dal/exam
 import { getCorrections } from "@/server/dal/corrections";
 import { getStudent, listInstructors, listVehicles } from "@/server/dal/driving";
 import { listStudentReminders } from "@/server/dal/reminders";
+import { canMoveLessons } from "@/server/dal/lesson-moves";
 import { getSession } from "@/server/dal/session";
 import { PaperLang } from "@/components/driving/paper-lang";
 import { SendText } from "@/components/galmee/send-text";
@@ -97,6 +98,7 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
   const now = Date.now();
   // The booked lessons as a list the student can keep on the phone.
   const coming = lessons.filter((l) => l.status === "scheduled" && Date.parse(l.starts_at) > now).sort((a, b) => a.starts_at.localeCompare(b.starts_at));
+  const canMove = await canMoveLessons();
   const paperLang = await getPaperLocale();
   const p = await getTranslations({ locale: paperLang, namespace: "student" });
   const comingText = [p("lessonsText", { school: session.tenant.name, name: s.student_name }), ...coming.map((l) => `${formatEthiopianDate(addisDay(l.starts_at), paperLang)}, ${saidTime(addisTime(l.starts_at), paperLang)}, ${l.instructor_name}`)].join("\n");
@@ -283,7 +285,7 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
         ) : (
           <ul>
             {lessons.map((l) => (
-              <LessonRow canManage={canManage} key={l.id} lesson={l} showDate now={now} />
+              <LessonRow canMove={canMove} canManage={canManage} key={l.id} lesson={l} showDate now={now} />
             ))}
           </ul>
         )}
