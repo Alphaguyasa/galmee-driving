@@ -282,7 +282,7 @@
     "move": "Move",
     "several": "Mark {count} lessons at once",
     "severalHint": "Everybody is ticked as having come. Untick who did not, and mark that lesson by itself below.",
-    "severalSave": "{count, plural, =0 {Nobody is ticked} one {# lesson attended} other {# lessons attended}}"
+    "severalSave": "{count, plural, =0 {Nobody is ticked} one {Mark # lesson attended} other {Mark # lessons attended}}"
   },
   "schedule": {
     "title": "Schedule",

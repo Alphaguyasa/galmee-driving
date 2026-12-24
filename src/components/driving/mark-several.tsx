@@ -59,7 +59,7 @@ export function MarkSeveral({ lessons }: { lessons: One[] }) {
     });
 
   return (
-    <details className="rounded-md border bg-card p-3 print:hidden">
+    <details className="my-2 rounded-md border bg-card p-3 print:hidden">
       <summary className="cursor-pointer font-semibold">{t("several", { count: open.length })}</summary>
       <p className="mt-2 text-sm text-muted-foreground">{t("severalHint")}</p>
       <ul className="my-2 divide-y">

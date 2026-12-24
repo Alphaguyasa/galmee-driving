@@ -282,7 +282,7 @@
     "move": "Jijjiiri",
     "several": "Barnoota {count} al tokkotti mallatteessi",
     "severalHint": "Hundi akka dhufanitti filatamaniiru. Kan hin dhufne irraa mallattoo kaasii, gaditti kophaatti galmeessi.",
-    "severalSave": "{count, plural, =0 {Namni filatame hin jiru} other {Barnoota # hordofameera}}"
+    "severalSave": "{count, plural, =0 {Namni filatame hin jiru} other {Barnoota # hordofame jedhii galmeessi}}"
   },
   "schedule": {
     "title": "Sagantaa",

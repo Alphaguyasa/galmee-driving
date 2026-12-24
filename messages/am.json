@@ -282,7 +282,7 @@
     "move": "አዛውር",
     "several": "{count} ትምህርቶችን በአንድ ጊዜ ምልክት አድርግ",
     "severalHint": "ሁሉም እንደመጡ ተመርጠዋል። ያልመጣውን ምልክት ያንሱና ከታች ለብቻው ይመዝግቡ።",
-    "severalSave": "{count, plural, =0 {ማንም አልተመረጠም} other {# ትምህርት ተከታትለዋል}}"
+    "severalSave": "{count, plural, =0 {ማንም አልተመረጠም} other {# ትምህርት እንደተከታተሉ መዝግብ}}"
   },
   "schedule": {
     "title": "መርሐ ግብር",
