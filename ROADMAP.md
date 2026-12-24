@@ -165,3 +165,9 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 ## M-pay: the people who teach
 
 - [x] Pay of the instructors for any month: lessons and hours taught, a rate per lesson or per hour remembered on the phone, a bonus or an advance to take off, and a sheet to sign
+
+## M-drawer: money that leaves the drawer without a sale
+
+- [x] Expenses, what the owner took, what went to the bank and change put in are written down when they happen; a wrong one is struck out with a reason; expenses of the month by kind for owner and manager
+- [x] The cash of the day takes them off in one figure and says how it was worked out, per person too, also on the printed closing sheet; everybody who only sees their own money sees their own moves
+- [x] In the Excel export

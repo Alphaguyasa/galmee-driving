@@ -8,6 +8,7 @@ import { addDays, addisDay } from "@/lib/addis-time";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { cashDayStrings } from "@/lib/galmee/cash-day";
 import { formatBirr } from "@/lib/money";
+import { listCashMoves } from "@/server/dal/cash-moves";
 import { getCashDay } from "@/server/dal/cash-day";
 import { getSession } from "@/server/dal/session";
 import { day as daySchema } from "@/server/validation";
@@ -17,8 +18,9 @@ export default async function CashDayPage({ searchParams }: { searchParams: Prom
   const today = addisDay();
   const parsed = daySchema.safeParse((await searchParams).day);
   const day = parsed.success && !Number.isNaN(Date.parse(parsed.data)) && parsed.data <= today ? parsed.data : today;
-  const [{ cash, names, mine }, { tenant }, tMethods, tNav, locale] = await Promise.all([
+  const [{ cash, names, mine }, moves, { tenant }, tMethods, tNav, locale] = await Promise.all([
     getCashDay(day),
+    listCashMoves(day, day),
     getSession(),
     getTranslations("methods"),
     getTranslations("nav"),
@@ -41,6 +43,8 @@ export default async function CashDayPage({ searchParams }: { searchParams: Prom
         nextHref={day === today ? null : href(addDays(day, 1))}
         mine={mine}
         names={names}
+        moves={moves}
+        movesHref="/money-out"
         methodName={(key) => (tMethods.has(key) ? tMethods(key) : null)}
         birr={(n) => formatBirr(n, locale)}
         printButton={<PrintButton label={cashDayStrings(locale).print} />}
