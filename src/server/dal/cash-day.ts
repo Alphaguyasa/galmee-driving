@@ -25,6 +25,7 @@ export async function getCashDay(day: string): Promise<{ cash: CashDay; names: M
   if (capped) throw new Error("cash_day_too_many_payments");
   const cancelled = await listCancellations(`${day}T00:00:00+03:00`, `${addDays(day, 1)}T00:00:00+03:00`);
   const taken = cancelledAsMoney(cancelled.rows, cancelled.recordedBy).filter((c) => !mineOnly || c.userId === userId);
+  // read-ok: only the names beside the figures; a line without one stays right.
   const { data: people } = await supabase.from("profiles").select("user_id, full_name");
   return {
     // Every payment is for a course; there are no old balances kept apart from it.
