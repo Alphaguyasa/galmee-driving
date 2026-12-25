@@ -1332,6 +1332,109 @@ export type Database = {
           },
         ]
       }
+      dr_lesson_moves: {
+        Row: {
+          id: string
+          lesson_id: string
+          moved_at: string
+          moved_by: string | null
+          moved_by_name: string | null
+          new_instructor_id: string
+          new_starts_at: string
+          new_vehicle_id: string | null
+          old_instructor_id: string
+          old_starts_at: string
+          old_vehicle_id: string | null
+          tenant_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          lesson_id: string
+          moved_at?: string
+          moved_by?: string | null
+          moved_by_name?: string | null
+          new_instructor_id: string
+          new_starts_at: string
+          new_vehicle_id?: string | null
+          old_instructor_id: string
+          old_starts_at: string
+          old_vehicle_id?: string | null
+          tenant_id?: string
+        }
+        Update: {
+          id?: string
+          lesson_id?: string
+          moved_at?: string
+          moved_by?: string | null
+          moved_by_name?: string | null
+          new_instructor_id?: string
+          new_starts_at?: string
+          new_vehicle_id?: string | null
+          old_instructor_id?: string
+          old_starts_at?: string
+          old_vehicle_id?: string | null
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dr_lesson_moves_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "dr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_lesson_moves_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "dr_lesson_moves_tenant_id_lesson_id_fkey"
+            columns: ["tenant_id", "lesson_id"]
+            isOneToOne: false
+            referencedRelation: "dr_lesson_board"
+            referencedColumns: ["tenant_id", "id"]
+          },
+          {
+            foreignKeyName: "dr_lesson_moves_tenant_id_lesson_id_fkey"
+            columns: ["tenant_id", "lesson_id"]
+            isOneToOne: false
+            referencedRelation: "dr_lessons"
+            referencedColumns: ["tenant_id", "id"]
+          },
+          {
+            foreignKeyName: "dr_lesson_moves_tenant_id_new_instructor_id_fkey"
+            columns: ["tenant_id", "new_instructor_id"]
+            isOneToOne: false
+            referencedRelation: "dr_instructors"
+            referencedColumns: ["tenant_id", "id"]
+          },
+          {
+            foreignKeyName: "dr_lesson_moves_tenant_id_new_vehicle_id_fkey"
+            columns: ["tenant_id", "new_vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "dr_vehicles"
+            referencedColumns: ["tenant_id", "id"]
+          },
+          {
+            foreignKeyName: "dr_lesson_moves_tenant_id_old_instructor_id_fkey"
+            columns: ["tenant_id", "old_instructor_id"]
+            isOneToOne: false
+            referencedRelation: "dr_instructors"
+            referencedColumns: ["tenant_id", "id"]
+          },
+          {
+            foreignKeyName: "dr_lesson_moves_tenant_id_old_vehicle_id_fkey"
+            columns: ["tenant_id", "old_vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "dr_vehicles"
+            referencedColumns: ["tenant_id", "id"]
+          },
+        ]
+      }
       dr_lesson_skills: {
         Row: {
           created_at: string
@@ -1770,6 +1873,78 @@ export type Database = {
           },
           {
             foreignKeyName: "dr_reminders_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      dr_replans: {
+        Row: {
+          client_ref: string
+          created_at: string
+          created_by: string
+          created_by_name: string | null
+          discount: number
+          enrollment_id: string
+          id: string
+          new_parts: NonNullable<Json>
+          old_parts: NonNullable<Json>
+          reason: string | null
+          tenant_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          client_ref: string
+          created_at?: string
+          created_by?: string
+          created_by_name?: string | null
+          discount?: number
+          enrollment_id: string
+          id?: string
+          new_parts: NonNullable<Json>
+          old_parts: NonNullable<Json>
+          reason?: string | null
+          tenant_id?: string
+        }
+        Update: {
+          client_ref?: string
+          created_at?: string
+          created_by?: string
+          created_by_name?: string | null
+          discount?: number
+          enrollment_id?: string
+          id?: string
+          new_parts?: NonNullable<Json>
+          old_parts?: NonNullable<Json>
+          reason?: string | null
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dr_replans_tenant_id_enrollment_id_fkey"
+            columns: ["tenant_id", "enrollment_id"]
+            isOneToOne: false
+            referencedRelation: "dr_enrollments"
+            referencedColumns: ["tenant_id", "id"]
+          },
+          {
+            foreignKeyName: "dr_replans_tenant_id_enrollment_id_fkey"
+            columns: ["tenant_id", "enrollment_id"]
+            isOneToOne: false
+            referencedRelation: "dr_student_board"
+            referencedColumns: ["tenant_id", "id"]
+          },
+          {
+            foreignKeyName: "dr_replans_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "dr_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "dr_replans_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
             referencedRelation: "tenants"
@@ -3234,6 +3409,15 @@ export type Database = {
         Args: { p_exam: string; p_exam_on: string; p_place: string }
         Returns: undefined
       }
+      dr_move_lesson: {
+        Args: {
+          p_instructor: string
+          p_lesson: string
+          p_starts_at: string
+          p_vehicle?: string
+        }
+        Returns: undefined
+      }
       dr_pay: {
         Args: {
           p_amount: number
@@ -3246,6 +3430,16 @@ export type Database = {
       }
       dr_queue_exam_nudges: { Args: { p_exams: string[] }; Returns: number }
       dr_queue_reminders: { Args: Record<PropertyKey, never>; Returns: number }
+      dr_replan: {
+        Args: {
+          p_client_ref: string
+          p_discount: number
+          p_enrollment: string
+          p_parts: Json
+          p_reason: string
+        }
+        Returns: string
+      }
       dr_resume_student: { Args: { p_enrollment: string }; Returns: undefined }
       dr_save_requirement: {
         Args: {

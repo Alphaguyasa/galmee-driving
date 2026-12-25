@@ -176,10 +176,10 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 
 - [x] A course, an instructor or a car typed wrong can be corrected (name, class, lessons, minutes, fee, phone, plate); students who are enrolled keep what they signed for
 - [x] Receipt, agreement, training letter and the list of lessons in the student's language, whatever the screen is in; the phone remembers the choice
-- [ ] A lesson moved in one step to another time, instructor or car, also when the course is fully booked. The screens are ready and appear once the change is in the database
-- [ ] An instructor who is not coming: the lessons of the day handed out to who is free, with a proposal filled in. The screens are ready and appear once the change is in the database
+- [x] A lesson moved in one step to another time, instructor or car, also when the course is fully booked.
+- [x] An instructor who is not coming: the lessons of the day handed out to who is free, with a proposal filled in.
 - [x] Failed and no new date, or all lessons done and never sent to the exam: both lists stand under the exams, and in the messages with the words filled in
 - [x] Proforma for a company or an office that sends people, from the school's own courses
-- [ ] What a student still owes agreed again: other days, other parts or a lower price with the reason, so nobody is called late who was given more time. The screen is ready and appears once the change is in the database
+- [x] What a student still owes agreed again: other days, other parts or a lower price with the reason, so nobody is called late who was given more time.
 - [x] The Excel file with everything also holds the extra lessons sold, when and why a student stopped, and (once they exist) moved lessons and new payment plans
 - [x] At the end of the day everybody who came is marked in one tap, also without a network; who did not come is unticked first
