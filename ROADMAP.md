@@ -79,7 +79,8 @@ Out of scope: vehicle maintenance tracking (that belongs to a garage system). De
 - [ ] SMS lesson reminder (queued; leaves once the SMS sender has its key)
 - [ ] SMS installment due (queued, same)
 - [ ] Exam date reminder (queued, same)
-- [ ] Edge Function reads `notifications` queue and sends (needs AfroMessage/Telegram keys: ask in the decision log)
+- [x] Edge Function reads the `notifications` queue and sends the Telegram messages, every minute
+- [ ] The same queue sends SMS (needs the key of the SMS service)
 
 ## M4: Demo ready
 
