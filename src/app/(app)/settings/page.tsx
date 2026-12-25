@@ -70,6 +70,7 @@ export default async function SettingsPage() {
     getInstructorLinks(),
     listMemberChoices(),
   ]);
+  const tTelegram = await getTranslations("telegram");
   const birr = (await getTranslations("common"))("birr");
   const labels = { on: t("activate"), off: t("deactivate"), inactive: t("inactive"), change: t("change"), save: t("saveChange"), saved: t("changed") };
   return (
@@ -77,6 +78,9 @@ export default async function SettingsPage() {
       <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
       <Link href="/staff" className="inline-flex min-h-11 w-fit items-center rounded-md border bg-card px-4 text-sm font-semibold hover:bg-muted">
         {t("staffLink")}
+      </Link>
+      <Link href="/telegram" prefetch={false} className="-mt-5 inline-flex min-h-11 w-fit items-center rounded-md border bg-card px-4 text-sm font-semibold hover:bg-muted">
+        {tTelegram("link")}
       </Link>
       <Link href="/settings/exam-list" className="-mt-5 inline-flex min-h-11 w-fit items-center rounded-md border bg-card px-4 text-sm font-semibold hover:bg-muted">
         {t("examListLink")}
