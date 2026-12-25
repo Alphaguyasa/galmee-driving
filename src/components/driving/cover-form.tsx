@@ -7,7 +7,7 @@ import { coverAction, type CoverAnswer } from "@/actions/lesson-moves";
 import { selectClass } from "@/components/driving/fields";
 import { Button } from "@/components/ui/button";
 import { proposeCover, whoIsFree, type CoverLesson } from "@/lib/cover";
-import { isConnectionLoss } from "@/lib/galmee/steady";
+import { announce, isConnectionLoss, isOldPage } from "@/lib/galmee/steady";
 
 type Open = CoverLesson & { student: string; enrollment: string; plate: string | null; time: string };
 
@@ -31,6 +31,7 @@ export function CoverForm({ open, day, instructors, back }: { open: Open[]; day:
         const now = await coverAction(chosen.map((l) => ({ lesson: l.id, instructor: picks.get(l.id)! })));
         setAnswer((before) => ({ moved: [...before.moved, ...now.moved], refused: now.refused }));
       } catch (e) {
+        if (isOldPage(e)) return announce("old");
         if (!isConnectionLoss(e)) throw e;
         setError("unsure");
       }
