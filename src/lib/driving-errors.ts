@@ -7,7 +7,7 @@ const KNOWN = [
   "requirement_not_found", "auto_requirement", "note_required", "bad_requirement", "reason_required", "payment_not_found", "bad_lessons", "lesson_marked", "lesson_past", "plan_mismatch",
 ] as const;
 
-export type DrivingErrorKey = (typeof KNOWN)[number] | "generic" | "locked" | "name_taken" | "phone_taken" | "plate_taken";
+export type DrivingErrorKey = (typeof KNOWN)[number] | "generic" | "locked" | "name_taken" | "phone_taken" | "phone_of_other" | "plate_taken";
 
 /** Turns a database error message into a translation key; anything unknown stays generic. */
 export function drivingErrorKey(message: string | undefined): DrivingErrorKey {

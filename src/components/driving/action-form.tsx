@@ -64,7 +64,7 @@ export function ActionForm({
       <Fragment key={clearOnDone ? saved : 0}>{children}</Fragment>
       {result?.error ? (
         <p role="alert" className="text-sm text-destructive">
-          {t(result.error)}
+          {t(result.error, { who: result.who ?? "" })}
         </p>
       ) : null}
       {result?.lines ? (

@@ -28,7 +28,7 @@ import {
 } from "@/server/validation";
 
 /** `error` is a key in the `errors` message namespace. */
-export type ActionState = { error?: string; done?: boolean; /** Said in place of the usual "done" note, one line each. */ lines?: string[] } | undefined;
+export type ActionState = { error?: string; /** The name an error speaks of. */ who?: string; done?: boolean; /** Said in place of the usual "done" note, one line each. */ lines?: string[] } | undefined;
 
 // Server Actions are public endpoints: every one checks the login and validates; RLS and the RPCs re-check tenant and role.
 async function requireLogin() {
@@ -59,7 +59,7 @@ export async function enrollAction(_prev: ActionState, formData: FormData): Prom
   }
   if (parsed.data.birthOn && parsed.data.birthOn >= parsed.data.start) return { error: "bad_date" };
   const result = await driving.enroll(parsed.data);
-  if (!result.ok) return { error: result.error };
+  if (!result.ok) return { error: result.error, who: "who" in result ? result.who : undefined };
   // The student is registered by now; if only the birth date fails, it can still be filled in on the card.
   if (parsed.data.birthOn) await setBirthDate(result.data, parsed.data.birthOn);
   revalidatePath("/");

@@ -7,6 +7,7 @@ import type { DocumentKind, Skill } from "@/server/validation";
 import { skillsGained, withSkills } from "@/lib/lesson-skills";
 import { balanceAfterPayment, type PaymentReceipt } from "@/lib/driving-receipt";
 import { phoneForms, phoneSearch } from "@/lib/phone";
+import { sameName } from "@/lib/same-name";
 import { longestWaiting } from "@/lib/idle-students";
 import type { TaughtLesson } from "@/lib/instructor-pay";
 import { readByIds, readPages } from "@/lib/read-pages";
@@ -320,10 +321,25 @@ export async function listVehicles(): Promise<VehicleRow[]> {
   return data;
 }
 
+/** Whose phone this is already, when it is somebody of another name: `dr_enroll` would register the student as that person. */
+async function phoneOfAnother(phone: string, name: string): Promise<Result<string | null>> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("customers").select("name").eq("phone", phone).order("created_at").limit(1);
+  if (error) return fail(error);
+  return { ok: true, data: data[0] && !sameName(data[0].name, name) ? data[0].name : null };
+}
+
+export type EnrollResult = Result<string> | { ok: false; error: "phone_of_other"; who: string };
+
 export async function enroll(input: {
   name: string; phone?: string; nationalId?: string; course: string; start: string; down: number;
   method: Enums<"pay_method">; installments: number; firstDue?: string; documents: DocumentKind[]; clientRef: string;
-}): Promise<Result<string>> {
+}): Promise<EnrollResult> {
+  if (input.phone) {
+    const other = await phoneOfAnother(input.phone, input.name);
+    if (!other.ok) return other;
+    if (other.data !== null) return { ok: false, error: "phone_of_other", who: other.data };
+  }
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("dr_enroll", {
     p_name: input.name, p_phone: input.phone ?? SQL_NULL, p_course: input.course, p_start: input.start,

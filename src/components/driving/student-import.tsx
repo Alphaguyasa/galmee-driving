@@ -70,7 +70,7 @@ export function StudentImport({ courses, today }: { courses: ImportCourse[]; tod
     startTransition(steadily(async () => {
       const res = await importStudentsAction(students);
       setResult(res);
-      if (res.ok && res.failed === 0) setLoaded({ kind: "none" });
+      if (res.ok && res.failed === 0 && res.phones.length === 0) setLoaded({ kind: "none" });
     }));
   }
 
@@ -168,6 +168,14 @@ export function StudentImport({ courses, today }: { courses: ImportCourse[]; tod
             <span className="font-semibold">{t("done", { count: result.added })}</span>
             {result.existing > 0 ? <span>{t("doneExisting", { count: result.existing })}</span> : null}
             {result.failed > 0 ? <span className="text-urgent">{t("doneFailed", { count: result.failed })}</span> : null}
+            {result.phones.length > 0 ? (
+              <span className="grid gap-1 text-urgent">
+                {t("donePhones")}
+                {result.phones.map((p) => (
+                  <span key={p} className="font-semibold break-words">{p}</span>
+                ))}
+              </span>
+            ) : null}
           </p>
         ) : (
           <Alert>{t(result.error)}</Alert>

@@ -1,12 +1,13 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { sameName } from "@/lib/same-name";
 import { importPayloadSchema, rowRef, type ImportStudent } from "@/lib/student-import";
 import * as driving from "@/server/dal/driving";
 import { getSession } from "@/server/dal/session";
 
 export type ImportResult =
-  | { ok: true; added: number; existing: number; failed: number }
+  | { ok: true; added: number; existing: number; failed: number; /** Not registered: their phone is written for somebody of another name. */ phones: string[] }
   | { ok: false; error: "errorRole" | "errorImportInvalid" };
 
 /**
@@ -33,7 +34,20 @@ export async function importStudentsAction(rows: ImportStudent[]): Promise<Impor
 
   let added = 0;
   let failed = 0;
-  const queue = withRefs.filter((r) => !already.has(r.ref));
+  const phones: string[] = [];
+  // Two names with one phone in the file itself: the first is registered, the others are named, so they never race.
+  const byPhone = new Map<string, string>();
+  const queue = withRefs.filter(({ row, ref }) => {
+    if (already.has(ref)) return false;
+    if (!row.phone) return true;
+    const first = byPhone.get(row.phone);
+    if (first === undefined) byPhone.set(row.phone, row.fullName);
+    else if (!sameName(first, row.fullName)) {
+      phones.push(`${row.fullName} (${row.phone}: ${first})`);
+      return false;
+    }
+    return true;
+  });
   // Four at a time keeps a 300-row file well inside the time limit without crowding the database.
   const worker = async () => {
     for (let next = queue.shift(); next; next = queue.shift()) {
@@ -53,6 +67,7 @@ export async function importStudentsAction(rows: ImportStudent[]): Promise<Impor
       });
       if (result.ok) added++;
       else if (result.error === "already_enrolled") already.add(ref);
+      else if (result.error === "phone_of_other") phones.push(`${row.fullName} (${row.phone}: ${"who" in result ? result.who : ""})`);
       else failed++;
     }
   };
@@ -61,5 +76,5 @@ export async function importStudentsAction(rows: ImportStudent[]): Promise<Impor
     revalidatePath("/");
     revalidatePath("/reports");
   }
-  return { ok: true, added, existing: already.size, failed };
+  return { ok: true, added, existing: already.size, failed, phones };
 }
