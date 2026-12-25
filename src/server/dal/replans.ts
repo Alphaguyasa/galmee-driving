@@ -7,10 +7,8 @@ import { getSession } from "./session";
 /**
  * What a student owes, agreed again (`dr_replan`, kept in `dr_replans`).
  */
-type Failure = { message: string; code?: string } | null;
 /** SQL null: the generated argument types do not know that these may be empty. */
 const SQL_NULL = null as unknown as string;
-type Row = { id: string; new_parts: unknown[]; discount: number; reason: string | null; created_by_name: string | null; created_at: string };
 
 export type Replan = { id: string; parts: number; discount: number; reason: string | null; by: string | null; at: string };
 

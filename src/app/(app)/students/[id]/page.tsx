@@ -5,6 +5,7 @@ import { CheckCircle2, Circle, FileText, MessageSquareText, ReceiptText } from "
 import { addExamAction, bookLessonAction, documentAction, examResultAction, updateStudentAction } from "@/actions/driving";
 import { addLessonsAction, cancelExamAction, moveExamAction, resumeStudentAction, stopStudentAction } from "@/actions/corrections";
 import { birthDateAction } from "@/actions/exam-readiness";
+import { CustomerTelegramCard } from "@/components/telegram/customer-telegram-card";
 import { ActionForm } from "@/components/driving/action-form";
 import { BookingFields } from "@/components/driving/booking-fields";
 import { BirthDateField } from "@/components/driving/birth-date-field";
@@ -404,6 +405,8 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
           </ul>
         </Section>
       ) : null}
+
+      {card.customerId ? <CustomerTelegramCard customerId={card.customerId} phone={s.student_phone} /> : null}
 
       <Section title={t("documents")}>
         <p className="text-sm text-muted-foreground">{t("scanHint")}</p>

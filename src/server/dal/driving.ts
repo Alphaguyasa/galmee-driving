@@ -96,6 +96,8 @@ export async function listStudents(q: string, filter: BoardFilter, all = false):
 
 export type StudentCard = {
   student: StudentRow;
+  /** The person behind the enrolment, as in the shared customer book. */
+  customerId: string | null;
   nationalId: string | null;
   lessonMinutes: number;
   documents: DocumentKind[];
@@ -131,7 +133,7 @@ export async function getStudent(id: string): Promise<StudentCard | null> {
   const supabase = await createClient();
   const [board, enrollment, documents, lessons, installments, payments, exams, skills] = await Promise.all([
     supabase.from("dr_student_board").select(BOARD_COLUMNS).eq("id", id).maybeSingle(),
-    supabase.from("dr_enrollments").select("national_id, lesson_minutes").eq("id", id).maybeSingle(),
+    supabase.from("dr_enrollments").select("customer_id, national_id, lesson_minutes").eq("id", id).maybeSingle(),
     supabase.from("dr_documents").select("kind, file_path").eq("enrollment_id", id),
     supabase.from("dr_lesson_board").select(LESSON_COLUMNS).eq("enrollment_id", id).order("starts_at", { ascending: false }).limit(200),
     supabase.from("dr_installments").select("id, seq, due_on, amount, paid").eq("enrollment_id", id).order("seq"),
@@ -144,6 +146,7 @@ export async function getStudent(id: string): Promise<StudentCard | null> {
   if (!board.data) return null;
   return {
     student: board.data as StudentRow,
+    customerId: enrollment.data?.customer_id ?? null,
     nationalId: enrollment.data?.national_id ?? null,
     lessonMinutes: enrollment.data?.lesson_minutes ?? 60,
     documents: (documents.data ?? []).map((d) => d.kind as DocumentKind),

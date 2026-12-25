@@ -7,7 +7,6 @@ import { getSession } from "./session";
 /**
  * Moving a lesson (`dr_move_lesson`, history in `dr_lesson_moves`).
  */
-type Failure = { message: string; code?: string } | null;
 
 export async function canMoveLessons(): Promise<boolean> {
   await getSession();
