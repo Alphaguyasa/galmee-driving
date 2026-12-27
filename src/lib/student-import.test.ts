@@ -113,3 +113,7 @@ describe("rowRef", () => {
     expect(await rowRef("t1", { ...s, courseId: MOTO.id })).not.toBe(a);
   });
 });
+
+it("reads a sheet with decimal commas", () => {
+  expect([parseBirr("2500,50"), parseBirr("ብር 2500,5"), parseBirr("12,500"), parseBirr("1,2500")]).toEqual([2500.5, 2500.5, 12500, null]);
+});
