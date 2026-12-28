@@ -158,6 +158,8 @@ export type ImportStudent = {
   phone?: string;
   courseId: string;
   start: string;
+  /** The file had no start day: `start` is the day of the import, which is another one when the file comes again. */
+  undated?: boolean;
   nationalId?: string;
   paid: number;
   installments: number;
@@ -234,6 +236,7 @@ export function checkRows(rows: string[][], map: ColumnMap, courses: ImportCours
         phone: phone?.success ? phone.data : undefined,
         courseId: course.id,
         start,
+        ...(startText ? {} : { undated: true }),
         nationalId: cell(r, "nationalId").slice(0, 40) || undefined,
         paid,
         installments: owes > 0 ? installments : 0,
@@ -254,6 +257,7 @@ export const importPayloadSchema = z
       phone: phoneSchema.optional(),
       courseId: z.uuid(),
       start: day,
+      undated: z.boolean().optional(),
       nationalId: z.string().trim().max(40).optional(),
       paid: z.number().min(0).max(100_000_000),
       installments: z.number().int().min(0).max(24),
@@ -268,7 +272,7 @@ export const importPayloadSchema = z
  * dropped connection) never registers a student twice: `dr_enroll` returns the first one.
  */
 export async function rowRef(tenant: string, s: ImportStudent): Promise<string> {
-  const text = [tenant, s.fullName.toLowerCase(), s.phone ?? "", s.courseId, s.start].join("|");
+  const text = [tenant, s.fullName.toLowerCase(), s.phone ?? "", s.courseId, s.undated ? "" : s.start].join("|");
   const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
   const b = hash.slice(0, 16);
   b[6] = (b[6] & 0x0f) | 0x50; // version 5 style (name-based)

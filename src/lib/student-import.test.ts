@@ -112,6 +112,19 @@ describe("rowRef", () => {
     expect(await rowRef("t2", s)).not.toBe(a);
     expect(await rowRef("t1", { ...s, courseId: MOTO.id })).not.toBe(a);
   });
+
+  it("knows a row without a start day again on another day", async () => {
+    const read = (csv: string, today: string) => {
+      const [header, ...rows] = parseCsv(csv);
+      return checkRows(rows, mapColumns(header), [AUTO], today)[0].student!;
+    };
+    const file = "Full name,Course\nHana Tesfaye,Automobile Level 1";
+    const [first, again] = [read(file, "2026-12-13"), read(file, "2026-12-14")];
+    expect([first.start, again.start]).toEqual(["2026-12-13", "2026-12-14"]);
+    expect(await rowRef("t1", again)).toBe(await rowRef("t1", first));
+    const dated = "Full name,Course,Start date\nHana Tesfaye,Automobile Level 1,2026-12-01";
+    expect(await rowRef("t1", read(dated, "2026-12-13"))).not.toBe(await rowRef("t1", first));
+  });
 });
 
 it("reads a sheet with decimal commas", () => {

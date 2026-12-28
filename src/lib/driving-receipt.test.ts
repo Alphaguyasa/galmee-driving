@@ -24,6 +24,17 @@ describe("balanceAfterPayment", () => {
   });
 });
 
+describe("balanceAfterPayment, when less was agreed later", () => {
+  it("prints the balance of that day, not one with a discount nobody had given yet", () => {
+    const first = { id: "a1", createdAt: payments[2].createdAt };
+    const off = [{ amount: 700, at: "2026-11-25T09:00:00Z" }];
+    // 7,500 was the price: 3,000 paid leaves 4,500, whatever was let off on the 25th.
+    expect(balanceAfterPayment(300, first, payments, [], off)).toBe(4500);
+    expect(balanceAfterPayment(300, { id: "c3", createdAt: payments[0].createdAt }, payments, [], off)).toBe(300);
+    expect(balanceAfterPayment(300, first, payments, [{ amount: 800, at: "2026-11-26T09:00:00Z" }], off)).toBe(3700);
+  });
+});
+
 describe("feeReceiptData", () => {
   const p: PaymentReceipt = {
     id: "0a1b2c3d-4e5f-6789-abcd-ef0123456789", enrollmentId: "e1", amount: 2000, method: "telebirr", reference: null,

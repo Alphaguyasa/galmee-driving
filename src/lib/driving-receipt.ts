@@ -25,7 +25,7 @@ export type PaymentReceipt = {
 /**
  * What the student still owed right after one payment: today's balance plus every
  * payment made after it, without what raised the balance later (a cancelled payment,
- * extra lessons). Works from today's balance, so a reprint always agrees with the
+ * extra lessons), and with what was let off later (a discount, a closed balance). Works from today's balance, so a reprint always agrees with the
  * student card.
  */
 export function balanceAfterPayment(
@@ -33,12 +33,13 @@ export function balanceAfterPayment(
   payment: { id: string; createdAt: string },
   all: { id: string; amount: number; createdAt: string }[],
   raised: readonly { amount: number; at: string }[] = [],
+  letOff: readonly { amount: number; at: string }[] = [],
 ): number {
   const at = Date.parse(payment.createdAt);
   const later = all.filter((p) => p.id !== payment.id && Date.parse(p.createdAt) > at);
   const sum = later.reduce((a, p) => a + (Number(p.amount) || 0), 0);
-  const added = raised.filter((r) => Date.parse(r.at) > at).reduce((a, r) => a + r.amount, 0);
-  return Math.round((balanceNow + sum - added) * 100) / 100;
+  const since = (list: readonly { amount: number; at: string }[]) => list.filter((r) => Date.parse(r.at) > at).reduce((a, r) => a + r.amount, 0);
+  return Math.round((balanceNow + sum - since(raised) + since(letOff)) * 100) / 100;
 }
 
 /** The fee receipt for one course payment, ready for `<Receipt>`. */

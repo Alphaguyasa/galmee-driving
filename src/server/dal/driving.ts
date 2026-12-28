@@ -9,6 +9,7 @@ import { balanceAfterPayment, type PaymentReceipt } from "@/lib/driving-receipt"
 import { phoneForms, phoneSearch } from "@/lib/phone";
 import { sameName } from "@/lib/same-name";
 import { longestWaiting } from "@/lib/idle-students";
+import { listReplans } from "./replans";
 import type { TaughtLesson } from "@/lib/instructor-pay";
 import { readByIds, readPages } from "@/lib/read-pages";
 import { getCorrections } from "./corrections";
@@ -189,13 +190,16 @@ export async function getCourseOf(enrollment: string): Promise<{ licenceClass: s
 /** One course payment with what the student owed right after it, for the fee receipt. Null when it is not this student's. */
 export async function getPaymentReceipt(paymentId: string, enrollmentId: string): Promise<PaymentReceipt | null> {
   const supabase = await createClient();
-  const [payment, board, all, corrections] = await Promise.all([
+  const [payment, board, all, corrections, replans, closed] = await Promise.all([
     supabase.from("dr_payments").select("id, enrollment_id, amount, method, reference, created_at").eq("id", paymentId).eq("enrollment_id", enrollmentId).maybeSingle(),
     supabase.from("dr_student_board").select("student_name, student_phone, course_name, fee, balance").eq("id", enrollmentId).maybeSingle(),
     supabase.from("dr_payments").select("id, amount, created_at").eq("enrollment_id", enrollmentId).limit(1000),
     getCorrections(enrollmentId),
+    listReplans(enrollmentId),
+    // What `dr_stop_student` let off: the only repayment of a course without a payment that has a note.
+    supabase.from("credit_ledger").select("amount, created_at").eq("ref_table", "dr_enrollments").eq("ref_id", enrollmentId).eq("note", "closed, no money received"),
   ]);
-  for (const r of [payment, board, all]) if (r.error) throw r.error;
+  for (const r of [payment, board, all, closed]) if (r.error) throw r.error;
   if (!payment.data || !board.data) return null;
   const p = payment.data;
   const b = board.data;
@@ -207,6 +211,7 @@ export async function getPaymentReceipt(paymentId: string, enrollmentId: string)
       { id: p.id, createdAt: p.created_at },
       (all.data ?? []).map((x) => ({ id: x.id, amount: Number(x.amount), createdAt: x.created_at })),
       [...corrections.cancelled.values(), ...corrections.extras],
+      [...(replans ?? []).map((r) => ({ amount: r.discount, at: r.at })), ...(closed.data ?? []).map((c) => ({ amount: Number(c.amount), at: c.created_at }))],
     ),
     cancelled: corrections.cancelled.get(p.id) ?? null,
   };
